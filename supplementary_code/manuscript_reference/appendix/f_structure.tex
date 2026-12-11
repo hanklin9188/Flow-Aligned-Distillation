@@ -1,0 +1,26 @@
+\section{Functional Sharing, Admissibility, and Initialization}
+\label{app:structure}
+The replacement test, bidirectional maximum, and complete-link criterion are defined in Eqs.~\eqref{eq:replacement}--\eqref{eq:complete-link}. The restricted-late mask limits which merges may occur; it is a structural policy rather than a learned scalar gate. The cost heatmap shows depth regimes and the selected primary groups.
+
+\subsection{What complete-link guarantees}
+\begin{proposition}[Measured diameter under admissible complete-link merges]
+Let the symmetric pair costs be available for every distinct pair in a resulting admissible group, and define singleton diameter as zero. Starting from singleton groups, suppose all internal merges have $d_{\mathrm{CL}}(A,B)\le\tau$ for $\tau\ge0$. Then each resulting group has measured diameter at most $\tau$.
+\end{proposition}
+\begin{proof}
+Singletons satisfy the bound. For a merge $G=A\cup B$, its diameter is the maximum of the diameters of $A$, $B$, and the cross-pair maximum $d_{\mathrm{CL}}(A,B)$. Induction gives the result. An inadmissible or unmeasured pair cannot be covered by this statement merely by dropping it from a maximum.
+\end{proof}
+The algorithm's fixed-$K$ cut need not correspond to a predetermined numerical threshold; the largest included merge height can be used retrospectively. Single-layer replacement costs can include negative NLL changes and do not constitute a metric. No triangle inequality is needed for the proposition. Simultaneous sharing introduces interactions absent from the pair tests, so the bound does not control final end-to-end error. The fixed-budget experiment provides empirical support for the policy, with the limits of single-run evidence.
+
+\subsection{Nested partitions}
+Using zero-based indices $0,\ldots,27$, the non-singleton groups are
+\begin{align*}
+K=22:&\quad \{19,\ldots,24\},\ \{25,26\},\\
+K=19:&\quad \{16,17,18\},\ \{19,\ldots,26\},\\
+K=17:&\quad \{14,\ldots,18\},\ \{19,\ldots,26\},\\
+K=15:&\quad \{12,\ldots,18\},\ \{19,\ldots,26\}.
+\end{align*}
+All other layers are singleton groups. Counting groups yields exactly 22, 19, 17, and 15. Each higher-$K$ partition refines the next lower-$K$ one. For the main text's one-based $[L]$ notation, add one to every source index; no physical layer changes. 
+
+\subsection{Medoids and private adapters}
+Each bank is initialized from its policy medoid; medoid choices follow the allocation policy, whose saved artifacts are listed in Appendix~\ref{sec:archive}. The layer-private correction $UV\xi$ has output rank at most $\min(\rho,\rank X,N)$ on a fixed batch. Setting $U=0$ and $V\ne0$ gives zero initial output while permitting $\partial\cL/\partial U=G(VX)^\top$ to be nonzero. If both factors are zero, both first-step gradients vanish. The code zero-initializes $U$ and leaves $V$ at the default initialization of its linear module. The base-FFN scalar starts at one and trains with the adapter optimizer group. For the conditional capacity theorem its value is fixed and absorbed into the bank output.
+

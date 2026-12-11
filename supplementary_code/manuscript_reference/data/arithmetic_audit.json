@@ -1,0 +1,343 @@
+{
+  "fad_seed_mean": [
+    84.84333333333335,
+    47.553333333333335,
+    52.093333333333334
+  ],
+  "fad_seed_sample_sd": [
+    0.42122836245121487,
+    3.8413842990949654,
+    1.9570470953284034
+  ],
+  "objective_ranges": {
+    "commonsense": 0.33,
+    "mmlu0": 14.18,
+    "mmlu5": 18.01
+  },
+  "fad_minus_isotropic": [
+    -0.12,
+    2.53,
+    3.49
+  ],
+  "nested": {
+    "K": [
+      22,
+      19,
+      17,
+      15
+    ],
+    "reported_reduction": [
+      13.95,
+      20.93,
+      25.58,
+      30.23
+    ],
+    "fad_loss_approx": [
+      0.104,
+      0.125,
+      0.144,
+      0.176
+    ],
+    "commonsense_approx": [
+      85.38,
+      85.3,
+      85.03,
+      83.2
+    ],
+    "family": "D2_nested_fixed_geometry_single_run",
+    "source": "original Figure D.2 vector paths; details in nested_vector_extraction.json",
+    "verification": "vector extraction; raw checkpoints/geometry not independently verified"
+  },
+  "c4_rounding_check": [
+    {
+      "objective": "CE only",
+      "exp_displayed_nll": 8563332.644687586,
+      "reported_ppl": 8566947,
+      "rounding_intervals_overlap": true
+    },
+    {
+      "objective": "Logit KL",
+      "exp_displayed_nll": 8299.910412070569,
+      "reported_ppl": 8298,
+      "rounding_intervals_overlap": true
+    },
+    {
+      "objective": "Hidden MSE",
+      "exp_displayed_nll": 167711.41274037142,
+      "reported_ppl": 167631,
+      "rounding_intervals_overlap": true
+    },
+    {
+      "objective": "Ambient",
+      "exp_displayed_nll": 755397.9685353548,
+      "reported_ppl": 755494,
+      "rounding_intervals_overlap": true
+    },
+    {
+      "objective": "Isotropic",
+      "exp_displayed_nll": 1317175.198036723,
+      "reported_ppl": 1316761,
+      "rounding_intervals_overlap": true
+    },
+    {
+      "objective": "FAD",
+      "exp_displayed_nll": 1215905.9563627532,
+      "reported_ppl": 1215258,
+      "rounding_intervals_overlap": false
+    }
+  ],
+  "external_macro_checks": [
+    {
+      "seven_tasks": [
+        88.57,
+        79.79,
+        83.66,
+        80.38,
+        90.91,
+        95.45,
+        84.4
+      ],
+      "displayed_macro": 86.17,
+      "recomputed_from_displayed": 86.16571428571429,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        83.08,
+        76.66,
+        80.43,
+        68.6,
+        81.86,
+        92.4,
+        75.8
+      ],
+      "displayed_macro": 79.83,
+      "recomputed_from_displayed": 79.83285714285715,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        87.81,
+        76.15,
+        81.45,
+        75.0,
+        87.42,
+        94.25,
+        83.2
+      ],
+      "displayed_macro": 83.61,
+      "recomputed_from_displayed": 83.61142857142856,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        89.28,
+        79.53,
+        86.03,
+        80.12,
+        91.79,
+        95.87,
+        85.4
+      ],
+      "displayed_macro": 86.86,
+      "recomputed_from_displayed": 86.86,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        89.72,
+        80.66,
+        86.35,
+        81.4,
+        92.68,
+        96.08,
+        86.8
+      ],
+      "displayed_macro": 87.67,
+      "recomputed_from_displayed": 87.67,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        81.39,
+        75.74,
+        75.37,
+        64.76,
+        77.36,
+        90.88,
+        73.4
+      ],
+      "displayed_macro": 76.99,
+      "recomputed_from_displayed": 76.98571428571428,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        86.89,
+        75.95,
+        79.79,
+        71.67,
+        84.89,
+        93.22,
+        79.6
+      ],
+      "displayed_macro": 81.72,
+      "recomputed_from_displayed": 81.71571428571428,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        89.39,
+        79.63,
+        85.87,
+        79.95,
+        91.29,
+        95.75,
+        86.2
+      ],
+      "displayed_macro": 86.87,
+      "recomputed_from_displayed": 86.86857142857143,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        89.77,
+        80.71,
+        86.74,
+        81.66,
+        92.72,
+        96.0,
+        86.0
+      ],
+      "displayed_macro": 87.66,
+      "recomputed_from_displayed": 87.65714285714286,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        85.15,
+        79.12,
+        81.37,
+        72.44,
+        84.6,
+        92.84,
+        80.6
+      ],
+      "displayed_macro": 82.3,
+      "recomputed_from_displayed": 82.30285714285715,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        78.51,
+        72.06,
+        66.46,
+        55.29,
+        69.7,
+        85.34,
+        66.8
+      ],
+      "displayed_macro": 70.59,
+      "recomputed_from_displayed": 70.59428571428572,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        83.41,
+        76.31,
+        77.58,
+        67.41,
+        80.72,
+        90.49,
+        79.2
+      ],
+      "displayed_macro": 79.3,
+      "recomputed_from_displayed": 79.30285714285715,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        84.22,
+        77.02,
+        80.27,
+        72.18,
+        84.01,
+        91.32,
+        80.0
+      ],
+      "displayed_macro": 81.29,
+      "recomputed_from_displayed": 81.28857142857143,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        87.05,
+        81.06,
+        86.42,
+        76.28,
+        87.5,
+        94.55,
+        84.8
+      ],
+      "displayed_macro": 85.38,
+      "recomputed_from_displayed": 85.38,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        72.96,
+        69.04,
+        62.75,
+        47.7,
+        57.7,
+        77.9,
+        59.2
+      ],
+      "displayed_macro": 63.89,
+      "recomputed_from_displayed": 63.892857142857146,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        78.62,
+        72.42,
+        71.27,
+        57.25,
+        71.84,
+        84.98,
+        72.6
+      ],
+      "displayed_macro": 72.71,
+      "recomputed_from_displayed": 72.71142857142857,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        83.9,
+        76.61,
+        80.35,
+        71.93,
+        84.64,
+        91.91,
+        79.4
+      ],
+      "displayed_macro": 81.25,
+      "recomputed_from_displayed": 81.24857142857142,
+      "rounding_compatible": true
+    },
+    {
+      "seven_tasks": [
+        85.96,
+        79.02,
+        86.74,
+        77.3,
+        88.68,
+        94.12,
+        83.4
+      ],
+      "displayed_macro": 85.03,
+      "recomputed_from_displayed": 85.03142857142858,
+      "rounding_compatible": true
+    }
+  ]
+}

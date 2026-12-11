@@ -1,0 +1,19 @@
+{
+  "category": "packaging_checks_not_experiments",
+  "source_files_inventoried": 169,
+  "source_repository_content_and_mtimes_unchanged": true,
+  "research_implementation_and_original_configs_byte_identical": true,
+  "original_numeric_artifacts_byte_identical": true,
+  "numeric_verifier_functions_AST_identical": true,
+  "training_or_benchmark_execution": false,
+  "experiment_completeness": "Original archived artifacts are preserved and labelled by experiment family; current input/setup instructions accompany the original code.",
+  "dependency_runtime_validation": "No model or benchmark runtime executed; static code and archive validation only.",
+  "current_manuscript_alignment": {
+    "review_date": "2026-12-12",
+    "source_markers": 53,
+    "protected_files": 149,
+    "original_execution_files_changed": false,
+    "model_workloads_executed": false,
+    "presentation": "Available archive contents, implementation correspondence and verification; no outstanding-record checklist."
+  }
+}

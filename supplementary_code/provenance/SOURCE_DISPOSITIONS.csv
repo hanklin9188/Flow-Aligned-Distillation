@@ -1,0 +1,170 @@
+source_relative_path,disposition,package_path,reason
+.github/workflows/verify.yml,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+.gitignore,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+.nojekyll,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+app.js,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+assets/figures/adaptive_exit.png,included,assets/figures/adaptive_exit.png,Byte-identical copy.
+assets/figures/adaptive_exit_layer_distribution_overall.png,included,assets/figures/adaptive_exit_layer_distribution_overall.png,Byte-identical copy.
+assets/figures/budget_curve_3b.png,included,assets/figures/budget_curve_3b.png,Byte-identical copy.
+assets/figures/budget_curve_8b.png,included,assets/figures/budget_curve_8b.png,Byte-identical copy.
+assets/figures/compression.png,included,assets/figures/compression.png,Byte-identical copy.
+assets/figures/compression_paradigm.png,included,assets/figures/compression_paradigm.png,Byte-identical copy.
+assets/figures/deployment_constraint.png,included,assets/figures/deployment_constraint.png,Byte-identical copy.
+assets/figures/information_energy_flow.png,included,assets/figures/information_energy_flow.png,Byte-identical copy.
+assets/figures/main.png,included,assets/figures/main.png,Byte-identical copy.
+assets/figures/runtime_pareto_25p.png,included,assets/figures/runtime_pareto_25p.png,Byte-identical copy.
+assets/figures/taxonomy.png,included,assets/figures/taxonomy.png,Byte-identical copy.
+assets/figures/teacher_scale_inv_std_heatmap.png,included,assets/figures/teacher_scale_inv_std_heatmap.png,Byte-identical copy.
+assets/figures/teacher_scale_layer_curves.png,included,assets/figures/teacher_scale_layer_curves.png,Byte-identical copy.
+assets/paper/Adaptive Exit.pdf,included,assets/paper/Adaptive Exit.pdf,"Original figure page content streams and extracted text retained; document metadata, annotations and editing metadata removed. Render comparison checked separately."
+assets/paper/adaptive_exit_layer_distribution_overall.pdf,included,assets/paper/adaptive_exit_layer_distribution_overall.pdf,"Original figure page content streams and extracted text retained; document metadata, annotations and editing metadata removed. Render comparison checked separately."
+assets/paper/budget_curve_3b.png,included,assets/paper/budget_curve_3b.png,Byte-identical copy.
+assets/paper/budget_curve_8b.pdf,included,assets/paper/budget_curve_8b.pdf,"Original figure page content streams and extracted text retained; document metadata, annotations and editing metadata removed. Render comparison checked separately."
+assets/paper/compression.pdf,included,assets/paper/compression.pdf,"Original figure page content streams and extracted text retained; document metadata, annotations and editing metadata removed. Render comparison checked separately."
+assets/paper/compression_paradigm.pdf,included,assets/paper/compression_paradigm.pdf,"Original figure page content streams and extracted text retained; document metadata, annotations and editing metadata removed. Render comparison checked separately."
+assets/paper/deployment_constraint.pdf,included,assets/paper/deployment_constraint.pdf,"Original figure page content streams and extracted text retained; document metadata, annotations and editing metadata removed. Render comparison checked separately."
+assets/paper/fad.tex,excluded,,Superseded prose or older manuscript; replaced by anonymous documentation.
+assets/paper/information energy flow.pdf,included,assets/paper/information energy flow.pdf,"Original figure page content streams and extracted text retained; document metadata, annotations and editing metadata removed. Render comparison checked separately."
+assets/paper/main.pdf,included,assets/paper/main.pdf,"Original figure page content streams and extracted text retained; document metadata, annotations and editing metadata removed. Render comparison checked separately."
+assets/paper/README.md,excluded,,Superseded prose or older manuscript; replaced by anonymous documentation.
+assets/paper/runtime_pareto_25p.png,included,assets/paper/runtime_pareto_25p.png,Byte-identical copy.
+assets/paper/taxonomy.pdf,included,assets/paper/taxonomy.pdf,"Original figure page content streams and extracted text retained; document metadata, annotations and editing metadata removed. Render comparison checked separately."
+assets/paper/teacher_scale_inv_std_heatmap.png,included,assets/paper/teacher_scale_inv_std_heatmap.png,Byte-identical copy.
+assets/paper/teacher_scale_layer_curves.png,included,assets/paper/teacher_scale_layer_curves.png,Byte-identical copy.
+CITATION.cff,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+data/processed/adaptive_exit_budget_results.csv,included,data/processed/adaptive_exit_budget_results.csv,Byte-identical copy.
+data/processed/mmlu_8b_15pct.csv,included,data/processed/mmlu_8b_15pct.csv,Byte-identical copy.
+data/processed/multiseed_3b_20pct.csv,included,data/processed/multiseed_3b_20pct.csv,Byte-identical copy.
+data/processed/paper_comparison.csv,included,data/processed/paper_comparison.csv,Byte-identical copy.
+data/processed/runtime_25pct.csv,included,data/processed/runtime_25pct.csv,Byte-identical copy.
+data/processed/static_budget_results.csv,included,data/processed/static_budget_results.csv,Byte-identical copy.
+data/raw/adaptive_exit/15pct/adaptive_exit_final_summary.json,included,data/raw/adaptive_exit/15pct/adaptive_exit_final_summary.json,Byte-identical copy.
+data/raw/adaptive_exit/15pct/oracle_distilled_exit_policy.json,included,data/raw/adaptive_exit/15pct/oracle_distilled_exit_policy.json,Byte-identical copy.
+data/raw/adaptive_exit/15pct/runtime_confidence_exit_summary.csv,included,data/raw/adaptive_exit/15pct/runtime_confidence_exit_summary.csv,Byte-identical copy.
+data/raw/adaptive_exit/20pct/adaptive_exit_final_summary.json,included,data/raw/adaptive_exit/20pct/adaptive_exit_final_summary.json,Byte-identical copy.
+data/raw/adaptive_exit/20pct/oracle_distilled_exit_policy.json,included,data/raw/adaptive_exit/20pct/oracle_distilled_exit_policy.json,Byte-identical copy.
+data/raw/adaptive_exit/20pct/runtime_confidence_exit_summary.csv,included,data/raw/adaptive_exit/20pct/runtime_confidence_exit_summary.csv,Byte-identical copy.
+data/raw/adaptive_exit/25pct/adaptive_exit_final_summary.json,included,data/raw/adaptive_exit/25pct/adaptive_exit_final_summary.json,Byte-identical copy.
+data/raw/adaptive_exit/25pct/oracle_distilled_exit_policy.json,included,data/raw/adaptive_exit/25pct/oracle_distilled_exit_policy.json,Byte-identical copy.
+data/raw/adaptive_exit/25pct/runtime_confidence_exit_summary.csv,included,data/raw/adaptive_exit/25pct/runtime_confidence_exit_summary.csv,Byte-identical copy.
+data/raw/adaptive_exit/30pct/adaptive_exit_final_summary.json,included,data/raw/adaptive_exit/30pct/adaptive_exit_final_summary.json,Byte-identical copy.
+data/raw/adaptive_exit/30pct/oracle_distilled_exit_policy.json,included,data/raw/adaptive_exit/30pct/oracle_distilled_exit_policy.json,Byte-identical copy.
+data/raw/adaptive_exit/30pct/runtime_confidence_exit_summary.csv,included,data/raw/adaptive_exit/30pct/runtime_confidence_exit_summary.csv,Byte-identical copy.
+data/raw/adaptive_exit/budget_summary.csv,included,data/raw/adaptive_exit/budget_summary.csv,Byte-identical copy.
+data/raw/adaptive_exit/paired_question_summary.json,included,data/raw/adaptive_exit/paired_question_summary.json,Byte-identical copy.
+data/raw/adaptive_exit/runtime_decomposition_25p.json,included,data/raw/adaptive_exit/runtime_decomposition_25p.json,Byte-identical copy.
+data/raw/adaptive_exit/runtime_pareto_25p_summary.csv,included,data/raw/adaptive_exit/runtime_pareto_25p_summary.csv,Byte-identical copy.
+data/raw/baselines/flap/15pct_seed44.json,included,data/raw/baselines/flap/15pct_seed44.json,Byte-identical copy.
+data/raw/baselines/flap/20pct_seed44.json,included,data/raw/baselines/flap/20pct_seed44.json,Byte-identical copy.
+data/raw/baselines/flap/25pct_seed44.json,included,data/raw/baselines/flap/25pct_seed44.json,Byte-identical copy.
+data/raw/baselines/flap/30pct_seed44.json,included,data/raw/baselines/flap/30pct_seed44.json,Byte-identical copy.
+data/raw/baselines/streamline/15pct_seed44.json,included,data/raw/baselines/streamline/15pct_seed44.json,Byte-identical copy.
+data/raw/baselines/streamline/20pct_seed44.json,included,data/raw/baselines/streamline/20pct_seed44.json,Byte-identical copy.
+data/raw/baselines/streamline/25pct_seed44.json,included,data/raw/baselines/streamline/25pct_seed44.json,Byte-identical copy.
+data/raw/baselines/streamline/30pct_seed44.json,included,data/raw/baselines/streamline/30pct_seed44.json,Byte-identical copy.
+data/raw/baselines/tyr/15pct_seed44.json,included,data/raw/baselines/tyr/15pct_seed44.json,Byte-identical copy.
+data/raw/baselines/tyr/20pct_seed44.json,included,data/raw/baselines/tyr/20pct_seed44.json,Byte-identical copy.
+data/raw/baselines/tyr/25pct_seed44.json,included,data/raw/baselines/tyr/25pct_seed44.json,Byte-identical copy.
+data/raw/baselines/tyr/30pct_seed44.json,included,data/raw/baselines/tyr/30pct_seed44.json,Byte-identical copy.
+data/raw/fad_static/15pct/phase1_5_ARC-Challenge.json,included,data/raw/fad_static/15pct/phase1_5_ARC-Challenge.json,Byte-identical copy.
+data/raw/fad_static/15pct/phase1_5_ARC-Easy.json,included,data/raw/fad_static/15pct/phase1_5_ARC-Easy.json,Byte-identical copy.
+data/raw/fad_static/15pct/phase1_5_hellaswag.json,included,data/raw/fad_static/15pct/phase1_5_hellaswag.json,Byte-identical copy.
+data/raw/fad_static/15pct/phase1_5_openbookqa.json,included,data/raw/fad_static/15pct/phase1_5_openbookqa.json,Byte-identical copy.
+data/raw/fad_static/15pct/phase1_5_piqa.json,included,data/raw/fad_static/15pct/phase1_5_piqa.json,Byte-identical copy.
+data/raw/fad_static/15pct/phase1_5_social_i_qa.json,included,data/raw/fad_static/15pct/phase1_5_social_i_qa.json,Byte-identical copy.
+data/raw/fad_static/15pct/phase1_5_winogrande.json,included,data/raw/fad_static/15pct/phase1_5_winogrande.json,Byte-identical copy.
+data/raw/fad_static/15pct/ppl_summary.csv,included,data/raw/fad_static/15pct/ppl_summary.csv,Byte-identical copy.
+data/raw/fad_static/20pct/phase1_5_ARC-Challenge.json,included,data/raw/fad_static/20pct/phase1_5_ARC-Challenge.json,Byte-identical copy.
+data/raw/fad_static/20pct/phase1_5_ARC-Easy.json,included,data/raw/fad_static/20pct/phase1_5_ARC-Easy.json,Byte-identical copy.
+data/raw/fad_static/20pct/phase1_5_hellaswag.json,included,data/raw/fad_static/20pct/phase1_5_hellaswag.json,Byte-identical copy.
+data/raw/fad_static/20pct/phase1_5_openbookqa.json,included,data/raw/fad_static/20pct/phase1_5_openbookqa.json,Byte-identical copy.
+data/raw/fad_static/20pct/phase1_5_piqa.json,included,data/raw/fad_static/20pct/phase1_5_piqa.json,Byte-identical copy.
+data/raw/fad_static/20pct/phase1_5_social_i_qa.json,included,data/raw/fad_static/20pct/phase1_5_social_i_qa.json,Byte-identical copy.
+data/raw/fad_static/20pct/phase1_5_winogrande.json,included,data/raw/fad_static/20pct/phase1_5_winogrande.json,Byte-identical copy.
+data/raw/fad_static/20pct/ppl_summary.csv,included,data/raw/fad_static/20pct/ppl_summary.csv,Byte-identical copy.
+data/raw/fad_static/25pct/phase1_5_ARC-Challenge.json,included,data/raw/fad_static/25pct/phase1_5_ARC-Challenge.json,Byte-identical copy.
+data/raw/fad_static/25pct/phase1_5_ARC-Easy.json,included,data/raw/fad_static/25pct/phase1_5_ARC-Easy.json,Byte-identical copy.
+data/raw/fad_static/25pct/phase1_5_hellaswag.json,included,data/raw/fad_static/25pct/phase1_5_hellaswag.json,Byte-identical copy.
+data/raw/fad_static/25pct/phase1_5_openbookqa.json,included,data/raw/fad_static/25pct/phase1_5_openbookqa.json,Byte-identical copy.
+data/raw/fad_static/25pct/phase1_5_piqa.json,included,data/raw/fad_static/25pct/phase1_5_piqa.json,Byte-identical copy.
+data/raw/fad_static/25pct/phase1_5_social_i_qa.json,included,data/raw/fad_static/25pct/phase1_5_social_i_qa.json,Byte-identical copy.
+data/raw/fad_static/25pct/phase1_5_winogrande.json,included,data/raw/fad_static/25pct/phase1_5_winogrande.json,Byte-identical copy.
+data/raw/fad_static/25pct/ppl_summary.csv,included,data/raw/fad_static/25pct/ppl_summary.csv,Byte-identical copy.
+data/raw/fad_static/30pct/phase1_5_ARC-Challenge.json,included,data/raw/fad_static/30pct/phase1_5_ARC-Challenge.json,Byte-identical copy.
+data/raw/fad_static/30pct/phase1_5_ARC-Easy.json,included,data/raw/fad_static/30pct/phase1_5_ARC-Easy.json,Byte-identical copy.
+data/raw/fad_static/30pct/phase1_5_hellaswag.json,included,data/raw/fad_static/30pct/phase1_5_hellaswag.json,Byte-identical copy.
+data/raw/fad_static/30pct/phase1_5_openbookqa.json,included,data/raw/fad_static/30pct/phase1_5_openbookqa.json,Byte-identical copy.
+data/raw/fad_static/30pct/phase1_5_piqa.json,included,data/raw/fad_static/30pct/phase1_5_piqa.json,Byte-identical copy.
+data/raw/fad_static/30pct/phase1_5_social_i_qa.json,included,data/raw/fad_static/30pct/phase1_5_social_i_qa.json,Byte-identical copy.
+data/raw/fad_static/30pct/phase1_5_winogrande.json,included,data/raw/fad_static/30pct/phase1_5_winogrande.json,Byte-identical copy.
+data/raw/fad_static/30pct/ppl_summary.csv,included,data/raw/fad_static/30pct/ppl_summary.csv,Byte-identical copy.
+data/README.md,excluded,,Superseded prose or older manuscript; replaced by anonymous documentation.
+deployment/README.md,included,deployment/README.md,Byte-identical copy.
+deployment/web-demo/.dockerignore,included,deployment/web-demo/.dockerignore,Byte-identical copy.
+deployment/web-demo/check_local_gpu.py,included,deployment/web-demo/check_local_gpu.py,Byte-identical copy.
+deployment/web-demo/Dockerfile,included,deployment/web-demo/Dockerfile,Byte-identical copy.
+deployment/web-demo/models/README.md,included,deployment/web-demo/models/README.md,Byte-identical copy.
+deployment/web-demo/questions.json,included,deployment/web-demo/questions.json,Byte-identical copy.
+deployment/web-demo/requirements.txt,included,deployment/web-demo/requirements.txt,Byte-identical copy.
+deployment/web-demo/runtime_code/fad_weight_quantization.py,included,deployment/web-demo/runtime_code/fad_weight_quantization.py,Byte-identical copy.
+deployment/web-demo/runtime_code/newthesis_pipeline_final_llama.py,included,deployment/web-demo/runtime_code/newthesis_pipeline_final_llama.py,Byte-identical copy.
+deployment/web-demo/runtime_code/runtime_confidence_exit_eval_final_llama.py,included,deployment/web-demo/runtime_code/runtime_confidence_exit_eval_final_llama.py,Byte-identical copy.
+deployment/web-demo/runtime_code/thesis_common_final_llama.py,included,deployment/web-demo/runtime_code/thesis_common_final_llama.py,Byte-identical copy.
+deployment/web-demo/server.py,included,deployment/web-demo/server.py,Byte-identical copy.
+deployment/web-demo/smoke_test.py,included,deployment/web-demo/smoke_test.py,Byte-identical copy.
+deployment/web-demo/start-mock.sh,included,deployment/web-demo/start-mock.sh,Byte-identical copy.
+deployment/web-demo/start.sh,included,deployment/web-demo/start.sh,Byte-identical copy.
+deployment/web-demo/static/app.js,included,deployment/web-demo/static/app.js,Byte-identical copy.
+deployment/web-demo/static/index.html,included,deployment/web-demo/static/index.html,Byte-identical copy.
+deployment/web-demo/static/styles.css,included,deployment/web-demo/static/styles.css,Byte-identical copy.
+docs/AUDIT.md,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+docs/BASELINES.md,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+docs/FILE_GUIDE.md,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+docs/METHOD.md,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+docs/RESULTS.md,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+index.html,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+LIMITATIONS.md,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+NOTICE.md,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+README.md,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+README_zh-TW.md,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+REPRODUCIBILITY.md,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+reproduction/baselines/common/eval.py,included,reproduction/baselines/common/eval.py,Byte-identical copy.
+reproduction/baselines/flap/flap_ce_runner.py,included,reproduction/baselines/flap/flap_ce_runner.py,Byte-identical copy.
+reproduction/baselines/flap/run.sh,included,reproduction/baselines/flap/run.sh,Byte-identical copy.
+reproduction/baselines/llm-streamline/run.sh,included,reproduction/baselines/llm-streamline/run.sh,Byte-identical copy.
+reproduction/baselines/llm-streamline/streamline_fair_runner.py,included,reproduction/baselines/llm-streamline/streamline_fair_runner.py,Byte-identical copy.
+reproduction/baselines/run_budget.sh,included,reproduction/baselines/run_budget.sh,Byte-identical copy.
+reproduction/baselines/tyr/build_calibration_cache.py,included,reproduction/baselines/tyr/build_calibration_cache.py,Byte-identical copy.
+reproduction/baselines/tyr/materialize_sparse_model.py,included,reproduction/baselines/tyr/materialize_sparse_model.py,Byte-identical copy.
+reproduction/baselines/tyr/run.sh,included,reproduction/baselines/tyr/run.sh,Byte-identical copy.
+reproduction/fad/config/budgets.csv,included,reproduction/fad/config/budgets.csv,Byte-identical copy.
+reproduction/fad/config/experiment_matrix.tsv,included,reproduction/fad/config/experiment_matrix.tsv,Byte-identical copy.
+reproduction/fad/core/analyze_ffn_grouping_views.py,included,reproduction/fad/core/analyze_ffn_grouping_views.py,Byte-identical copy.
+reproduction/fad/core/confidence_threshold_sweep_exit_eval_final_llama.py,included,reproduction/fad/core/confidence_threshold_sweep_exit_eval_final_llama.py,Byte-identical copy.
+reproduction/fad/core/fad_weight_quantization.py,included,reproduction/fad/core/fad_weight_quantization.py,Byte-identical copy.
+reproduction/fad/core/ffn_functional_redundancy_ddp.py,included,reproduction/fad/core/ffn_functional_redundancy_ddp.py,Byte-identical copy.
+reproduction/fad/core/flap_ce_kd_train_final_llama.py,included,reproduction/fad/core/flap_ce_kd_train_final_llama.py,Byte-identical copy.
+reproduction/fad/core/make_ffn_policy_calibration_split.py,included,reproduction/fad/core/make_ffn_policy_calibration_split.py,Byte-identical copy.
+reproduction/fad/core/newthesis_pipeline_final_llama.py,included,reproduction/fad/core/newthesis_pipeline_final_llama.py,Byte-identical copy.
+reproduction/fad/core/plot_subspace_energy_trajectory_final_llama.py,included,reproduction/fad/core/plot_subspace_energy_trajectory_final_llama.py,Byte-identical copy.
+reproduction/fad/core/prepare_7task_calibration_dataset_final_llama.py,included,reproduction/fad/core/prepare_7task_calibration_dataset_final_llama.py,Byte-identical copy.
+reproduction/fad/core/retarget_sharing_policy_by_functional_cost_final_llama.py,included,reproduction/fad/core/retarget_sharing_policy_by_functional_cost_final_llama.py,Byte-identical copy.
+reproduction/fad/core/retarget_sharing_policy_final_llama.py,included,reproduction/fad/core/retarget_sharing_policy_final_llama.py,Byte-identical copy.
+reproduction/fad/core/runtime_confidence_exit_eval_final_llama.py,included,reproduction/fad/core/runtime_confidence_exit_eval_final_llama.py,Byte-identical copy.
+reproduction/fad/core/select_ffn_zero_shot_seed_strategy.py,included,reproduction/fad/core/select_ffn_zero_shot_seed_strategy.py,Byte-identical copy.
+reproduction/fad/core/thesis_common_final_llama.py,included,reproduction/fad/core/thesis_common_final_llama.py,Byte-identical copy.
+reproduction/fad/core/train_oracle_distilled_exit_policy_final_llama.py,included,reproduction/fad/core/train_oracle_distilled_exit_policy_final_llama.py,Byte-identical copy.
+reproduction/fad/core/validate_ffn_input_gate_policy.py,included,reproduction/fad/core/validate_ffn_input_gate_policy.py,Byte-identical copy.
+reproduction/fad/scripts/run_adaptive_exit_budget.sh,included,reproduction/fad/scripts/run_adaptive_exit_budget.sh,Byte-identical copy.
+reproduction/fad/scripts/run_all_budgets.sh,included,reproduction/fad/scripts/run_all_budgets.sh,Byte-identical copy.
+reproduction/fad/scripts/run_confidence_threshold_sweep_final_llama.sh,included,reproduction/fad/scripts/run_confidence_threshold_sweep_final_llama.sh,Byte-identical copy.
+reproduction/fad/scripts/run_latest_fad_train.sh,included,reproduction/fad/scripts/run_latest_fad_train.sh,Byte-identical copy.
+reproduction/fad/scripts/run_policy_prep.sh,included,reproduction/fad/scripts/run_policy_prep.sh,Byte-identical copy.
+reproduction/fad/scripts/run_runtime_conf_exit_final_llama.sh,included,reproduction/fad/scripts/run_runtime_conf_exit_final_llama.sh,Byte-identical copy.
+reproduction/fad/scripts/run_try_to_recovery_final_llama.sh,included,reproduction/fad/scripts/run_try_to_recovery_final_llama.sh,Byte-identical copy.
+reproduction/fad/slurm/fad_budgets.sbatch,included,reproduction/fad/slurm/fad_budgets.sbatch,Byte-identical copy.
+reproduction/README.md,excluded,,Superseded prose or older manuscript; replaced by anonymous documentation.
+requirements-reproduction.txt,included,requirements-reproduction.txt,Byte-identical copy.
+scripts/verify_data.py,included,scripts/verify_data.py,Personal scanner marker anonymized; removed website-link check from main because the portfolio site is excluded; success text updated. Numeric check functions unchanged.
+styles.css,excluded,,"Identifying portfolio, citation or Git/website administration; superseded documentation."
+THIRD_PARTY.md,included,THIRD_PARTY.md,Third-party attributions retained; portfolio wording generalized; packaging scope appended.

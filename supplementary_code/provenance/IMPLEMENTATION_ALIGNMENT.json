@@ -1,0 +1,543 @@
+{
+  "category": "author_confirmed_method_settings_with_static_source_correspondence",
+  "checks": [
+    {
+      "setting": "Adapter rank",
+      "manuscript_value": 128,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        221
+      ],
+      "source_text_marker": "PRIVATE_DOWN_RANK=128",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Trainable scalar initialized to one",
+      "manuscript_value": true,
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        1477
+      ],
+      "source_text_marker": "self.scale = nn.Parameter(torch.ones",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Output factor initialized to zero",
+      "manuscript_value": true,
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        1496
+      ],
+      "source_text_marker": "nn.init.zeros_(self.lora_down.weight)",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Projection rank",
+      "manuscript_value": 256,
+      "file": "reproduction/fad/scripts/run_try_to_recovery_final_llama.sh",
+      "lines": [
+        103
+      ],
+      "source_text_marker": "ANALYSIS_RANK=\"${ANALYSIS_RANK:-256}\"",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "CE coefficient",
+      "manuscript_value": 1,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        230
+      ],
+      "source_text_marker": "LAMBDA_CE=1.0",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "FAD coefficient",
+      "manuscript_value": 1,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        98
+      ],
+      "source_text_marker": "LAMBDA_CORE=1.0",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Population variance",
+      "manuscript_value": false,
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        3629
+      ],
+      "source_text_marker": "z_layer.var(dim=0, unbiased=False)",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Metric epsilon",
+      "manuscript_value": 1e-05,
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        9614
+      ],
+      "source_text_marker": "\"--core_metric_eps\", type=float, default=1e-5",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Coordinate mean",
+      "manuscript_value": true,
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        6389
+      ],
+      "source_text_marker": "per_token_loss = per_dim_loss.mean(dim=1)",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Reliability normalization",
+      "manuscript_value": true,
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        6469
+      ],
+      "source_text_marker": "point_core_loss = point_core_loss / float(max(core_layer_weight_sum, 1e-6))",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Final prediction token",
+      "manuscript_value": "last_pred",
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        237
+      ],
+      "source_text_marker": "CORE_TOKEN_SELECTION=last_pred",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Bank LR",
+      "manuscript_value": 3e-05,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        244
+      ],
+      "source_text_marker": "PASS1_LR_BANK=3e-5",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Adapter LR",
+      "manuscript_value": 8e-05,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        245
+      ],
+      "source_text_marker": "PASS1_LR_ADAPTER=8e-5",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Training steps",
+      "manuscript_value": 7500,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        242
+      ],
+      "source_text_marker": "PASS1_STEPS=7500",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Warmup",
+      "manuscript_value": 750,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        247
+      ],
+      "source_text_marker": "PASS1_LR_WARMUP_STEPS=750",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Validation interval",
+      "manuscript_value": 500,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        252
+      ],
+      "source_text_marker": "PASS1_VAL_EVERY=500",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Checkpoint selection",
+      "manuscript_value": "decision_ce",
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        256
+      ],
+      "source_text_marker": "PASS1_VAL_SELECTION_METRIC=decision_ce",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Exclude step-zero candidate",
+      "manuscript_value": true,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        257
+      ],
+      "source_text_marker": "PASS1_VAL_INCLUDE_STEP0_CANDIDATE=False",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Evaluation normalization",
+      "manuscript_value": "none",
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        266
+      ],
+      "source_text_marker": "EVAL_LENGTH_NORM=none",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Scaled bank plus parallel adapter",
+      "manuscript_value": "s*F(x)+UVx",
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        1557
+      ],
+      "source_text_marker": "out = out + self.lora_down(self.lora_up(hidden_states)) * self.lora_scaling",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Bank scaling",
+      "manuscript_value": "trainable layer scalar",
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        1555
+      ],
+      "source_text_marker": "out = base_out * self.scale",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "LoRA multiplier",
+      "manuscript_value": "alpha/rank",
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        1492
+      ],
+      "source_text_marker": "self.lora_scaling = self.lora_alpha / float(self.lora_rank)",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Default alpha equals chosen private rank",
+      "manuscript_value": 128,
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        9711
+      ],
+      "source_text_marker": "args.lora_alpha = private_down_alpha if private_down_alpha > 0.0 else float(args.lora_rank)",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Coordinate-variance stabilization",
+      "manuscript_value": "clip then add epsilon",
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        3536,
+        3552,
+        3619,
+        3631
+      ],
+      "source_text_marker": ") + tau_eps",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Reliability lower and upper limits",
+      "manuscript_value": [
+        0.1,
+        1.0
+      ],
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        1266
+      ],
+      "source_text_marker": "return torch.clamp(reliability, min=0.1, max=1.0)",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Batch reduction",
+      "manuscript_value": "mean",
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        6393
+      ],
+      "source_text_marker": "layer_core = per_token_loss.mean()",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Metric diagonal interpretation",
+      "manuscript_value": "covariance",
+      "file": "reproduction/fad/scripts/run_try_to_recovery_final_llama.sh",
+      "lines": [
+        166
+      ],
+      "source_text_marker": "CORE_METRIC_DIAG_MODE=\"${CORE_METRIC_DIAG_MODE:-covariance}\"",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Metric trace normalization",
+      "manuscript_value": false,
+      "file": "reproduction/fad/scripts/run_try_to_recovery_final_llama.sh",
+      "lines": [
+        164
+      ],
+      "source_text_marker": "CORE_METRIC_TRACE_NORMALIZE=\"${CORE_METRIC_TRACE_NORMALIZE:-False}\"",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Metric inverse standard deviation",
+      "manuscript_value": "sqrt precision",
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        4187
+      ],
+      "source_text_marker": "return torch.sqrt(precision_diag)",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "No last-pred token importance weighting",
+      "manuscript_value": "none",
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        4120
+      ],
+      "source_text_marker": "if mode in {\"\", \"last_pred\", \"single\", \"anchor\"}",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Per-device 3B batch",
+      "manuscript_value": 8,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        38,
+        39
+      ],
+      "source_text_marker": "BATCH_SIZE=8",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Default GPU count",
+      "manuscript_value": 4,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        18
+      ],
+      "source_text_marker": "NUM_GPUS=\"${NUM_GPUS:-4}\"",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Gradient accumulation",
+      "manuscript_value": 1,
+      "file": "reproduction/fad/scripts/run_try_to_recovery_final_llama.sh",
+      "lines": [
+        141
+      ],
+      "source_text_marker": "PASS1_GRAD_ACCUM_STEPS=\"${PASS1_GRAD_ACCUM_STEPS:-1}\"",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Context cutoff",
+      "manuscript_value": 384,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        220
+      ],
+      "source_text_marker": "CUTOFF_LEN=384",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Decision prompt",
+      "manuscript_value": "decision_aligned",
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        226
+      ],
+      "source_text_marker": "TRAINING_PROMPT_MODE=decision_aligned",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Decision loss",
+      "manuscript_value": "decision",
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        227
+      ],
+      "source_text_marker": "LOSS_SCOPE=decision",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "FAD token count",
+      "manuscript_value": 1,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        238
+      ],
+      "source_text_marker": "CORE_CANDIDATE_TOKENS=1",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Logit-KL alternative temperature",
+      "manuscript_value": 2.0,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        232
+      ],
+      "source_text_marker": "KD_TEMPERATURE=2.0",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Optimizer",
+      "manuscript_value": "AdamW",
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        5571
+      ],
+      "source_text_marker": "optimizer = torch.optim.AdamW(optimizer_groups",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Cosine learning rate schedule",
+      "manuscript_value": "warmup_cosine",
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        246
+      ],
+      "source_text_marker": "PASS1_LR_SCHEDULE=warmup_cosine",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Minimum learning rate ratio",
+      "manuscript_value": 0.01,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        249
+      ],
+      "source_text_marker": "PASS1_LR_MIN_RATIO=0.01",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Weight decay",
+      "manuscript_value": 0.01,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        250
+      ],
+      "source_text_marker": "PASS1_WEIGHT_DECAY=0.01",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Validation maximum records",
+      "manuscript_value": 2048,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        253
+      ],
+      "source_text_marker": "PASS1_VAL_MAX_RECORDS=2048",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Validation seed follows training seed",
+      "manuscript_value": "training seed",
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        255
+      ],
+      "source_text_marker": "PASS1_VAL_SEED=\"${SEED}\"",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Checkpoint minimum improvement",
+      "manuscript_value": 1e-06,
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        258
+      ],
+      "source_text_marker": "PASS1_VAL_MIN_IMPROVEMENT=0.000001",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Checkpoint comparison",
+      "manuscript_value": "lower decision CE",
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        5958
+      ],
+      "source_text_marker": "cur_val_loss < (best_val_loss - float(val_min_improvement))",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Legacy residual-update PCA source",
+      "manuscript_value": "velocity_pca",
+      "file": "reproduction/fad/scripts/run_try_to_recovery_final_llama.sh",
+      "lines": [
+        104
+      ],
+      "source_text_marker": "ATLAS_PROJECTION_BASIS_SOURCE=\"${ATLAS_PROJECTION_BASIS_SOURCE:-velocity_pca}\"",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Legacy teacher-update PCA alias",
+      "manuscript_value": "teacher_velocity_pca",
+      "file": "reproduction/fad/core/newthesis_pipeline_final_llama.py",
+      "lines": [
+        1034
+      ],
+      "source_text_marker": "if source_norm in {\"velocity\", \"velocity_pca\", \"teacher_velocity_pca\", \"delta\", \"delta_pca\"}",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Directional structural score",
+      "manuscript_value": "delta NLL plus weighted KL",
+      "file": "reproduction/fad/core/ffn_functional_redundancy_ddp.py",
+      "lines": [
+        565
+      ],
+      "source_text_marker": "row[\"merge_cost\"] = float(row[\"delta_nll\"]) + float(kl_weight) * float(row[\"kl_baseline_to_intervention\"])",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Functional complete-link score",
+      "manuscript_value": "negative symmetric cost",
+      "file": "reproduction/fad/core/analyze_ffn_grouping_views.py",
+      "lines": [
+        1042
+      ],
+      "source_text_marker": "functional_similarity = -symmetric_cost",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Group linkage",
+      "manuscript_value": "complete_link",
+      "file": "reproduction/fad/core/analyze_ffn_grouping_views.py",
+      "lines": [
+        1210
+      ],
+      "source_text_marker": "\"group_linkage\": \"complete_link\"",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Training launcher records a contract",
+      "manuscript_value": "run_contract.json",
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        150
+      ],
+      "source_text_marker": "\"${OUT_ROOT}/provenance/run_contract.json\"",
+      "verification_scope": "static implementation correspondence"
+    },
+    {
+      "setting": "Training launcher records input hashes",
+      "manuscript_value": "input_hashes.sha256",
+      "file": "reproduction/fad/scripts/run_latest_fad_train.sh",
+      "lines": [
+        147
+      ],
+      "source_text_marker": "> \"${OUT_ROOT}/provenance/input_hashes.sha256\"",
+      "verification_scope": "static implementation correspondence"
+    }
+  ],
+  "scope": "Static correspondence of the primary recipe and unchanged original research execution files."
+}

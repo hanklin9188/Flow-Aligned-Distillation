@@ -1,0 +1,14 @@
+dataset,family,source,source_line,training_seed,verification
+objectives,primary_three_seed,tab:objective-main,383,"[42, 43, 44]",transcription checked against supplied TeX; not raw-run verified
+fad_seeds,primary_three_seed,tab:app-seeds,907,not supplied,transcription checked against supplied TeX; not raw-run verified
+assignment,assignment_single_run,tab:app-sharing-policy,1288,not supplied,transcription checked against supplied TeX; not raw-run verified
+basis,seed44_components,tab:app-coordinate-controls,945,44,transcription checked against supplied TeX; not raw-run verified
+metric,seed44_components,tab:app-metric-controls,945,44,transcription checked against supplied TeX; not raw-run verified
+transport,seed44_PIQA_diagnostics,tab:app-transport-diagnostics,1009,44,transcription checked against supplied TeX; not raw-run verified
+energy,single_run_geometry,tab:app-subspace-energy,985,not supplied,transcription checked against supplied TeX; not raw-run verified
+external,external_nominal_single_run,tab:external-main,512,not supplied,transcription checked against supplied TeX; not raw-run verified
+external_mmlu,external_mmlu_single_run,tab:external-main,512,not supplied,transcription checked against supplied TeX; not raw-run verified
+stress,D1_stress_single_run,tab:app-compression-objectives,1101,not supplied,transcription checked against supplied TeX; not raw-run verified
+generic,E_single_run,tab:app-c4-objectives,1215,not supplied,transcription checked against supplied TeX; not raw-run verified
+replay,E_replay_single_run,tab:app-c4-remedies,1244,not supplied,transcription checked against supplied TeX; not raw-run verified
+nested,D2_nested_fixed_geometry_single_run,original Figure D.2 vector paths; details in nested_vector_extraction.json,,not supplied,vector extraction; raw checkpoints/geometry not independently verified

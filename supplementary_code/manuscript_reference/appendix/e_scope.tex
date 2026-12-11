@@ -1,0 +1,81 @@
+\section{Generic-Language Likelihood and Existing Mitigation}
+\label{app:scope}
+
+\subsection{Evaluator reference and objective comparison}
+The uncompressed reference provides a sanity check that generic-language NLL is in an ordinary range before recovery. Task-aligned structural recovery degrades C4 under every objective. Logit KL is less degraded than FAD. The likelihood comparison includes all-token logit supervision, whereas FAD reads the final valid token. This is a protocol distinction, not a claim that the comparison isolates geometry alone on every token.
+\begin{table}[H]
+\caption{Uncompressed WikiText-2/C4 likelihood references. Lower NLL and perplexity are better.}
+\label{tab:app-generic-sanity}
+\centering
+\small
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Wiki NLL} & \textbf{Wiki PPL}
+& \textbf{C4 NLL} & \textbf{C4 PPL}\\
+\midrule
+Base model & 2.233 & 9.33 & 2.456 & 11.66\\
+Teacher & 2.518 & 12.41 & 2.760 & 15.80\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\caption{Single-run C4 likelihood under recovery objectives. These values demonstrate a boundary to generic-language preservation.}
+\label{tab:app-c4-objectives}
+\centering
+\small
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Objective} & \textbf{C4 NLL} & \textbf{C4 PPL}\\
+\midrule
+CE only & 15.963 & 8,566,947\\
+Logit KL & \textbf{9.024} & \textbf{8,298}\\
+Hidden MSE & 12.030 & 167,631\\
+Ambient & 13.535 & 755,494\\
+Isotropic & 14.091 & 1,316,761\\
+FAD & 14.011 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Existing replay and KL interventions}
+The replay and auxiliary-KL interventions extend the primary CE--FAD setting. Mild replay uses ratio 1/10, strong replay 1/4, and the additional KL coefficient is 0.25. Mild replay reduces C4 NLL from 14.011 to 6.398 (a 7.613 reduction, 54.34\% relative to the displayed FAD NLL), while MMLU-5 changes from 54.10 to 52.82. Commonsense changes from 85.30 to 85.40. This mitigates the likelihood degradation but does not restore dense-teacher NLL 2.760.
+\begin{table}[H]
+\caption{Existing single-run mitigation evidence. FAD anchor, KL, and replay variants belong to this family; they are not new experiments or primary three-seed means.}
+\label{tab:app-c4-remedies}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Variant} & \textbf{Common.} & \textbf{M0} & \textbf{M5}
+& \textbf{Wiki NLL} & \textbf{C4 NLL} & \textbf{C4 PPL}\\
+\midrule
+FAD anchor & 85.30 & \textbf{51.97} & \textbf{54.10} & 13.121 & 14.011 & --\\
+FAD + KL(.25) & 85.07 & 41.34 & 52.07 & 10.149 & 10.574 & 39,111\\
+\textbf{FAD + mild replay (1/10)} & \textbf{85.40} & 47.22 & 52.82
+& \textbf{6.687} & \textbf{6.398} & \textbf{600.8}\\
+FAD + strong replay (1/4) & 85.27 & 45.64 & 52.67 & 7.534 & 7.189 & 1,324.6\\
+FAD + KL + replay & 84.87 & 41.61 & 52.08 & 7.375 & 7.474 & 1,761.9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{NLL and perplexity rounding}
+NLL is shown to three decimals, while large perplexities are rounded to integers. Exponentiating the displayed NLL alone need not recover displayed perplexity. Interval checks against $\exp([\mathrm{NLL}-0.0005,\mathrm{NLL}+0.0005])$ explain the other primary objective pairs, but not the FAD pair: the archived perplexity 1,215,258 lies just outside the interval for NLL 14.011, even allowing integer rounding. Its incompatible perplexity is omitted in both tables rather than replaced by an invented value. Unrounded token losses are among the archive items in Appendix~\ref{sec:archive}. Only NLL is used in the main paper's generic-language claims.
+
+\subsection{Experiment-family manifest}
+The manifest distinguishes experiment families and training/evaluation seeds. A dash marks an archive field not supplied; these fields are consolidated in Appendix~\ref{sec:archive}. The teacher is LoRA-fine-tuned and merged, and training selects the lowest validation decision-CE.
+\begin{table}[H]\caption{Compact family manifest. CS: seven-task commonsense macro; $r$: projection rank; $\rho$: adapter rank.}\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{p{.17\linewidth}p{.21\linewidth}p{.18\linewidth}p{.13\linewidth}p{.20\linewidth}}\toprule
+Family & Structure/geometry & Objective & Train/eval seed & Evaluation and artifact\\\midrule
+Primary & 3B, $K=19$, restricted-late; $\rho=128,r=256$ & Six objectives & 42,43,44 /44 & CS, MMLU; Table 1 of original TeX\\
+Assignment & 3B, $K=19$; five policies & Fixed recovery & --/-- & CS; original sharing-policy table\\
+Components & Primary structure; basis or scale varies & CE+geometric term &44/44 & CS, MMLU, PIQA; original Appendix C\\
+Stress D.1 & 3B, $K=19,17,15$; manifests -- & Five objectives &Single run/-- & CS, MMLU; original D.1 table\\
+Nested D.2 & $K=22,19,17,15$; nested partitions; fixed geometry & CE+FAD &--/-- & CS, loss; original vector figures\\
+Generic/replay & 3B anchor; exact hashes -- & Six losses; KL/replay variants &Single run/-- & C4, Wiki, MMLU; original Appendix E\\
+External &3B/8B, nominal 15/20/25\%; exact counts -- & Complete frameworks &Single run/-- & CS, MMLU; original main external table\\\bottomrule
+\end{tabular}\end{table}
+The external dense reference is $82.30\%$ CS and $49.42/51.20\%$ MMLU; These are external-family references, not primary-objective reference rows or absolute retention baselines. Equal displayed student scores do not establish identical checkpoints.

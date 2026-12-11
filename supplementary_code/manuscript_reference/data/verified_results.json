@@ -1,0 +1,664 @@
+{
+  "verification_scope": "Verified transcription/arithmetic only. No raw-run verification.",
+  "results": {
+    "objectives": {
+      "columns": [
+        "objective",
+        "commonsense_mean",
+        "commonsense_sd",
+        "mmlu0_mean",
+        "mmlu0_sd",
+        "mmlu5_mean",
+        "mmlu5_sd"
+      ],
+      "rows": [
+        [
+          "CE only",
+          85.1,
+          0.57,
+          33.37,
+          5.34,
+          34.08,
+          4.47
+        ],
+        [
+          "Logit KL",
+          84.91,
+          0.08,
+          39.88,
+          1.12,
+          43.38,
+          0.47
+        ],
+        [
+          "Hidden-state MSE",
+          85.06,
+          0.07,
+          44.26,
+          2.21,
+          45.71,
+          2.31
+        ],
+        [
+          "Ambient Update MSE",
+          85.17,
+          0.39,
+          40.99,
+          1.47,
+          43.5,
+          1.42
+        ],
+        [
+          "Projected isotropic",
+          84.96,
+          0.06,
+          45.02,
+          0.72,
+          48.6,
+          1.12
+        ],
+        [
+          "FAD",
+          84.84,
+          0.42,
+          47.55,
+          3.84,
+          52.09,
+          1.96
+        ]
+      ],
+      "source_label": "tab:objective-main",
+      "source_line": 383,
+      "source_sha256": "0c8546591a0c838f994545c20014d4e3250c351e924d701ab9e64c963e1ac06d",
+      "verification": "transcription checked against supplied TeX; not raw-run verified",
+      "training_seeds": [
+        42,
+        43,
+        44
+      ],
+      "evaluation_seed": 44,
+      "family": "primary_three_seed",
+      "K": 19
+    },
+    "fad_seeds": {
+      "columns": [
+        "training_seed",
+        "commonsense",
+        "mmlu0",
+        "mmlu5"
+      ],
+      "rows": [
+        [
+          42,
+          84.47,
+          44.99,
+          50.19
+        ],
+        [
+          43,
+          84.76,
+          45.7,
+          51.99
+        ],
+        [
+          44,
+          85.3,
+          51.97,
+          54.1
+        ]
+      ],
+      "source_label": "tab:app-seeds",
+      "source_line": 907,
+      "source_sha256": "ba8051d0eb49a8aef4878ce009340c689b7631d6c577882c739f5043e927033a",
+      "verification": "transcription checked against supplied TeX; not raw-run verified",
+      "family": "primary_three_seed"
+    },
+    "assignment": {
+      "columns": [
+        "policy",
+        "commonsense"
+      ],
+      "rows": [
+        [
+          "Restricted-late",
+          85.3
+        ],
+        [
+          "Random",
+          82.52
+        ],
+        [
+          "Unrestricted CL",
+          80.36
+        ],
+        [
+          "Same-regime CL",
+          80.32
+        ],
+        [
+          "Adjacent",
+          65.74
+        ]
+      ],
+      "source_label": "tab:app-sharing-policy",
+      "source_line": 1288,
+      "source_sha256": "59469795e8fa8282c247c64939c22847101fecc91c20d81b10287a6165e1eef2",
+      "verification": "transcription checked against supplied TeX; not raw-run verified",
+      "K": 19,
+      "family": "assignment_single_run",
+      "seed": "numeric training seed unavailable"
+    },
+    "basis": {
+      "columns": [
+        "basis",
+        "commonsense",
+        "mmlu0",
+        "mmlu5"
+      ],
+      "rows": [
+        [
+          "Random",
+          85.28,
+          47.62,
+          52.37
+        ],
+        [
+          "Hidden-state PCA",
+          85.01,
+          40.85,
+          48.49
+        ],
+        [
+          "Residual-update PCA",
+          85.3,
+          51.97,
+          54.1
+        ]
+      ],
+      "source_label": "tab:app-coordinate-controls",
+      "source_line": 945,
+      "source_sha256": "963dadaddc3b23b1cd63b50f4af441c979e1a3daafc50f0f0251509d192864e5",
+      "verification": "transcription checked against supplied TeX; not raw-run verified",
+      "family": "seed44_components",
+      "training_seed": 44
+    },
+    "metric": {
+      "columns": [
+        "metric",
+        "commonsense",
+        "mmlu0",
+        "mmlu5"
+      ],
+      "rows": [
+        [
+          "Isotropic",
+          85.03,
+          45.73,
+          47.58
+        ],
+        [
+          "Global",
+          85.38,
+          48.22,
+          51.83
+        ],
+        [
+          "Shrinkage",
+          85.31,
+          49.6,
+          52.66
+        ],
+        [
+          "Layer-conditioned",
+          85.3,
+          51.97,
+          54.1
+        ]
+      ],
+      "source_label": "tab:app-metric-controls",
+      "source_line": 945,
+      "source_sha256": "963dadaddc3b23b1cd63b50f4af441c979e1a3daafc50f0f0251509d192864e5",
+      "verification": "transcription checked against supplied TeX; not raw-run verified",
+      "family": "seed44_components",
+      "training_seed": 44
+    },
+    "transport": {
+      "columns": [
+        "objective",
+        "final_state",
+        "ambient_velocity",
+        "teacher_standardized",
+        "cosine",
+        "norm_ratio"
+      ],
+      "rows": [
+        [
+          "Hidden MSE",
+          77.08,
+          5.79,
+          19.33,
+          0.503,
+          0.739
+        ],
+        [
+          "Ambient Update MSE",
+          90.65,
+          6.63,
+          21.53,
+          0.45,
+          0.901
+        ],
+        [
+          "FAD",
+          84.64,
+          6.97,
+          16.6,
+          0.581,
+          0.972
+        ]
+      ],
+      "source_label": "tab:app-transport-diagnostics",
+      "source_line": 1009,
+      "source_sha256": "91cf061ad91342256c815a74d9964d7076713a29fce0590b3f5ed34dd790120f",
+      "verification": "transcription checked against supplied TeX; not raw-run verified",
+      "family": "seed44_PIQA_diagnostics",
+      "training_seed": 44
+    },
+    "energy": {
+      "columns": [
+        "data",
+        "pca",
+        "random"
+      ],
+      "rows": [
+        [
+          "PIQA",
+          45.2,
+          8.25
+        ],
+        [
+          "WikiText-2",
+          20.83,
+          8.3
+        ],
+        [
+          "C4",
+          20.42,
+          8.3
+        ]
+      ],
+      "source_label": "tab:app-subspace-energy",
+      "source_line": 985,
+      "source_sha256": "4dfaab74dc91f986262a86139bdb3fca9b41c4a5e7840fa501004e3423b264fe",
+      "verification": "transcription checked against supplied TeX; not raw-run verified"
+    },
+    "external": {
+      "columns": [
+        "backbone",
+        "nominal_reduction",
+        "FLAP",
+        "Tyr",
+        "Streamline",
+        "FAD"
+      ],
+      "rows": [
+        [
+          "8B",
+          15,
+          79.83,
+          83.61,
+          86.86,
+          87.67
+        ],
+        [
+          "8B",
+          20,
+          76.99,
+          81.72,
+          86.87,
+          87.66
+        ],
+        [
+          "3B",
+          15,
+          70.59,
+          79.3,
+          81.29,
+          85.38
+        ],
+        [
+          "3B",
+          25,
+          63.89,
+          72.71,
+          81.25,
+          85.03
+        ]
+      ],
+      "source_label": "tab:external-main",
+      "source_line": 512,
+      "source_sha256": "b44694ba4302d19c81b9c3b401b8b06253cf1dbfbc31223b3d36f8406176f14f",
+      "verification": "transcription checked against supplied TeX; not raw-run verified",
+      "family": "external_nominal_single_run",
+      "exact_count_manifest_available": false
+    },
+    "external_mmlu": {
+      "columns": [
+        "method",
+        "reported_reduction",
+        "mmlu0",
+        "mmlu5"
+      ],
+      "rows": [
+        [
+          "Dense teacher",
+          0,
+          49.42,
+          51.2
+        ],
+        [
+          "FLAP",
+          20.05,
+          35.29,
+          36.36
+        ],
+        [
+          "Tyr",
+          20,
+          40.31,
+          40.41
+        ],
+        [
+          "Streamline",
+          18.8,
+          47.3,
+          49.22
+        ],
+        [
+          "FAD",
+          20.93,
+          51.97,
+          54.1
+        ]
+      ],
+      "source_label": "tab:external-main",
+      "source_line": 512,
+      "source_sha256": "b44694ba4302d19c81b9c3b401b8b06253cf1dbfbc31223b3d36f8406176f14f",
+      "verification": "transcription checked against supplied TeX; not raw-run verified",
+      "family": "external_mmlu_single_run"
+    },
+    "stress": {
+      "columns": [
+        "K",
+        "reported_reduction",
+        "objective",
+        "commonsense",
+        "mmlu0",
+        "mmlu5"
+      ],
+      "rows": [
+        [
+          19,
+          20.93,
+          "Logit KL",
+          84.97,
+          40.73,
+          42.99
+        ],
+        [
+          19,
+          20.93,
+          "Hidden MSE",
+          84.98,
+          45.72,
+          47.64
+        ],
+        [
+          19,
+          20.93,
+          "Ambient",
+          85.53,
+          41.77,
+          45.04
+        ],
+        [
+          19,
+          20.93,
+          "Isotropic",
+          85.03,
+          45.73,
+          47.58
+        ],
+        [
+          19,
+          20.93,
+          "FAD",
+          85.3,
+          51.97,
+          54.1
+        ],
+        [
+          17,
+          25.58,
+          "Logit KL",
+          77.37,
+          36.36,
+          39.02
+        ],
+        [
+          17,
+          25.58,
+          "Hidden MSE",
+          77.74,
+          38.63,
+          36.38
+        ],
+        [
+          17,
+          25.58,
+          "Ambient",
+          76.31,
+          30.12,
+          27.15
+        ],
+        [
+          17,
+          25.58,
+          "Isotropic",
+          77.36,
+          30.27,
+          31.23
+        ],
+        [
+          17,
+          25.58,
+          "FAD",
+          78.69,
+          37.46,
+          31.95
+        ],
+        [
+          15,
+          30.23,
+          "Logit KL",
+          71.11,
+          28.85,
+          31.49
+        ],
+        [
+          15,
+          30.23,
+          "Hidden MSE",
+          70.01,
+          28.27,
+          29.25
+        ],
+        [
+          15,
+          30.23,
+          "Ambient",
+          67.87,
+          23.24,
+          23.04
+        ],
+        [
+          15,
+          30.23,
+          "Isotropic",
+          71.81,
+          28.78,
+          29.08
+        ],
+        [
+          15,
+          30.23,
+          "FAD",
+          73.32,
+          26.88,
+          28.44
+        ]
+      ],
+      "source_label": "tab:app-compression-objectives",
+      "source_line": 1101,
+      "source_sha256": "85ce51a05d01f74a145e31296e45165de72bb14cb0fa0d4f47e11a39e750a199",
+      "verification": "transcription checked against supplied TeX; not raw-run verified",
+      "family": "D1_stress_single_run"
+    },
+    "generic": {
+      "columns": [
+        "objective",
+        "c4_nll",
+        "c4_ppl"
+      ],
+      "rows": [
+        [
+          "CE only",
+          15.963,
+          8566947
+        ],
+        [
+          "Logit KL",
+          9.024,
+          8298
+        ],
+        [
+          "Hidden MSE",
+          12.03,
+          167631
+        ],
+        [
+          "Ambient",
+          13.535,
+          755494
+        ],
+        [
+          "Isotropic",
+          14.091,
+          1316761
+        ],
+        [
+          "FAD",
+          14.011,
+          1215258
+        ]
+      ],
+      "source_label": "tab:app-c4-objectives",
+      "source_line": 1215,
+      "source_sha256": "53bad04523448bd32b158dd906a47e07a3409775f4701925486ec0702b53f938",
+      "verification": "transcription checked against supplied TeX; not raw-run verified",
+      "family": "E_single_run"
+    },
+    "replay": {
+      "columns": [
+        "variant",
+        "commonsense",
+        "mmlu0",
+        "mmlu5",
+        "wiki_nll",
+        "c4_nll",
+        "c4_ppl"
+      ],
+      "rows": [
+        [
+          "FAD",
+          85.3,
+          51.97,
+          54.1,
+          13.121,
+          14.011,
+          1215258
+        ],
+        [
+          "FAD + KL",
+          85.07,
+          41.34,
+          52.07,
+          10.149,
+          10.574,
+          39111
+        ],
+        [
+          "Mild replay",
+          85.4,
+          47.22,
+          52.82,
+          6.687,
+          6.398,
+          600.8
+        ],
+        [
+          "Strong replay",
+          85.27,
+          45.64,
+          52.67,
+          7.534,
+          7.189,
+          1324.6
+        ],
+        [
+          "KL + replay",
+          84.87,
+          41.61,
+          52.08,
+          7.375,
+          7.474,
+          1761.9
+        ]
+      ],
+      "source_label": "tab:app-c4-remedies",
+      "source_line": 1244,
+      "source_sha256": "1707ba0266e24f1eb143c5db082cd2c7ee622d015e5582a886a70cb9923e9d60",
+      "verification": "transcription checked against supplied TeX; not raw-run verified",
+      "family": "E_replay_single_run"
+    },
+    "nested": {
+      "K": [
+        22,
+        19,
+        17,
+        15
+      ],
+      "reported_reduction": [
+        13.95,
+        20.93,
+        25.58,
+        30.23
+      ],
+      "fad_loss_approx": [
+        0.104,
+        0.125,
+        0.144,
+        0.176
+      ],
+      "commonsense_approx": [
+        85.38,
+        85.3,
+        85.03,
+        83.2
+      ],
+      "family": "D2_nested_fixed_geometry_single_run",
+      "source": "original Figure D.2 vector paths; details in nested_vector_extraction.json",
+      "verification": "vector extraction; raw checkpoints/geometry not independently verified"
+    }
+  }
+}

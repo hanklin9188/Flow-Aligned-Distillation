@@ -1,0 +1,59 @@
+\section{Implementation, Accounting, and Provenance}
+\label{app:implementation}
+\subsection{Model and training configuration}
+We use Llama-3.2-3B with 28 logical layers and 19 shared FFN banks. Table~\ref{tab:implementation} summarizes the author-confirmed implementation settings.
+\begin{table}[H]\caption{Model and recovery configuration.}\label{tab:implementation}\centering\small
+\begin{tabular}{ll}\toprule
+Component & Setting\\\midrule
+Private adapter rank & $\rho=128$\\
+Base FFN output & Trainable scalar $s_\ell$, initialized to one\\
+FAD layer aggregation & Fixed teacher reliability, normalized by its sum\\
+FAD coordinate reduction & Mean over $r$ coordinates\\
+Checkpoint selection & Lowest validation decision-CE\\\bottomrule\end{tabular}
+\end{table}
+The Llama-3.2-3B student has 28 logical layers, 19 unique FFN banks, and projection rank $r=256$. The full-parallel adapter computes $s_\ell F(\xi;W^{g(\ell)})+UV\xi$. Its LoRA alpha is 128, giving a fixed multiplier one. The scalar starts at one, the output factor $U$ starts at zero, and $V$ uses the framework's default linear initialization. Banks, factors, and scalars are optimized; the other student weights are frozen. Scalars belong to the adapter optimizer group. Attention depth is retained.
+
+\subsection{Recovery and checkpoint selection}
+We use decision-aligned prompts, decision-token CE, last-prediction-token FAD with one candidate token, and CE/FAD coefficients both one. Point-FAD is active; token KL, hidden-state, geodesic, and manifold terms are disabled in FAD. Logit-KL alternatives use temperature two. We optimize with AdamW, bank learning rate $3\times10^{-5}$, adapter/scalar learning rate $8\times10^{-5}$, 750 warmup steps, cosine decay with minimum LR ratio 0.01, weight decay 0.01, and 7,500 steps. The 3B runs use four GPUs, per-device batch eight and gradient accumulation one (global batch 32), with context cutoff 384.
+
+Validation occurs every 500 steps, using at most 2,048 validation records and the training seed for validation sampling. We select the checkpoint minimizing validation decision-CE, with minimum improvement $10^{-6}$; step zero is excluded as a candidate. MMLU is not the checkpoint-selection criterion. Common numerical coefficients do not establish equally optimal tuning across objectives.
+
+\subsection{Geometry, reliability, and reduction}
+Teacher layer-coordinate variances use population variance (\texttt{unbiased=False}), clipping followed by additive stabilization: $\Sigma_{\ell,ii}=\max(\widehat{\operatorname{Var}}[Z_{T,i}^{(\ell)}],\epsilon)+\epsilon$. We use $\epsilon=10^{-5}$ and covariance-diagonal weighting without trace normalization. Group PCA is a variance-based coordinate choice, not semantic feature selection.
+
+Let $H_\ell$ be the entropy of the layer's calibration code histogram and $R_\ell$ its RMS residual relative to code centers. Over all calibration layers define $H_{\max}=\max(\max_jH_j,10^{-6})$, $R_{\max}=\max(\max_jR_j,10^{-6})$. We compute
+\begin{equation}
+\gamma_\ell=\operatorname{clip}_{[0.1,1]}\left[\tfrac12\left(1-\operatorname{clip}_{[0,1]}(H_\ell/H_{\max})\right)+\tfrac12\left(1-\operatorname{clip}_{[0,1]}(R_\ell/R_{\max})\right)\right].
+\end{equation}
+These are fixed calibration reliability weights, not correctness probabilities. With \texttt{last\_pred}, token importance weighting returns no additional weights. Each layer averages squared standardized error over coordinates and batch elements; the layer contributions are multiplied by $\gamma_\ell$ and divided by $\sum_{\ell\in\cS}\gamma_\ell$. This is Eq.~\eqref{eq:fad}, including its $1/r$ factor. 
+
+\subsection{Structural partition and parameter inventory}
+The $K=19$ partition contains groups 16--18 and 19--26, with all other layers private (zero-based). Their nine removed banks give $28-9=19$. 
+
+Under the standard reference configuration $D=3072$, intermediate width 8192, 24 attention heads, eight KV heads, vocabulary 128256, and tied embedding/readout weights, one FFN has $75{,}497{,}472$ parameters. Counting tied embeddings once gives $P_T=3{,}212{,}749{,}824$ and $P_{\mathrm{fixed}}=1{,}098{,}820{,}608$. The reference configuration is a public copy\footnote{\href{https://huggingface.co/nicolaadrah/Llama-3.2-3B/blob/main/config.json}{Public Llama-3.2-3B configuration}, accessed December 12, 2026; not the experiment checkpoint.}; these counts are configuration-derived.
+
+All-layer rank-128 factors contain $2\cdot28\cdot3072\cdot128=22{,}020{,}096$ parameters; the 28 trainable scalars add 28. Thus $P(K,128)=P_{\mathrm{fixed}}+KP_{\FFN}+22{,}020{,}124$.
+\begin{table}[H]\caption{Reference-configuration parameter accounting, including all adapters and scalars. Derived counts include all logical-layer adapters and scalars; experimental budgets remain nominal.}\centering\small
+\begin{tabular}{rrrr}\toprule
+$K$ & Nominal (\%) & Student unique parameters & Derived reduction (\%)\\\midrule
+22 & 13.95 & 2,781,785,116 & 13.41 \\
+19 & 20.93 & 2,555,292,700 & 20.46 \\
+17 & 25.58 & 2,404,297,756 & 25.16 \\
+15 & 30.23 & 2,253,302,812 & 29.86 \\
+\bottomrule\end{tabular}\end{table}
+At $K=19$, the derived student has $2{,}555{,}292{,}700$ parameters, of which $1{,}456{,}472{,}092$ are bank/adapter/scalar parameters under the stated trainable mask. FFN-bank-only reduction is $9/28=32.14\%$. Frozen tensors remain in total storage; tied tensors count once. Nominal $20.93\%$ is not silently replaced by the derived total-model reduction. 
+
+\subsection{Evaluation and result provenance}
+We use \texttt{commonsense\_170k} train/validation sizes 161,899/8,521 and a LoRA-fine-tuned merged teacher. Commonsense macro is the unweighted seven-task mean over PIQA, Social-IQA, HellaSwag, WinoGrande, ARC-Challenge, ARC-Easy, and OpenBookQA. MMLU uses 14,042 questions, zero/five shots, \texttt{lm\_eval} v0.4.12, and evaluation seed 44; primary training seeds are 42, 43, and 44. Training and evaluation seeds have different roles.
+
+A separate released-checkpoint family has static $K=19$ commonsense accuracy $85.66\%$ and a framework three-seed summary $82.70\pm0.30\%$. Neither replaces the six-objective table's $84.84\pm0.42\%$ FAD summary. Primary objective, component/diagnostic, structural assignment, D.1 stress, D.2 nested, generic/replay, and external studies remain separate families. 
+
+\subsection{Supplementary archive and implementation verification}
+\label{sec:archive}
+The accompanying \texttt{supplementary\_code} archive provides the research implementation, original launchers and configurations, available result artifacts, and current manuscript reference excerpts. Its code map connects functional allocation, teacher-induced residual geometry, and computational recovery to their source entry points. The alignment guide documents the rank-128 training override, trainable FFN scalars, frozen teacher reliability, coordinate-mean reduction, and validation decision-CE selection. Terminology correspondences preserve executable and configuration identifiers (Appendix~\ref{app:terminology}).
+
+Read-only verification checks source markers and file hashes, recomputes archived-result arithmetic, and compares the reference excerpts with the manuscript. Original research code, launchers, configurations, and numerical artifacts are preserved byte for byte. These checks concern implementation correspondence and archive integrity; they introduce no changes to the algorithm or experimental results and execute no training, inference, calibration, or benchmark. The reproduction guide describes environment setup, required inputs, and the original entry points for allocation, geometry preparation, recovery, and evaluation. Result-family documentation distinguishes the primary objective comparison from static-budget and deployment studies.
+
+\subsection{Terminology and legacy identifiers}
+\label{app:terminology}
+The legacy value \texttt{velocity\_pca} (alias \texttt{teacher\_velocity\_pca}) selects residual-update PCA through \texttt{--projection\_basis\_source}; the launcher uses \texttt{ATLAS\_PROJECTION\_BASIS\_SOURCE}. The archive key \texttt{ambient\_velocity} denotes local update error. ``Ambient'' means ambient update MSE; ``Isotropic'' means projected isotropic residual-update matching. Update cosine keeps its diagnostic definition; geometry-aware residual alignment denotes FAD. Original identifiers and historical numerical values are preserved.

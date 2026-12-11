@@ -1,0 +1,102 @@
+\section{Structural Capacity and Full-Sequence Stability}
+\subsection{Nested functional classes and the storage-distortion analogue}
+Let $\Pi_{K_2}$ refine $\Pi_{K_1}$, with trainable banks permitted to equal one another and unchanged private adapter classes. Copy each coarse bank into every refined child and retain the private adapters and layer scalars. The finer model reproduces every function in the coarser class, so $\Theta_{K_1}\subseteq\Theta_{K_2}$ as functional classes (despite different parameter coordinates). Infima of any common objective cannot increase on the larger class, giving
+\begin{equation}
+\inf_{\theta\in\Theta_{K_2}}\cL_{\FAD}(\theta)\le\inf_{\theta\in\Theta_{K_1}}\cL_{\FAD}(\theta),\qquad K_2>K_1.
+\label{eq:nested}
+\end{equation}
+Supremum of the fixed-geometry score in Eq.~\eqref{eq:exact} cannot decrease. Non-nested partitions do not automatically obey these statements.
+
+Define $D^\star(b)=\inf_{P(\theta)\le b}\cL_{\FAD}(\theta)$. Nested budget-feasible sets imply its monotonicity. For fixed budget the task-loss problem subject to $\cL_{\FAD}\le D_0$ has Lagrangian $\cL_{\CE}+\lambda(\cL_{\FAD}-D_0)$, $\lambda\ge0$, whose student-dependent part is the implemented objective. This is a structural storage-distortion analogy; no coding theorem, literal information bottleneck, strong duality, or full nonconvex Pareto recovery is asserted. Even a global minimizer of the combined objective need not have a monotone FAD component across budgets.
+
+\subsection{PCA, precision, and direct supervision}
+For a centered teacher mixture $Y_c$ with covariance $C_c\succeq0$ and orthonormal $B$, orthogonal projection gives
+\begin{equation}
+\E\|Y_c-BB^\top Y_c\|^2=\tr(C_c)-\tr(B^\top C_cB).
+\end{equation}
+Writing $C_c=Q\Lambda Q^\top$, the captured trace is a weighted sum of eigenvalues with weights in $[0,1]$ summing to $r$. Its maximum is the sum of the top $r$ eigenvalues, attained by their eigenvectors. The residual is the tail sum. Repeated eigenvalues can make the basis nonunique without changing the optimum. The mixture must match the calibration weighting actually used; no weights absent from the geometry artifact are inferred here.
+
+For fixed $B$ and positive-definite $\Sigma$, $M=B\Sigma^{-1}B^\top$ is PSD and has rank $r$ when $B^\top B=I_r$. With $e=\sum_{i=1}^r a_i b_i+e_\perp$ and diagonal entries $\Sigma_{ii}=\max\{\sigma_i^2,\epsilon\}+\epsilon$,
+\begin{equation}
+d(e)=\sum_{i=1}^r\frac{a_i^2}{\max\{\sigma_i^2,\epsilon\}+\epsilon},\qquad
+\nabla_e d=2\sum_{i=1}^r\frac{a_i b_i}{\max\{\sigma_i^2,\epsilon\}+\epsilon},\qquad
+\nabla_e^2d=2M.
+\end{equation}
+The square root $\sqrt{d(e)}$ is a norm on the retained subspace and a seminorm on the ambient space when $r<D$. In code space the Hessian of $d$ is $2\Sigma^{-1}\succ0$ and bounded above by $(2/\epsilon)I$. Nonlinear student parameterization and factorized adapters remain nonconvex. Curvature in code space does not establish improved parameter-space Hessian conditioning or faster convergence.
+
+Let $P=BB^\top$. Spectral comparison gives
+\begin{equation}
+\frac{\|B^\top e\|^2}{\lambda_{\max}(\Sigma)}\le d(e)
+\le\frac{\|B^\top e\|^2}{\lambda_{\min}(\Sigma)},\qquad
+\|e\|^2\le\lambda_{\max}(\Sigma)d(e)+\|(I-P)e\|^2.
+\end{equation}
+\label{eq:leakage}
+The last term cannot be dropped. High captured teacher variance does not establish low teacher--student leakage.
+
+For a trainable shared bank $W^q$, the chain rule gives Eq.~\eqref{eq:gradient} with the total Jacobian through the student's sequence of layer states. A later layer's input can depend on an earlier occurrence of $W^q$, even if that later layer uses a different bank. Only a local frozen-input/stop-gradient interpretation permits replacing the total Jacobian by a direct FFN derivative and summing solely over $g(\ell)=q$. No such approximation is asserted for the implemented end-to-end gradient.
+
+\subsection{Covariance approximation and invariance}
+For a full positive-definite scale $C$ and invertible coordinate change $A$, $e'=Ae$, $C'=ACA^\top$ imply $(e')^\top(C')^{-1}e'=e^\top C^{-1}e$. This is an analysis of an alternative metric, not full-covariance training in the implemented method. A diagonal approximation generally discards correlations introduced by rotations. Even coordinate-wise rescaling requires transforming the entire regularized scale; recomputing a fixed $\epsilon I$ after rescaling is not the same as $ACA^\top$ and does not give exact invariance.
+
+For full regularized covariance $C$ and its regularized diagonal $D$, let $R=D^{-1/2}CD^{-1/2}$. If $(1-\delta)I\preceq R\preceq(1+\delta)I$ for $0\le\delta<1$, inversion and congruence give
+\begin{equation}
+\frac1{1+\delta}e^\top D^{-1}e\le e^\top C^{-1}e
+\le\frac1{1-\delta}e^\top D^{-1}e.
+\end{equation}
+This is conditional on the spectral assumption, which is not measured in the empirical analysis. Group PCA does not guarantee it for every layer, and diagonal standardization is not statistical independence.
+
+\subsection{Full-sequence perturbation with final-token supervision}
+\label{app:stability}
+Let $H_M^{(\ell)}\in\R^{N_{\mathrm{tok}}\times D}$ contain all token states and $\mathcal A_M^{(\ell)}$ denote the full-sequence post-attention operator, including residual addition and first normalization. Set $H_M^{(\ell+1)}=\mathcal A_M^{(\ell)}(H_M^{(\ell)})+V_M^{(\ell)}$. Assume deterministic nonnegative constants $a_\ell$, $\alpha_\ell$ uniformly over the paired data states such that
+\begin{align}
+\|\mathcal A_S^{(\ell)}(H_S)-\mathcal A_S^{(\ell)}(H_T)\|_F&\le a_\ell\|H_S-H_T\|_F,\\
+\|\mathcal A_S^{(\ell)}(H_T)-\mathcal A_T^{(\ell)}(H_T)\|_F&\le\alpha_\ell.
+\end{align}
+These give
+\begin{equation}
+E_{\ell+1}\le a_\ell E_\ell+\alpha_\ell+\|V_S^{(\ell)}-V_T^{(\ell)}\|_F.
+\label{eq:stability}
+\end{equation}
+The recurrence follows by adding and subtracting $\mathcal A_S(H_T)$ and applying the triangle inequality. With $w_\ell=\prod_{j=\ell+1}^L a_j$ and $w_0=\prod_{j=1}^L a_j$, repeated substitution gives
+\begin{equation}
+E_{L+1}\le w_0 E_1+\sum_{\ell=1}^Lw_\ell\left(\alpha_\ell+\|V_S^{(\ell)}-V_T^{(\ell)}\|_F\right).
+\label{eq:unrolled-full}
+\end{equation}
+An empty product is one. Identical frozen attention and normalization operators imply zero operator mismatch, but merely freezing two potentially different operators does not.
+
+For a supervised layer, let $t_*(X)$ be the final valid token, let $e_\ell$ be its local FFN-update discrepancy, and let
+\begin{equation}
+R_{\mathrm{tok},\ell}=
+\left(\sum_{t\ne t_*(X)}\|V_{S,t}^{(\ell)}-V_{T,t}^{(\ell)}\|^2\right)^{1/2},
+\quad \eta_\ell=\|(I-B_{c(\ell)}B_{c(\ell)}^\top)e_\ell\|.
+\end{equation}
+Orthogonal token decomposition and Eq.~\eqref{eq:leakage} imply
+\begin{equation}
+\|V_S^{(\ell)}-V_T^{(\ell)}\|_F
+\le\sqrt{\lambda_{\max}(\Sigma_\ell)d_\ell+\eta_\ell^2+R_{\mathrm{tok},\ell}^2}
+\le\sqrt{\lambda_{\max}(\Sigma_\ell)d_\ell}+\eta_\ell+R_{\mathrm{tok},\ell}.
+\end{equation}
+For unsupervised layers, write $\delta_\ell=\|V_S^{(\ell)}-V_T^{(\ell)}\|_F$ and retain it in full. Define the finite expected remainder
+\begin{equation}
+R=w_0\E E_1+\sum_{\ell=1}^Lw_\ell\alpha_\ell
++\sum_{\ell\in\cS}w_\ell\E[\eta_\ell+R_{\mathrm{tok},\ell}]
++\sum_{\ell\notin\cS}w_\ell\E\delta_\ell.
+\label{eq:uncontrolled}
+\end{equation}
+Because each fixed reliability is positive, $\pi_\ell>0$. Taking expectation in Eq.~\eqref{eq:unrolled-full}, Jensen followed by weighted Cauchy--Schwarz yields
+\begin{align}
+\E E_{L+1}-R
+&\le\sum_{\ell\in\cS}w_\ell\sqrt{\lambda_{\max}(\Sigma_\ell)\E d_\ell}\\
+&\le\sqrt{r\sum_{\ell\in\cS}\frac{w_\ell^2\lambda_{\max}(\Sigma_\ell)}{\pi_\ell}}
+\sqrt{\frac1r\sum_{\ell\in\cS}\pi_\ell\E d_\ell},
+\end{align}
+Consequently,
+\begin{equation}
+\E E_{L+1}\le\sqrt{r\sum_{\ell\in\cS}\frac{w_\ell^2\lambda_{\max}(\Sigma_\ell)}{\pi_\ell}}\sqrt{\cL_{\FAD}}+R.
+\label{eq:trajectory}
+\end{equation}
+The remainder depends on the student parameters in general. If amplification constants depend on the example, they cannot be taken outside expectations in this form without uniform bounds or additional moment control. None of these constants is numerically certified by the diagnostics. The final-token state depends on other tokens through self-attention; $R_{\mathrm{tok},\ell}$ explicitly retains their update errors.
+
+\subsection{Conditional readout consequences}
+If the student readout is $L_R$-Lipschitz on paired states and its mismatch from the teacher readout is at most $\beta_R$, then logit discrepancy satisfies $\|a_S-a_T\|_2\le L_RE_{L+1}+\beta_R$. The softmax Jacobian $\Diag(p)-pp^\top$ has spectral norm at most $1/2$ (for example by its maximum absolute row sum $2p_i(1-p_i)\le1/2$), giving the corresponding probability bound. If the teacher has a unique winning logit with margin $\gamma_T>0$, $\|a_S-a_T\|_\infty<\gamma_T/2$ preserves that argmax: any winner--competitor gap changes by less than $\gamma_T$. These are conditional single-token statements. They do not imply teacher accuracy, student superiority, MMLU multiple-choice likelihood preservation, or generalization without further assumptions.
+

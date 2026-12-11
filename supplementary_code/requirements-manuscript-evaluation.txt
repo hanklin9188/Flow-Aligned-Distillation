@@ -1,0 +1,4 @@
+# Reconstructed supplement to the supplied dependency ranges.
+# Version stated by the latest manuscript; not a recovered historical lockfile.
+-r requirements-reproduction.txt
+lm_eval==0.4.12

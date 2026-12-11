@@ -1,0 +1,44 @@
+\section{Structural Capacity: Two Distinct Experiment Families}
+\label{app:capacity}
+
+\subsection{Stronger-compression objective stress test}
+This single-run study compares recovery objectives at three sharing budgets. It shows that the primary FAD MMLU advantage does not persist at $K=17/15$. Higher commonsense recovery in these blocks cannot be substituted for cross-task retention.
+\begin{table}[H]
+\caption{Single-run stronger-compression objective study. Budgets are nominal, with parameter accounting in Appendix~\ref{app:implementation}. $K=19$ entries are anchors rather than three-seed means.}
+\label{tab:app-compression-objectives}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrlrrr@{}}
+\toprule
+$K$ & \textbf{Reduction} & \textbf{Objective} & \textbf{Common.}
+& \textbf{MMLU-0} & \textbf{MMLU-5}\\
+\midrule
+19 & 20.93\% & Logit KL & 84.97 & 40.73 & 42.99\\
+19 & 20.93\% & Hidden MSE & 84.98 & 45.72 & 47.64\\
+19 & 20.93\% & Ambient & \textbf{85.53} & 41.77 & 45.04\\
+19 & 20.93\% & Isotropic & 85.03 & 45.73 & 47.58\\
+19 & 20.93\% & \textbf{FAD} & 85.30 & \textbf{51.97} & \textbf{54.10}\\
+\midrule
+17 & 25.58\% & Logit KL & 77.37 & 36.36 & \textbf{39.02}\\
+17 & 25.58\% & Hidden MSE & 77.74 & \textbf{38.63} & 36.38\\
+17 & 25.58\% & Ambient & 76.31 & 30.12 & 27.15\\
+17 & 25.58\% & Isotropic & 77.36 & 30.27 & 31.23\\
+17 & 25.58\% & \textbf{FAD} & \textbf{78.69} & 37.46 & 31.95\\
+\midrule
+15 & 30.23\% & Logit KL & 71.11 & \textbf{28.85} & \textbf{31.49}\\
+15 & 30.23\% & Hidden MSE & 70.01 & 28.27 & 29.25\\
+15 & 30.23\% & Ambient & 67.87 & 23.24 & 23.04\\
+15 & 30.23\% & Isotropic & 71.81 & 28.78 & 29.08\\
+15 & 30.23\% & \textbf{FAD} & \textbf{73.32} & 26.88 & 28.44\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Nested structural restriction at fixed geometry}
+We study a separate refinement sequence with fixed teacher geometry. Figure~\ref{fig:nested} is re-created from its vector data paths. Axis ticks and path coordinates are recorded in \texttt{nested\_vector\_extraction.json}. Approximate plotted losses are 0.104, 0.125, 0.144, and 0.176; approximate commonsense scores are 85.38, 85.30, 85.03, and 83.20 for $K=22,19,17,15$. These precision-limited figure values are not promoted to raw evaluation outputs. No missing point was interpolated and no theoretical curve was fitted.
+
+The different D.1 and D.2 accuracies remain explicitly separated. These families are analyzed separately. The nested-class theorem concerns class inclusion at fixed geometry and the same adapter family; a monotone series of checkpoint losses does not prove the optimizer attained the global optima. A minimizer of CE plus FAD may also trade its FAD component against task loss.
+
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{figures/nested.pdf}
+\caption{Separate nested-partition family. Points are approximately recovered from vector paths and ticks, without interpolation. Reductions are nominal; approximate graphical values are distinguished from raw checkpoint measurements.}\label{fig:nested}\end{figure}

@@ -1,0 +1,36 @@
+{
+  "category": "reconstructed_packaging_audit_not_model_experiments",
+  "original_repository_unchanged": true,
+  "all_original_research_Python_files_retained": 29,
+  "original_numeric_files_byte_identical": 66,
+  "original_code_configs_and_launchers_preserved": true,
+  "latest_manuscript_audited_pipeline_matches_after_line_ending_normalization": true,
+  "line_ending_note": "The supplied repository uses LF; the manuscript audit hashed a CRLF copy. Their normalized source text is identical. The supplied LF implementation is retained unchanged.",
+  "shell_syntax_checks_passed": 14,
+  "pdf_metadata_and_decoded_object_scan_passed": 35,
+  "pdf_original_page_content_streams_and_extracted_text_identical": true,
+  "pdf_render_comparison": {
+    "total_figures": 35,
+    "pixel_identical": 34,
+    "one_pixel_difference": 1,
+    "max_channel_difference_for_that_pixel": 13,
+    "render_scale_pixels": 1400
+  },
+  "figure_contact_sheets_visually_reviewed": true,
+  "known_source_identity_and_common_secret_path_scans_passed": true,
+  "markdown_local_links_checked": true,
+  "original_data_verifier_passed": true,
+  "manuscript_primary_FAD_arithmetic_passed": true,
+  "missing_external_assets_correctly_reported_by_preflight": true,
+  "training_benchmark_or_model_inference_executed": false,
+  "licenses": "Original rights reservation anonymized; supplied third-party notices retained; no third-party LICENSE/COPYING files were present.",
+  "zip_metadata": "Fixed 1980-01-01 timestamps; generic POSIX modes; no ZIP comment, member comments or extra fields; one relative root.",
+  "current_manuscript_alignment": {
+    "review_date": "2026-12-12",
+    "source_markers": 53,
+    "protected_files": 149,
+    "original_execution_files_changed": false,
+    "model_workloads_executed": false,
+    "presentation": "Available archive contents, implementation correspondence and verification; no outstanding-record checklist."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "publication terminology only; implementation and numerical results unchanged",
+  "method_name": "Flow-Aligned Distillation (FAD)",
+  "symbol_v": "local FFN residual update; notation preserved",
+  "publication_labels": {
+    "Ambient velocity": "Ambient Update MSE",
+    "Velocity PCA": "Residual-update PCA"
+  },
+  "preserved_code_options": [
+    "--projection_basis_source",
+    "velocity_pca",
+    "teacher_velocity_pca",
+    "ATLAS_PROJECTION_BASIS_SOURCE"
+  ],
+  "preserved_data_key": "ambient_velocity",
+  "diagnostic_caution": "Update cosine is not relabeled as geometry-weighted cosine; FAD objective is geometry-aware residual alignment.",
+  "original_source_tables": "source_tables.json retained verbatim as historical evidence",
+  "original_model_code": "research_repository untouched",
+  "new_model_experiments": false
+}

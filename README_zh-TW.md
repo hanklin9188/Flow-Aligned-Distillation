@@ -4,6 +4,12 @@
 
 FAD 是一套針對 Llama-3.2-3B 的跨層 FFN 權重共用與功能恢復方法。它將 28 個 decoder layer 對應到較少的獨立 FFN 權重，再利用每層私有的低秩 adapter，對齊 teacher 定義的 projected FFN residual update。推論階段另有一個四特徵 controller，可在第 16、20、24 或 28 層提前結束。
 
+## ICML 2027 論文對應補充套件
+
+目前論文題名為 *Flow-Aligned Distillation: Geometry-Aware Computational Recovery under Structural Compression*。[下載補充套件](supplementary_code.zip)（[SHA-256](supplementary_code.zip.sha256)），或檢視 [53 項程式與論文對照](supplementary_code/docs/MANUSCRIPT_ALIGNMENT.md)、[重現步驟](supplementary_code/docs/REPRODUCE.md) 與 [術語對照](supplementary_code/docs/TERMINOLOGY.md)。
+
+此次同步更新 Appendix A.6、論文節錄與 residual-update 術語；原有研究程式、啟動腳本、設定及數值均不變。在 `supplementary_code/` 執行 `python scripts/verify_manuscript_alignment.py`、`python scripts/verify_package.py`、`python scripts/verify_data.py` 與 `python scripts/summarize_manuscript.py` 可做靜態核對。主實驗、靜態壓縮與部署結果維持各自分組。本次沒有模型訓練、推論、校準或 benchmark。
+
 這個 repository 的重點不只是保存程式碼，而是提供一條可稽核的證據鏈：
 
 ```text

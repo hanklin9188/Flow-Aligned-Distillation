@@ -1,0 +1,112 @@
+\section{Theory of Computational Recovery}
+\label{sec:theory}
+We distinguish sharing limits from fixed-bank correction capacity through architecture-specific applications of classical matrix approximation.
+
+\subsection{Joint Structural Recoverability}
+Pairwise comparisons can miss a sharing group's simultaneous input requirements. Fix common normalized inputs $X\in\R^{D\times N}$ and a common bank output $F$ for $m$ layers:
+\[
+T_i=s_iF+A_iX+E_i,\qquad \rank A_i\le\rho_i.
+\]
+The scalars $s_i$ are fixed. Allow orthonormal layer bases $B_i\in\R^{D\times r}$ and precisions $C_i\succ0$; empirical FAD uses $C_i=\pi_i\Sigma_i^{-1}/(rN)$. Define
+\begin{equation}
+\begin{split}
+\mathsf S&=\operatorname{col}_i(s_iB_i^\top),\quad
+Y=\operatorname{col}_i(B_i^\top T_i),\\
+C&=\operatorname{blkdiag}_i(C_i),\quad
+\mathsf{L}=O^\top C^{1/2},\quad Q=\mathsf{L}Y,
+\end{split}
+\label{eq:joint-geometry}
+\end{equation}
+where $O$ has orthonormal columns spanning $\ker((C^{1/2}\mathsf S)^\top)$. Thus $\mathsf{L}\mathsf S=0$ and $Q$ retains all contrasts that eliminate the common bank.
+
+\begin{theorem}[Joint structural recovery certificate]
+\label{thm:structural}
+Let $P_X=X^\dagger X$, $q=\sum_i\rho_i$, and $d=mr-\rank\mathsf S$. Every fit above satisfies
+\begin{equation}
+\sum_i\|C_i^{1/2}B_i^\top E_i\|_F^2
+\ge \|Q(I-P_X)\|_F^2+\sum_{j>q}s_j^2(QP_X).
+\label{eq:structural-bound}
+\end{equation}
+Here $Q\in\R^{d\times N}$. The bound relaxes individual adapter constraints and need not be attained for arbitrary targets. In the free-output relaxation, a sharp family has positive group error and zero pairwise bounds (Appendix~\ref{app:joint-sharp}).
+\end{theorem}
+\begin{proof}[Proof sketch]
+Stack $Z_i=B_i^\top A_iX$. All rows of $Z=\operatorname{col}_i(Z_i)$ lie in $\operatorname{row}(X)$ and $\rank Z\le q$. Weighted bank elimination gives loss at least $\|Q-\mathsf{L}Z\|_F^2$. Since $\rank(\mathsf{L}Z)\le q$, row projection and truncated SVD give the bound. Appendix~\ref{app:structural} supplies the proof and exact block-feasibility condition.
+\end{proof}
+
+\paragraph{Why more layers matter at half rank.}
+With a common basis and $s\ne0$, $d=(m-1)r$. At $r=256,\rho_i=128$, our three- and eight-layer group sizes give $(d,q)=(512,384)$ and $(1792,1024)$. Every pair's tail beyond $2\rho=r$ vanishes, yet a joint tail can remain if $\rank(QP_X)>q$, requiring $\rank X>q$. The difference is a shared input-row budget across all contrasts, not a larger cutoff applied to one $r$-row pair. A sharp matrix family has a positive group optimum even with free scalars, while every pair admits its own exact relaxed fit. These are mathematical examples, not checkpoint measurements.
+
+\paragraph{Scope.}
+Distinct bases reduce $d$ through $\rank\mathsf S$; it can be zero. Actual layer inputs differ, introducing a bank-output-mismatch remainder (Appendix~\ref{app:joint-inputs}). Scalars can also change during training. Consequently neither group size nor $r,\rho$ alone guarantees a positive bound for our checkpoints. The original sharp pairwise result remains in Appendix~\ref{app:pairwise}; neither result guarantees end-to-end or downstream performance.
+
+\subsection{Conditional Geometric Recovery Capacity}
+The private adapter connects structural mismatch to geometric recovery capacity. Fix one layer and collect student normalized inputs $X\in\R^{D\times N}$, scaled shared FFN outputs $F_g=s_\ell F(X;W^{g(\ell)})\in\R^{D\times N}$, and teacher targets $T\in\R^{D\times N}$. Write $W_{\mathrm{geo}}=\Sigma^{-1/2}B^\top\in\R^{r\times D}$ and $Y=W_{\mathrm{geo}}(T-F_g)$. The inputs, bank weights, and scalar are fixed in this subproblem.
+
+\begin{theorem}[Conditional geometric adapter capacity]
+\label{thm:adapter}
+Let $B^\top B=I_r$, $\Sigma\succ0$, $N\ge1$, and $\rho\ge0$ be an integer. With $P_X=X^\dagger X$,
+\begin{equation}
+\begin{split}
+&\min_{\rank(A)\le\rho}\|Y-W_{\mathrm{geo}}AX\|_F^2\\
+&\qquad=\|Y(I-P_X)\|_F^2+\sum_{i>\rho}s_i^2(YP_X).
+\end{split}
+\label{eq:adapter-floor}
+\end{equation}
+The minimum is attained by an adapter $A=UV$ with the dimensions in Eq.~\eqref{eq:student}. Divide both sides by $Nr$ for the layer's coordinate-mean distortion, and multiply by $\pi_\ell$ for its FAD contribution.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Achievable corrections have rank at most $\rho$ and rows in $\operatorname{row}(X)$. Orthogonal projection isolates inaccessible error; truncated SVD gives the remaining optimum, attained by $A=W_{\mathrm{geo}}^\dagger(YP_X)_\rho X^\dagger$. Appendix~\ref{app:proofs} proves attainability and degenerate cases.
+\end{proof}
+
+This decomposes conditional error into input accessibility and rank capacity. Both terms depend on the structural mismatch and teacher geometry.
+
+For fixed inputs, scaled banks, teacher targets, and geometry at every supervised layer, independent private adapters make the conditional problems separable. Write $Y_\ell=W_\ell(T_\ell-F_{g(\ell)})$ and let $\mathcal G$ collect teacher coordinates, scales, and normalized reliabilities. With $N_\ell$ samples, the optimal aggregate contribution is
+\begin{equation}
+\begin{split}
+\mathcal D_{\mathrm{cond}}^\star(g,\mathcal G,\rho)
+&=\sum_{\ell\in\cS}\frac{\pi_\ell}{rN_\ell}
+\bigg[\|Y_\ell(I-P_{X_\ell})\|_F^2\\
+&\hspace{58pt}+\sum_{i>\rho}s_i^2(Y_\ell P_{X_\ell})\bigg].
+\end{split}
+\label{eq:unified-capacity}
+\end{equation}
+The two terms distinguish an input-accessibility bottleneck from rank-limited error; increasing rank removes only the latter. Exact recovery requires both accessibility and sufficient rank. Appendix~\ref{app:adapter} proves the aggregate identity.
+
+\subsection{Structural--Geometric Capacity Trade-offs}
+\paragraph{Banks and rank buy different freedoms.}
+For fixed inputs, geometry, scalars, and a specified dictionary of candidate bank outputs, Eq.~\eqref{eq:unified-capacity} defines a conditional frontier under
+\[
+P_{\mathrm{fixed}}+KP_{\FFN}+2D\sum_\ell\rho_\ell+L\le b.
+\]
+A rank increment at layer $\ell$ reduces distortion by exactly $\pi_\ell s_{\rho_\ell+1}^2(Y_\ell P_{X_\ell})/(rN_\ell)$; it cannot change the inaccessible term. Changing a bank changes both terms. If a realizable refinement reduces the inaccessible contribution after all private corrections saturate, it improves the conditional optimum whereas additional rank cannot. This conclusion requires the specified bank outputs; arbitrary bank changes need not help.
+
+For the reference dimensions, a bank costs $75{,}497{,}472$ parameters, or $12{,}288$ single-layer rank increments at $6{,}144$ each. With $r=256$, conditional projected correction across all 28 layers saturates by total rank $7{,}168$; CE and unretained directions are outside this claim. Equal storage need not buy interchangeable recovery freedoms. Appendix~\ref{app:tradeoff} gives conditional counts, comparison rules, and an inaccessible-contrast example; no adaptive-rank policy is implemented.
+
+\paragraph{Precision can reverse approximate recoverability.}
+For $X=B=I_2$, $\rho=1$, and mismatches $R_a=\Diag(2,1)$, $R_b=\Diag(1,2)$, isotropic optimal errors both equal one. Under $W_1=\Diag(2,1/2)$ their errors are $(1/4,1)$; under $W_2=\Diag(1/2,2)$ they are $(1,1/4)$. Thus teacher precision reverses the preferred bank mismatch even after optimizing adapters. This is a matrix illustration, not model evidence; normalization divides all values by four.
+
+The distinction is sharper than a ranking example: for a fixed retained basis, invertible precision scaling changes neither whether exact recovery is possible nor the rank where the tail vanishes. It changes approximation costs and marginal rank values. For a retained-coordinate precision $mI\preceq M\preceq\beta I$, the classical norm comparison gives $mD_I^\star\le D_M^\star\le\beta D_I^\star$; hence $\beta D_{I,a}^\star<mD_{I,b}^\star$ prevents reversal. Appendix~\ref{app:coupling-example} proves these statements, including strict ranking reversals and why the comparison cannot be extended as an SPD bound in the low-rank ambient metric.
+
+These analyses fix student inputs and scalars. Training changes them; replacement uses an offline functional surrogate and does not optimize this frontier. RQ1 tests assignment relevance, RQ3 tests geometry, and RQ2 measures downstream recovery; none directly verifies the new structural bound or bank-ordering reversal.
+
+\subsection{Variational Interpretation}
+The distortion is the implemented objective; information theory supplies an interpretation of its fixed geometry. Deterministic codes of discrete text may be atomic, so introduce only for analysis $\widetilde Z_T=Z_T+\tau\xi$, where $\xi\sim\mathcal N(0,I_r)$ is independent and $\tau>0$. For fixed teacher geometry and finite second moments define
+\begin{equation}
+\begin{split}
+J_\tau(\theta)=\frac1r\sum_{\ell\in\cS}\pi_\ell\{h(\widetilde Z_T^{(\ell)})
++\E\log q_\ell^\star(\widetilde Z_T^{(\ell)}\mid Z_S^{(\ell)})\}.
+\end{split}
+\label{eq:variational}
+\end{equation}
+\begin{proposition}[Fixed-moment objective interpretation]
+\label{prop:variational}
+Among conditional densities with stipulated mean $s$ and covariance $\Sigma_\ell\succ0$, the maximum-entropy model is $q_\ell^\star(\cdot\mid s)=\mathcal N(s,\Sigma_\ell)$. For the fixed teacher law, weights, geometry, and smoothing,
+\begin{equation}
+J_\tau(\theta)=C_{T,\tau}-\tfrac12\cL_{\FAD}(\theta),
+\label{eq:exact}
+\end{equation}
+with $C_{T,\tau}$ independent of student parameters.
+\end{proposition}
+The Gaussian maximum-entropy argument and Barber--Agakov bound are classical; Appendix~\ref{app:variational} gives their exact normalization, KL gap, and analytical smoothing constant. No noise is sampled in training. The imposed moments explain the distortion without selecting PCA, estimating a true posterior, or establishing true-MI maximization. Constants vary with geometry, so raw losses across ranks are not common MI-bound values.
+
+Nested-class monotonicity and full-sequence stability, including uncontrolled token/state errors, appear in Appendix~\ref{app:stability}.

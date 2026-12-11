@@ -1,0 +1,1682 @@
+[
+  {
+    "labels": [
+      "tab:objective-main"
+    ],
+    "start_line": 383,
+    "source": "\\begin{table}[th]\n\\caption{Comparison of accuracies (\\%) over three tasks under different objectives by fixing $K=19$. The mean and standard deviation over three seeds (42, 43, 44) are shown. The highest mean values are given in bold.}\n\\label{tab:objective-main} \\centering \\small\n\\setlength{\\tabcolsep}{7pt}\n\\renewcommand{\\arraystretch}{.8}\n\\begin{tabular}{@{}lccc@{}} \\toprule\n{Learning objective} & {Commonsense $\\uparrow$}\n& {MMLU 0-shot $\\uparrow$} & {MMLU 5-shot $\\uparrow$}\\\\ \\midrule\nCE only\n& $85.10 \\pm 0.57$ & $33.37 \\pm 5.34$ & $34.08 \\pm 4.47$\\\\\nLogit KL\n& $84.91 \\pm 0.08$ & $39.88 \\pm 1.12$ & $43.38 \\pm 0.47$\\\\\nHidden-state MSE\n& $85.06 \\pm 0.07$ & $44.26 \\pm 2.21$ & $45.71 \\pm 2.31$\\\\\nAmbient velocity MSE\n& $\\mathbf{85.17 \\pm 0.39}$ & $40.99 \\pm 1.47$ & $43.50 \\pm 1.42$\\\\\nProjected isotropic velocity\n& $84.96 \\pm 0.06$ & $45.02 \\pm 0.72$ & $48.60 \\pm 1.12$\\\\\n{FAD}\n& $84.84 \\pm 0.42$ & $\\mathbf{47.55 \\pm 3.84}$ & $\\mathbf{52.09 \\pm 1.96}$\\\\ \\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "{Learning objective} & {Commonsense $\\uparrow$}",
+        "numbers": []
+      },
+      {
+        "tex": "& {MMLU 0-shot $\\uparrow$} & {MMLU 5-shot $\\uparrow$}\\\\ \\midrule",
+        "numbers": [
+          "0",
+          "5"
+        ]
+      },
+      {
+        "tex": "& $85.10 \\pm 0.57$ & $33.37 \\pm 5.34$ & $34.08 \\pm 4.47$\\\\",
+        "numbers": [
+          "85.10",
+          "0.57",
+          "33.37",
+          "5.34",
+          "34.08",
+          "4.47"
+        ]
+      },
+      {
+        "tex": "& $84.91 \\pm 0.08$ & $39.88 \\pm 1.12$ & $43.38 \\pm 0.47$\\\\",
+        "numbers": [
+          "84.91",
+          "0.08",
+          "39.88",
+          "1.12",
+          "43.38",
+          "0.47"
+        ]
+      },
+      {
+        "tex": "& $85.06 \\pm 0.07$ & $44.26 \\pm 2.21$ & $45.71 \\pm 2.31$\\\\",
+        "numbers": [
+          "85.06",
+          "0.07",
+          "44.26",
+          "2.21",
+          "45.71",
+          "2.31"
+        ]
+      },
+      {
+        "tex": "& $\\mathbf{85.17 \\pm 0.39}$ & $40.99 \\pm 1.47$ & $43.50 \\pm 1.42$\\\\",
+        "numbers": [
+          "85.17",
+          "0.39",
+          "40.99",
+          "1.47",
+          "43.50",
+          "1.42"
+        ]
+      },
+      {
+        "tex": "& $84.96 \\pm 0.06$ & $45.02 \\pm 0.72$ & $48.60 \\pm 1.12$\\\\",
+        "numbers": [
+          "84.96",
+          "0.06",
+          "45.02",
+          "0.72",
+          "48.60",
+          "1.12"
+        ]
+      },
+      {
+        "tex": "& $84.84 \\pm 0.42$ & $\\mathbf{47.55 \\pm 3.84}$ & $\\mathbf{52.09 \\pm 1.96}$\\\\ \\bottomrule",
+        "numbers": [
+          "84.84",
+          "0.42",
+          "47.55",
+          "3.84",
+          "52.09",
+          "1.96"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:mmlu-domain-consistency"
+    ],
+    "start_line": 406,
+    "source": "\\begin{table}[th]\n\\caption{MMLU accuracy (\\%) across four domains at the primary $K=19$\nsetting. Results are averaged over the same three training seeds\n(42, 43, and 44) as in Table~\\ref{tab:objective-main}. Each entry reports\nzero-shot/five-shot accuracy.}\n\\label{tab:mmlu-domain-consistency}\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{6.5pt}\n\\renewcommand{\\arraystretch}{.9}\n\\begin{tabular}{@{}lccc@{}}\n\\toprule\n\\textbf{Domain}\n& \\textbf{Projected isotropic}\n& \\textbf{FAD}\n& \\textbf{FAD gain}\\\\\n\\midrule\nHumanities    & 40.86 / 43.50 & \\textbf{41.77 / 46.75} & $+0.91 / +3.25$\\\\\nOther         & 49.97 / 54.16 & \\textbf{53.97 / 58.20} & $+4.00 / +4.04$\\\\\nSocial Sci.   & 52.01 / 57.55 & \\textbf{56.12 / 61.64} & $+4.11 / +4.09$\\\\\nSTEM          & 39.53 / 42.01 & \\textbf{41.48 / 44.73} & $+1.96 / +2.72$\\\\\n\\midrule\nOverall       & 45.02 / 48.60 & \\textbf{47.55 / 52.09} & $+2.53 / +3.49$\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "& \\textbf{Projected isotropic}",
+        "numbers": []
+      },
+      {
+        "tex": "& \\textbf{FAD}",
+        "numbers": []
+      },
+      {
+        "tex": "& \\textbf{FAD gain}\\\\",
+        "numbers": []
+      },
+      {
+        "tex": "Humanities    & 40.86 / 43.50 & \\textbf{41.77 / 46.75} & $+0.91 / +3.25$\\\\",
+        "numbers": [
+          "40.86",
+          "43.50",
+          "41.77",
+          "46.75",
+          "0.91",
+          "3.25"
+        ]
+      },
+      {
+        "tex": "Other         & 49.97 / 54.16 & \\textbf{53.97 / 58.20} & $+4.00 / +4.04$\\\\",
+        "numbers": [
+          "49.97",
+          "54.16",
+          "53.97",
+          "58.20",
+          "4.00",
+          "4.04"
+        ]
+      },
+      {
+        "tex": "Social Sci.   & 52.01 / 57.55 & \\textbf{56.12 / 61.64} & $+4.11 / +4.09$\\\\",
+        "numbers": [
+          "52.01",
+          "57.55",
+          "56.12",
+          "61.64",
+          "4.11",
+          "4.09"
+        ]
+      },
+      {
+        "tex": "STEM          & 39.53 / 42.01 & \\textbf{41.48 / 44.73} & $+1.96 / +2.72$\\\\",
+        "numbers": [
+          "39.53",
+          "42.01",
+          "41.48",
+          "44.73",
+          "1.96",
+          "2.72"
+        ]
+      },
+      {
+        "tex": "Overall       & 45.02 / 48.60 & \\textbf{47.55 / 52.09} & $+2.53 / +3.49$\\\\",
+        "numbers": [
+          "45.02",
+          "48.60",
+          "47.55",
+          "52.09",
+          "2.53",
+          "3.49"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:external-main"
+    ],
+    "start_line": 512,
+    "source": "\\begin{table}[th]\n\\caption{{Comparison of accuracies with structural compression baselines where\n(a) reports the seven-task commonsense macro at the nominal compression settings\nin the separate 3B/8B study, and (b) reports single-run MMLU results at the\nprimary 3B operating point, with the exact parameter reduction associated with\neach run. Full per-task results and parameter-accounting definitions are\nprovided in Appendix~\\ref{app:additional-results}.}}\n\\label{tab:external-main}\n\\centering\n\\footnotesize\n\\renewcommand{\\arraystretch}{1.02}\n\\setlength{\\tabcolsep}{5.2pt}\n\\begin{tabular}{@{}llrrrr@{}}\n\\toprule\n\\multicolumn{6}{c}{{(a) Commonsense macro across backbones}}\\\\\n\\midrule\n{Model} & {Compression rate} & {FLAP}\n& {Tyr} & {Streamline} & {FAD}\\\\\n\\midrule\nLlama-3.1-8B & 15\\% & 79.83 & 83.61 & 86.86 & \\textbf{87.67}\\\\\nLlama-3.1-8B & 20\\% & 76.99 & 81.72 & 86.87 & \\textbf{87.66}\\\\\nLlama-3.2-3B & 15\\% & 70.59 & 79.30 & 81.29 & \\textbf{85.38}\\\\\nLlama-3.2-3B & 25\\% & 63.89 & 72.71 & 81.25 & \\textbf{85.03}\\\\\n\\midrule\n\\multicolumn{6}{c}{{(b) MMLU at the primary 3B point}}\\\\\n\\midrule\n\\multicolumn{2}{l}{{Method}} &\n\\multicolumn{2}{c}{{Compression rate}} &\n{0-shot} & {5-shot}\\\\\n\\midrule\n\\multicolumn{2}{l}{Dense teacher} &\n\\multicolumn{2}{c}{0.00\\%} &\n49.42 & 51.20\\\\\n\\multicolumn{2}{l}{FLAP} &\n\\multicolumn{2}{c}{20.05\\%} &\n35.29 & 36.36\\\\\n\\multicolumn{2}{l}{Tyr-the-Pruner} &\n\\multicolumn{2}{c}{20.00\\%} &\n40.31 & 40.41\\\\\n\\multicolumn{2}{l}{LLM-Streamline} &\n\\multicolumn{2}{c}{18.80\\%} &\n47.30 & 49.22\\\\\n\\multicolumn{2}{l}{{FAD}} &\n\\multicolumn{2}{c}{\\textbf{20.93\\%}} &\n\\textbf{51.97} & \\textbf{54.10}\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "{Model} & {Compression rate} & {FLAP}",
+        "numbers": []
+      },
+      {
+        "tex": "& {Tyr} & {Streamline} & {FAD}\\\\",
+        "numbers": []
+      },
+      {
+        "tex": "Llama-3.1-8B & 15\\% & 79.83 & 83.61 & 86.86 & \\textbf{87.67}\\\\",
+        "numbers": [
+          "3.1",
+          "8",
+          "15",
+          "79.83",
+          "83.61",
+          "86.86",
+          "87.67"
+        ]
+      },
+      {
+        "tex": "Llama-3.1-8B & 20\\% & 76.99 & 81.72 & 86.87 & \\textbf{87.66}\\\\",
+        "numbers": [
+          "3.1",
+          "8",
+          "20",
+          "76.99",
+          "81.72",
+          "86.87",
+          "87.66"
+        ]
+      },
+      {
+        "tex": "Llama-3.2-3B & 15\\% & 70.59 & 79.30 & 81.29 & \\textbf{85.38}\\\\",
+        "numbers": [
+          "3.2",
+          "3",
+          "15",
+          "70.59",
+          "79.30",
+          "81.29",
+          "85.38"
+        ]
+      },
+      {
+        "tex": "Llama-3.2-3B & 25\\% & 63.89 & 72.71 & 81.25 & \\textbf{85.03}\\\\",
+        "numbers": [
+          "3.2",
+          "3",
+          "25",
+          "63.89",
+          "72.71",
+          "81.25",
+          "85.03"
+        ]
+      },
+      {
+        "tex": "\\multicolumn{2}{l}{{Method}} &",
+        "numbers": [
+          "2"
+        ]
+      },
+      {
+        "tex": "\\multicolumn{2}{c}{{Compression rate}} &",
+        "numbers": [
+          "2"
+        ]
+      },
+      {
+        "tex": "{0-shot} & {5-shot}\\\\",
+        "numbers": [
+          "0",
+          "5"
+        ]
+      },
+      {
+        "tex": "\\multicolumn{2}{l}{Dense teacher} &",
+        "numbers": [
+          "2"
+        ]
+      },
+      {
+        "tex": "\\multicolumn{2}{c}{0.00\\%} &",
+        "numbers": [
+          "2",
+          "0.00"
+        ]
+      },
+      {
+        "tex": "49.42 & 51.20\\\\",
+        "numbers": [
+          "49.42",
+          "51.20"
+        ]
+      },
+      {
+        "tex": "\\multicolumn{2}{l}{FLAP} &",
+        "numbers": [
+          "2"
+        ]
+      },
+      {
+        "tex": "\\multicolumn{2}{c}{20.05\\%} &",
+        "numbers": [
+          "2",
+          "20.05"
+        ]
+      },
+      {
+        "tex": "35.29 & 36.36\\\\",
+        "numbers": [
+          "35.29",
+          "36.36"
+        ]
+      },
+      {
+        "tex": "\\multicolumn{2}{l}{Tyr-the-Pruner} &",
+        "numbers": [
+          "2"
+        ]
+      },
+      {
+        "tex": "\\multicolumn{2}{c}{20.00\\%} &",
+        "numbers": [
+          "2",
+          "20.00"
+        ]
+      },
+      {
+        "tex": "40.31 & 40.41\\\\",
+        "numbers": [
+          "40.31",
+          "40.41"
+        ]
+      },
+      {
+        "tex": "\\multicolumn{2}{l}{LLM-Streamline} &",
+        "numbers": [
+          "2"
+        ]
+      },
+      {
+        "tex": "\\multicolumn{2}{c}{18.80\\%} &",
+        "numbers": [
+          "2",
+          "18.80"
+        ]
+      },
+      {
+        "tex": "47.30 & 49.22\\\\",
+        "numbers": [
+          "47.30",
+          "49.22"
+        ]
+      },
+      {
+        "tex": "\\multicolumn{2}{l}{{FAD}} &",
+        "numbers": [
+          "2"
+        ]
+      },
+      {
+        "tex": "\\multicolumn{2}{c}{\\textbf{20.93\\%}} &",
+        "numbers": [
+          "2",
+          "20.93"
+        ]
+      },
+      {
+        "tex": "\\textbf{51.97} & \\textbf{54.10}\\\\",
+        "numbers": [
+          "51.97",
+          "54.10"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-primary-config"
+    ],
+    "start_line": 720,
+    "source": "\\begin{table}[H]\n\\caption{Primary controlled-study identifiers and settings supported by the\nreported results.  Low-level optimizer and checkpoint metadata are stored in the\nsubmitted run manifest rather than reconstructed from prose.}\n\\label{tab:app-primary-config}\n\\centering\n\\small\n\\setlength{\\tabcolsep}{7pt}\n\\renewcommand{\\arraystretch}{1.04}\n\\begin{tabular}{@{}ll@{}}\n\\toprule\n\\textbf{Quantity} & \\textbf{Primary value}\\\\\n\\midrule\nBackbone & Llama-3.2-3B ($L=28$)\\\\\nStored FFN banks & $K=19$\\\\\nParameter reduction & $20.93\\%$ of  model parameters\\\\\nProjection variable & FFN residual velocity at the final valid context position\\\\\nProjection rank & $r=256$\\\\\nPrivate adapter rank & $\\rho=64$\\\\\n% AUTHOR VERIFY: primary adapter rank must match the immutable K=19 bundle.\nTraining data & \\texttt{commonsense\\_170k}: $161{,}899/8{,}521$ train/validation\\\\\nMMLU evaluator & \\texttt{lm\\_eval} v0.4.12, $14{,}042$ examples, 0-/5-shot\\\\\nEvaluation seed & 44\\\\\nPrimary MMLU anchor & $51.97/54.10$\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "\\textbf{Quantity} & \\textbf{Primary value}\\\\",
+        "numbers": []
+      },
+      {
+        "tex": "Backbone & Llama-3.2-3B ($L=28$)\\\\",
+        "numbers": [
+          "3.2",
+          "3",
+          "28"
+        ]
+      },
+      {
+        "tex": "Stored FFN banks & $K=19$\\\\",
+        "numbers": [
+          "19"
+        ]
+      },
+      {
+        "tex": "Parameter reduction & $20.93\\%$ of  model parameters\\\\",
+        "numbers": [
+          "20.93"
+        ]
+      },
+      {
+        "tex": "Projection variable & FFN residual velocity at the final valid context position\\\\",
+        "numbers": []
+      },
+      {
+        "tex": "Projection rank & $r=256$\\\\",
+        "numbers": [
+          "256"
+        ]
+      },
+      {
+        "tex": "Private adapter rank & $\\rho=64$\\\\",
+        "numbers": [
+          "64"
+        ]
+      },
+      {
+        "tex": "Training data & \\texttt{commonsense\\_170k}: $161{,}899/8{,}521$ train/validation\\\\",
+        "numbers": [
+          "170",
+          "161",
+          "899",
+          "8",
+          "521"
+        ]
+      },
+      {
+        "tex": "MMLU evaluator & \\texttt{lm\\_eval} v0.4.12, $14{,}042$ examples, 0-/5-shot\\\\",
+        "numbers": [
+          "0.4",
+          "12",
+          "14",
+          "042",
+          "0",
+          "5"
+        ]
+      },
+      {
+        "tex": "Evaluation seed & 44\\\\",
+        "numbers": [
+          "44"
+        ]
+      },
+      {
+        "tex": "Primary MMLU anchor & $51.97/54.10$\\\\",
+        "numbers": [
+          "51.97",
+          "54.10"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-commonsense-full"
+    ],
+    "start_line": 784,
+    "source": "\\begin{table}[H]\n\\caption{\\textbf{Seven-task matched-compression comparison.}  Values are\npercent accuracy.  These nominal operating points belong to the separate external\ncompression study; they are not the controlled $K=19$ objective ablation.}\n\\label{tab:app-commonsense-full}\n\\centering\n\\scriptsize\n\\setlength{\\tabcolsep}{2.8pt}\n\\renewcommand{\\arraystretch}{1.03}\n\\resizebox{\\linewidth}{!}{%\n\\begin{tabular}{@{}llrrrrrrrr@{}}\n\\toprule\n\\textbf{Method} & \\textbf{Level} & \\textbf{PIQA} & \\textbf{SIQA}\n& \\textbf{Wino} & \\textbf{ARC-C} & \\textbf{ARC-E}\n& \\textbf{HellaS.} & \\textbf{OBQA} & \\textbf{Avg.}\\\\\n\\midrule\n\\multicolumn{10}{c}{\\textbf{Llama-3.1-8B}}\\\\\n\\midrule\nDense teacher & -- & 88.57 & 79.79 & 83.66 & 80.38 & 90.91 & 95.45 & 84.40 & 86.17\\\\\nFLAP & 15\\% & 83.08 & 76.66 & 80.43 & 68.60 & 81.86 & 92.40 & 75.80 & 79.83\\\\\nTyr-the-Pruner & 15\\% & 87.81 & 76.15 & 81.45 & 75.00 & 87.42 & 94.25 & 83.20 & 83.61\\\\\nLLM-Streamline & 15\\% & 89.28 & 79.53 & 86.03 & 80.12 & 91.79 & 95.87 & 85.40 & 86.86\\\\\n\\textbf{FAD} & 15\\% & \\textbf{89.72} & \\textbf{80.66} & \\textbf{86.35}\n& \\textbf{81.40} & \\textbf{92.68} & \\textbf{96.08} & \\textbf{86.80} & \\textbf{87.67}\\\\\n\\midrule\nFLAP & 20\\% & 81.39 & 75.74 & 75.37 & 64.76 & 77.36 & 90.88 & 73.40 & 76.99\\\\\nTyr-the-Pruner & 20\\% & 86.89 & 75.95 & 79.79 & 71.67 & 84.89 & 93.22 & 79.60 & 81.72\\\\\nLLM-Streamline & 20\\% & 89.39 & 79.63 & 85.87 & 79.95 & 91.29 & 95.75 & \\textbf{86.20} & 86.87\\\\\n\\textbf{FAD} & 20\\% & \\textbf{89.77} & \\textbf{80.71} & \\textbf{86.74}\n& \\textbf{81.66} & \\textbf{92.72} & \\textbf{96.00} & 86.00 & \\textbf{87.66}\\\\\n\\midrule\n\\multicolumn{10}{c}{\\textbf{Llama-3.2-3B}}\\\\\n\\midrule\nDense teacher & -- & 85.15 & 79.12 & 81.37 & 72.44 & 84.60 & 92.84 & 80.60 & 82.30\\\\\nFLAP & 15\\% & 78.51 & 72.06 & 66.46 & 55.29 & 69.70 & 85.34 & 66.80 & 70.59\\\\\nTyr-the-Pruner & 15\\% & 83.41 & 76.31 & 77.58 & 67.41 & 80.72 & 90.49 & 79.20 & 79.30\\\\\nLLM-Streamline & 15\\% & 84.22 & 77.02 & 80.27 & 72.18 & 84.01 & 91.32 & 80.00 & 81.29\\\\\n\\textbf{FAD} & 15\\% & \\textbf{87.05} & \\textbf{81.06} & \\textbf{86.42}\n& \\textbf{76.28} & \\textbf{87.50} & \\textbf{94.55} & \\textbf{84.80} & \\textbf{85.38}\\\\\n\\midrule\nFLAP & 25\\% & 72.96 & 69.04 & 62.75 & 47.70 & 57.70 & 77.90 & 59.20 & 63.89\\\\\nTyr-the-Pruner & 25\\% & 78.62 & 72.42 & 71.27 & 57.25 & 71.84 & 84.98 & 72.60 & 72.71\\\\\nLLM-Streamline & 25\\% & 83.90 & 76.61 & 80.35 & 71.93 & 84.64 & 91.91 & 79.40 & 81.25\\\\\n\\textbf{FAD} & 25\\% & \\textbf{85.96} & \\textbf{79.02} & \\textbf{86.74}\n& \\textbf{77.30} & \\textbf{88.68} & \\textbf{94.12} & \\textbf{83.40} & \\textbf{85.03}\\\\\n\\bottomrule\n\\end{tabular}%\n}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "\\textbf{Method} & \\textbf{Level} & \\textbf{PIQA} & \\textbf{SIQA}",
+        "numbers": []
+      },
+      {
+        "tex": "& \\textbf{Wino} & \\textbf{ARC-C} & \\textbf{ARC-E}",
+        "numbers": []
+      },
+      {
+        "tex": "& \\textbf{HellaS.} & \\textbf{OBQA} & \\textbf{Avg.}\\\\",
+        "numbers": []
+      },
+      {
+        "tex": "Dense teacher & -- & 88.57 & 79.79 & 83.66 & 80.38 & 90.91 & 95.45 & 84.40 & 86.17\\\\",
+        "numbers": [
+          "88.57",
+          "79.79",
+          "83.66",
+          "80.38",
+          "90.91",
+          "95.45",
+          "84.40",
+          "86.17"
+        ]
+      },
+      {
+        "tex": "FLAP & 15\\% & 83.08 & 76.66 & 80.43 & 68.60 & 81.86 & 92.40 & 75.80 & 79.83\\\\",
+        "numbers": [
+          "15",
+          "83.08",
+          "76.66",
+          "80.43",
+          "68.60",
+          "81.86",
+          "92.40",
+          "75.80",
+          "79.83"
+        ]
+      },
+      {
+        "tex": "Tyr-the-Pruner & 15\\% & 87.81 & 76.15 & 81.45 & 75.00 & 87.42 & 94.25 & 83.20 & 83.61\\\\",
+        "numbers": [
+          "15",
+          "87.81",
+          "76.15",
+          "81.45",
+          "75.00",
+          "87.42",
+          "94.25",
+          "83.20",
+          "83.61"
+        ]
+      },
+      {
+        "tex": "LLM-Streamline & 15\\% & 89.28 & 79.53 & 86.03 & 80.12 & 91.79 & 95.87 & 85.40 & 86.86\\\\",
+        "numbers": [
+          "15",
+          "89.28",
+          "79.53",
+          "86.03",
+          "80.12",
+          "91.79",
+          "95.87",
+          "85.40",
+          "86.86"
+        ]
+      },
+      {
+        "tex": "\\textbf{FAD} & 15\\% & \\textbf{89.72} & \\textbf{80.66} & \\textbf{86.35}",
+        "numbers": [
+          "15",
+          "89.72",
+          "80.66",
+          "86.35"
+        ]
+      },
+      {
+        "tex": "& \\textbf{81.40} & \\textbf{92.68} & \\textbf{96.08} & \\textbf{86.80} & \\textbf{87.67}\\\\",
+        "numbers": [
+          "81.40",
+          "92.68",
+          "96.08",
+          "86.80",
+          "87.67"
+        ]
+      },
+      {
+        "tex": "FLAP & 20\\% & 81.39 & 75.74 & 75.37 & 64.76 & 77.36 & 90.88 & 73.40 & 76.99\\\\",
+        "numbers": [
+          "20",
+          "81.39",
+          "75.74",
+          "75.37",
+          "64.76",
+          "77.36",
+          "90.88",
+          "73.40",
+          "76.99"
+        ]
+      },
+      {
+        "tex": "Tyr-the-Pruner & 20\\% & 86.89 & 75.95 & 79.79 & 71.67 & 84.89 & 93.22 & 79.60 & 81.72\\\\",
+        "numbers": [
+          "20",
+          "86.89",
+          "75.95",
+          "79.79",
+          "71.67",
+          "84.89",
+          "93.22",
+          "79.60",
+          "81.72"
+        ]
+      },
+      {
+        "tex": "LLM-Streamline & 20\\% & 89.39 & 79.63 & 85.87 & 79.95 & 91.29 & 95.75 & \\textbf{86.20} & 86.87\\\\",
+        "numbers": [
+          "20",
+          "89.39",
+          "79.63",
+          "85.87",
+          "79.95",
+          "91.29",
+          "95.75",
+          "86.20",
+          "86.87"
+        ]
+      },
+      {
+        "tex": "\\textbf{FAD} & 20\\% & \\textbf{89.77} & \\textbf{80.71} & \\textbf{86.74}",
+        "numbers": [
+          "20",
+          "89.77",
+          "80.71",
+          "86.74"
+        ]
+      },
+      {
+        "tex": "& \\textbf{81.66} & \\textbf{92.72} & \\textbf{96.00} & 86.00 & \\textbf{87.66}\\\\",
+        "numbers": [
+          "81.66",
+          "92.72",
+          "96.00",
+          "86.00",
+          "87.66"
+        ]
+      },
+      {
+        "tex": "Dense teacher & -- & 85.15 & 79.12 & 81.37 & 72.44 & 84.60 & 92.84 & 80.60 & 82.30\\\\",
+        "numbers": [
+          "85.15",
+          "79.12",
+          "81.37",
+          "72.44",
+          "84.60",
+          "92.84",
+          "80.60",
+          "82.30"
+        ]
+      },
+      {
+        "tex": "FLAP & 15\\% & 78.51 & 72.06 & 66.46 & 55.29 & 69.70 & 85.34 & 66.80 & 70.59\\\\",
+        "numbers": [
+          "15",
+          "78.51",
+          "72.06",
+          "66.46",
+          "55.29",
+          "69.70",
+          "85.34",
+          "66.80",
+          "70.59"
+        ]
+      },
+      {
+        "tex": "Tyr-the-Pruner & 15\\% & 83.41 & 76.31 & 77.58 & 67.41 & 80.72 & 90.49 & 79.20 & 79.30\\\\",
+        "numbers": [
+          "15",
+          "83.41",
+          "76.31",
+          "77.58",
+          "67.41",
+          "80.72",
+          "90.49",
+          "79.20",
+          "79.30"
+        ]
+      },
+      {
+        "tex": "LLM-Streamline & 15\\% & 84.22 & 77.02 & 80.27 & 72.18 & 84.01 & 91.32 & 80.00 & 81.29\\\\",
+        "numbers": [
+          "15",
+          "84.22",
+          "77.02",
+          "80.27",
+          "72.18",
+          "84.01",
+          "91.32",
+          "80.00",
+          "81.29"
+        ]
+      },
+      {
+        "tex": "\\textbf{FAD} & 15\\% & \\textbf{87.05} & \\textbf{81.06} & \\textbf{86.42}",
+        "numbers": [
+          "15",
+          "87.05",
+          "81.06",
+          "86.42"
+        ]
+      },
+      {
+        "tex": "& \\textbf{76.28} & \\textbf{87.50} & \\textbf{94.55} & \\textbf{84.80} & \\textbf{85.38}\\\\",
+        "numbers": [
+          "76.28",
+          "87.50",
+          "94.55",
+          "84.80",
+          "85.38"
+        ]
+      },
+      {
+        "tex": "FLAP & 25\\% & 72.96 & 69.04 & 62.75 & 47.70 & 57.70 & 77.90 & 59.20 & 63.89\\\\",
+        "numbers": [
+          "25",
+          "72.96",
+          "69.04",
+          "62.75",
+          "47.70",
+          "57.70",
+          "77.90",
+          "59.20",
+          "63.89"
+        ]
+      },
+      {
+        "tex": "Tyr-the-Pruner & 25\\% & 78.62 & 72.42 & 71.27 & 57.25 & 71.84 & 84.98 & 72.60 & 72.71\\\\",
+        "numbers": [
+          "25",
+          "78.62",
+          "72.42",
+          "71.27",
+          "57.25",
+          "71.84",
+          "84.98",
+          "72.60",
+          "72.71"
+        ]
+      },
+      {
+        "tex": "LLM-Streamline & 25\\% & 83.90 & 76.61 & 80.35 & 71.93 & 84.64 & 91.91 & 79.40 & 81.25\\\\",
+        "numbers": [
+          "25",
+          "83.90",
+          "76.61",
+          "80.35",
+          "71.93",
+          "84.64",
+          "91.91",
+          "79.40",
+          "81.25"
+        ]
+      },
+      {
+        "tex": "\\textbf{FAD} & 25\\% & \\textbf{85.96} & \\textbf{79.02} & \\textbf{86.74}",
+        "numbers": [
+          "25",
+          "85.96",
+          "79.02",
+          "86.74"
+        ]
+      },
+      {
+        "tex": "& \\textbf{77.30} & \\textbf{88.68} & \\textbf{94.12} & \\textbf{83.40} & \\textbf{85.03}\\\\",
+        "numbers": [
+          "77.30",
+          "88.68",
+          "94.12",
+          "83.40",
+          "85.03"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-objective-domains"
+    ],
+    "start_line": 837,
+    "source": "\\begin{table}[H]\n\\caption{MMLU domain accuracy for the controlled $K=19$ objective study.  Each\ncell is zero-shot / five-shot.  FAD is best in every domain and protocol.}\n\\label{tab:app-objective-domains}\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{4.2pt}\n\\renewcommand{\\arraystretch}{1.04}\n\\begin{tabular}{@{}lccccc@{}}\n\\toprule\n\\textbf{Objective} & \\textbf{Humanities} & \\textbf{Other}\n& \\textbf{Social Sci.} & \\textbf{STEM} & \\textbf{Overall}\\\\\n\\midrule\nCE only & 27.84/30.52 & 26.39/30.00 & 27.07/33.18 & 28.96/32.89 & 27.60/31.52\\\\\nLogit KL & 34.81/36.81 & 46.99/50.31 & 47.64/49.66 & 36.63/38.50 & 40.73/42.99\\\\\nHidden MSE & 39.64/41.68 & 52.85/53.88 & 53.01/55.74 & 40.66/42.50 & 45.72/47.64\\\\\nAmbient & 36.90/40.45 & 47.34/51.14 & 47.29/51.84 & 38.19/39.26 & 41.77/45.04\\\\\nIsotropic & 41.87/43.04 & 50.53/52.66 & 53.56/56.19 & 39.14/40.95 & 45.73/47.58\\\\\n\\textbf{FAD} & \\textbf{46.31/49.76} & \\textbf{58.64/59.64}\n& \\textbf{61.88/63.44} & \\textbf{44.15/46.02} & \\textbf{51.97/54.10}\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "\\textbf{Objective} & \\textbf{Humanities} & \\textbf{Other}",
+        "numbers": []
+      },
+      {
+        "tex": "& \\textbf{Social Sci.} & \\textbf{STEM} & \\textbf{Overall}\\\\",
+        "numbers": []
+      },
+      {
+        "tex": "CE only & 27.84/30.52 & 26.39/30.00 & 27.07/33.18 & 28.96/32.89 & 27.60/31.52\\\\",
+        "numbers": [
+          "27.84",
+          "30.52",
+          "26.39",
+          "30.00",
+          "27.07",
+          "33.18",
+          "28.96",
+          "32.89",
+          "27.60",
+          "31.52"
+        ]
+      },
+      {
+        "tex": "Logit KL & 34.81/36.81 & 46.99/50.31 & 47.64/49.66 & 36.63/38.50 & 40.73/42.99\\\\",
+        "numbers": [
+          "34.81",
+          "36.81",
+          "46.99",
+          "50.31",
+          "47.64",
+          "49.66",
+          "36.63",
+          "38.50",
+          "40.73",
+          "42.99"
+        ]
+      },
+      {
+        "tex": "Hidden MSE & 39.64/41.68 & 52.85/53.88 & 53.01/55.74 & 40.66/42.50 & 45.72/47.64\\\\",
+        "numbers": [
+          "39.64",
+          "41.68",
+          "52.85",
+          "53.88",
+          "53.01",
+          "55.74",
+          "40.66",
+          "42.50",
+          "45.72",
+          "47.64"
+        ]
+      },
+      {
+        "tex": "Ambient & 36.90/40.45 & 47.34/51.14 & 47.29/51.84 & 38.19/39.26 & 41.77/45.04\\\\",
+        "numbers": [
+          "36.90",
+          "40.45",
+          "47.34",
+          "51.14",
+          "47.29",
+          "51.84",
+          "38.19",
+          "39.26",
+          "41.77",
+          "45.04"
+        ]
+      },
+      {
+        "tex": "Isotropic & 41.87/43.04 & 50.53/52.66 & 53.56/56.19 & 39.14/40.95 & 45.73/47.58\\\\",
+        "numbers": [
+          "41.87",
+          "43.04",
+          "50.53",
+          "52.66",
+          "53.56",
+          "56.19",
+          "39.14",
+          "40.95",
+          "45.73",
+          "47.58"
+        ]
+      },
+      {
+        "tex": "\\textbf{FAD} & \\textbf{46.31/49.76} & \\textbf{58.64/59.64}",
+        "numbers": [
+          "46.31",
+          "49.76",
+          "58.64",
+          "59.64"
+        ]
+      },
+      {
+        "tex": "& \\textbf{61.88/63.44} & \\textbf{44.15/46.02} & \\textbf{51.97/54.10}\\\\",
+        "numbers": [
+          "61.88",
+          "63.44",
+          "44.15",
+          "46.02",
+          "51.97",
+          "54.10"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-mmlu-zero-domain",
+      "tab:app-mmlu-five-domain",
+      "tab:app-mmlu-domains-structural"
+    ],
+    "start_line": 867,
+    "source": "\\begin{table}[H]\n\\centering\n\\begin{subtable}[t]{0.48\\linewidth}\n\\centering\\footnotesize\n\\caption{0-shot}\n\\label{tab:app-mmlu-zero-domain}\n\\setlength{\\tabcolsep}{3.1pt}\n\\begin{tabular}{@{}lrrrr@{}}\n\\toprule\n\\textbf{Method} & \\textbf{STEM} & \\textbf{Hum.} & \\textbf{Social} & \\textbf{Other}\\\\\n\\midrule\nFAD & \\textbf{44.15} & \\textbf{46.31} & \\textbf{61.88} & \\textbf{58.64}\\\\\nStreamline & 38.66 & 43.95 & 53.92 & 54.59\\\\\nTyr & 34.92 & 37.41 & 44.07 & 46.44\\\\\nFLAP & 32.13 & 32.65 & 38.64 & 39.20\\\\\n\\bottomrule\n\\end{tabular}\n\\end{subtable}\\hfill\n\\begin{subtable}[t]{0.48\\linewidth}\n\\centering\\footnotesize\n\\caption{5-shot}\n\\label{tab:app-mmlu-five-domain}\n\\setlength{\\tabcolsep}{3.1pt}\n\\begin{tabular}{@{}lrrrr@{}}\n\\toprule\n\\textbf{Method} & \\textbf{STEM} & \\textbf{Hum.} & \\textbf{Social} & \\textbf{Other}\\\\\n\\midrule\nFAD & \\textbf{46.02} & \\textbf{49.76} & \\textbf{63.44} & \\textbf{59.64}\\\\\nStreamline & 41.33 & 44.44 & 56.68 & 57.06\\\\\nTyr & 35.65 & 36.81 & 46.15 & 45.00\\\\\nFLAP & 32.98 & 33.50 & 40.10 & 40.39\\\\\n\\bottomrule\n\\end{tabular}\n\\end{subtable}\n\\caption{MMLU domain-level accuracy against structural compression baselines.}\n\\label{tab:app-mmlu-domains-structural}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "\\textbf{Method} & \\textbf{STEM} & \\textbf{Hum.} & \\textbf{Social} & \\textbf{Other}\\\\",
+        "numbers": []
+      },
+      {
+        "tex": "FAD & \\textbf{44.15} & \\textbf{46.31} & \\textbf{61.88} & \\textbf{58.64}\\\\",
+        "numbers": [
+          "44.15",
+          "46.31",
+          "61.88",
+          "58.64"
+        ]
+      },
+      {
+        "tex": "Streamline & 38.66 & 43.95 & 53.92 & 54.59\\\\",
+        "numbers": [
+          "38.66",
+          "43.95",
+          "53.92",
+          "54.59"
+        ]
+      },
+      {
+        "tex": "Tyr & 34.92 & 37.41 & 44.07 & 46.44\\\\",
+        "numbers": [
+          "34.92",
+          "37.41",
+          "44.07",
+          "46.44"
+        ]
+      },
+      {
+        "tex": "FLAP & 32.13 & 32.65 & 38.64 & 39.20\\\\",
+        "numbers": [
+          "32.13",
+          "32.65",
+          "38.64",
+          "39.20"
+        ]
+      },
+      {
+        "tex": "\\textbf{Method} & \\textbf{STEM} & \\textbf{Hum.} & \\textbf{Social} & \\textbf{Other}\\\\",
+        "numbers": []
+      },
+      {
+        "tex": "FAD & \\textbf{46.02} & \\textbf{49.76} & \\textbf{63.44} & \\textbf{59.64}\\\\",
+        "numbers": [
+          "46.02",
+          "49.76",
+          "63.44",
+          "59.64"
+        ]
+      },
+      {
+        "tex": "Streamline & 41.33 & 44.44 & 56.68 & 57.06\\\\",
+        "numbers": [
+          "41.33",
+          "44.44",
+          "56.68",
+          "57.06"
+        ]
+      },
+      {
+        "tex": "Tyr & 35.65 & 36.81 & 46.15 & 45.00\\\\",
+        "numbers": [
+          "35.65",
+          "36.81",
+          "46.15",
+          "45.00"
+        ]
+      },
+      {
+        "tex": "FLAP & 32.98 & 33.50 & 40.10 & 40.39\\\\",
+        "numbers": [
+          "32.98",
+          "33.50",
+          "40.10",
+          "40.39"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-seeds"
+    ],
+    "start_line": 907,
+    "source": "\\begin{table}[H]\n\\caption{Multi-seed results for FAD at the primary operating point. Values\nreport three independently trained seeds and their mean $\\pm$ sample standard\ndeviation.}\n\\label{tab:app-seeds}\n\\centering\n\\small\n\\setlength{\\tabcolsep}{8pt}\n\\begin{tabular}{@{}lccc@{}}\n\\toprule\n\\textbf{Seed} & \\textbf{Commonsense macro}\n& \\textbf{MMLU 0-shot} & \\textbf{MMLU 5-shot}\\\\\n\\midrule\n42 & 84.47 & 44.99 & 50.19\\\\\n43 & 84.76 & 45.70 & 51.99\\\\\n44 & 85.30 & 51.97 & 54.10\\\\\n\\midrule\nMean $\\pm$ sample std.\n& $84.84\\pm0.42$\n& $47.55\\pm3.84$\n& $52.09\\pm1.96$\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "\\textbf{Seed} & \\textbf{Commonsense macro}",
+        "numbers": []
+      },
+      {
+        "tex": "& \\textbf{MMLU 0-shot} & \\textbf{MMLU 5-shot}\\\\",
+        "numbers": [
+          "0",
+          "5"
+        ]
+      },
+      {
+        "tex": "42 & 84.47 & 44.99 & 50.19\\\\",
+        "numbers": [
+          "42",
+          "84.47",
+          "44.99",
+          "50.19"
+        ]
+      },
+      {
+        "tex": "43 & 84.76 & 45.70 & 51.99\\\\",
+        "numbers": [
+          "43",
+          "84.76",
+          "45.70",
+          "51.99"
+        ]
+      },
+      {
+        "tex": "44 & 85.30 & 51.97 & 54.10\\\\",
+        "numbers": [
+          "44",
+          "85.30",
+          "51.97",
+          "54.10"
+        ]
+      },
+      {
+        "tex": "& $84.84\\pm0.42$",
+        "numbers": [
+          "84.84",
+          "0.42"
+        ]
+      },
+      {
+        "tex": "& $47.55\\pm3.84$",
+        "numbers": [
+          "47.55",
+          "3.84"
+        ]
+      },
+      {
+        "tex": "& $52.09\\pm1.96$\\\\",
+        "numbers": [
+          "52.09",
+          "1.96"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-coordinate-controls",
+      "tab:app-metric-controls",
+      "tab:app-coordinate-metric-controls"
+    ],
+    "start_line": 945,
+    "source": "\\begin{table}[H]\n\\centering\n\\begin{subtable}[t]{0.49\\linewidth}\n\\centering\\footnotesize\n\\caption{Coordinate basis with teacher-aware scaling}\n\\label{tab:app-coordinate-controls}\n\\setlength{\\tabcolsep}{3.4pt}\n\\begin{tabular}{@{}lrrr@{}}\n\\toprule\n\\textbf{Basis} & \\textbf{Common.} & \\textbf{M0} & \\textbf{M5}\\\\\n\\midrule\nRandom subspace & 85.28 & 47.62 & 52.37\\\\\nHidden-state PCA & 85.01 & 40.85 & 48.49\\\\\n\\textbf{Velocity PCA} & \\textbf{85.30} & \\textbf{51.97} & \\textbf{54.10}\\\\\n\\bottomrule\n\\end{tabular}\n\\end{subtable}\\hfill\n\\begin{subtable}[t]{0.49\\linewidth}\n\\centering\\footnotesize\n\\caption{Metric inside velocity PCA}\n\\label{tab:app-metric-controls}\n\\setlength{\\tabcolsep}{3.4pt}\n\\begin{tabular}{@{}lrrr@{}}\n\\toprule\n\\textbf{Metric} & \\textbf{Common.} & \\textbf{M0} & \\textbf{M5}\\\\\n\\midrule\nIsotropic & 85.03 & 45.73 & 47.58\\\\\nGlobal teacher & 85.38 & 48.22 & 51.83\\\\\nShrinkage teacher & 85.31 & 49.60 & 52.66\\\\\n\\textbf{Layer-conditioned} & 85.30 & \\textbf{51.97} & \\textbf{54.10}\\\\\n\\bottomrule\n\\end{tabular}\n\\end{subtable}\n\\caption{Coordinate and metric controls at the primary operating point.  Random\nprojection is competitive, so the supported claim is that projection itself is\nuseful and teacher-velocity coordinates with layer conditioning give the best\noverall retention--not that every random projection fails.}\n\\label{tab:app-coordinate-metric-controls}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "\\textbf{Basis} & \\textbf{Common.} & \\textbf{M0} & \\textbf{M5}\\\\",
+        "numbers": [
+          "0",
+          "5"
+        ]
+      },
+      {
+        "tex": "Random subspace & 85.28 & 47.62 & 52.37\\\\",
+        "numbers": [
+          "85.28",
+          "47.62",
+          "52.37"
+        ]
+      },
+      {
+        "tex": "Hidden-state PCA & 85.01 & 40.85 & 48.49\\\\",
+        "numbers": [
+          "85.01",
+          "40.85",
+          "48.49"
+        ]
+      },
+      {
+        "tex": "\\textbf{Velocity PCA} & \\textbf{85.30} & \\textbf{51.97} & \\textbf{54.10}\\\\",
+        "numbers": [
+          "85.30",
+          "51.97",
+          "54.10"
+        ]
+      },
+      {
+        "tex": "\\textbf{Metric} & \\textbf{Common.} & \\textbf{M0} & \\textbf{M5}\\\\",
+        "numbers": [
+          "0",
+          "5"
+        ]
+      },
+      {
+        "tex": "Isotropic & 85.03 & 45.73 & 47.58\\\\",
+        "numbers": [
+          "85.03",
+          "45.73",
+          "47.58"
+        ]
+      },
+      {
+        "tex": "Global teacher & 85.38 & 48.22 & 51.83\\\\",
+        "numbers": [
+          "85.38",
+          "48.22",
+          "51.83"
+        ]
+      },
+      {
+        "tex": "Shrinkage teacher & 85.31 & 49.60 & 52.66\\\\",
+        "numbers": [
+          "85.31",
+          "49.60",
+          "52.66"
+        ]
+      },
+      {
+        "tex": "\\textbf{Layer-conditioned} & 85.30 & \\textbf{51.97} & \\textbf{54.10}\\\\",
+        "numbers": [
+          "85.30",
+          "51.97",
+          "54.10"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-subspace-energy"
+    ],
+    "start_line": 985,
+    "source": "\\begin{table}[H]\n\\caption{Held-out energy captured by the rank-$256$ teacher-velocity PCA basis\nand a random subspace of the same rank.  This table establishes persistent\nlow-rank teacher structure; downstream causality is tested by the matched\ninterventions in Figure~\\ref{fig:component-interventions}.}\n\\label{tab:app-subspace-energy}\n\\centering\n\\small\n\\setlength{\\tabcolsep}{9pt}\n\\renewcommand{\\arraystretch}{1.04}\n\\begin{tabular}{@{}lrrr@{}}\n\\toprule\n\\textbf{Held-out data} & \\textbf{Teacher PCA} & \\textbf{Random} & \\textbf{Ratio}\\\\\n\\midrule\nPIQA & \\textbf{45.20\\%} & 8.25\\% & $5.48\\times$\\\\\nWikiText-2 & \\textbf{20.83\\%} & 8.30\\% & $2.51\\times$\\\\\nC4 & \\textbf{20.42\\%} & 8.30\\% & $2.46\\times$\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "\\textbf{Held-out data} & \\textbf{Teacher PCA} & \\textbf{Random} & \\textbf{Ratio}\\\\",
+        "numbers": []
+      },
+      {
+        "tex": "PIQA & \\textbf{45.20\\%} & 8.25\\% & $5.48\\times$\\\\",
+        "numbers": [
+          "45.20",
+          "8.25",
+          "5.48"
+        ]
+      },
+      {
+        "tex": "WikiText-2 & \\textbf{20.83\\%} & 8.30\\% & $2.51\\times$\\\\",
+        "numbers": [
+          "2",
+          "20.83",
+          "8.30",
+          "2.51"
+        ]
+      },
+      {
+        "tex": "C4 & \\textbf{20.42\\%} & 8.30\\% & $2.46\\times$\\\\",
+        "numbers": [
+          "4",
+          "20.42",
+          "8.30",
+          "2.46"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-transport-diagnostics"
+    ],
+    "start_line": 1009,
+    "source": "\\begin{table}[H]\n\\caption{Aggregate held-out PIQA diagnostics corresponding to\nFigure~\\ref{fig:trajectory-core}.  Final $d_h$ is measured at the last block; the\nremaining quantities are averaged over the evaluated transport layers.}\n\\label{tab:app-transport-diagnostics}\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{4.3pt}\n\\renewcommand{\\arraystretch}{1.04}\n\\begin{tabular}{@{}lccccc@{}}\n\\toprule\n\\textbf{Recovery objective} & \\textbf{Final $d_h$ $\\downarrow$}\n& \\textbf{Mean $d_v$ $\\downarrow$} & \\textbf{Teacher error $\\downarrow$}\n& \\textbf{Cosine $\\uparrow$} & \\textbf{Norm ratio $\\to1$}\\\\\n\\midrule\nHidden-state MSE & \\textbf{77.08} & \\textbf{5.79} & 19.33 & 0.503 & 0.739\\\\\nAmbient velocity MSE & 90.65 & 6.63 & 21.53 & 0.450 & 0.901\\\\\n\\textbf{FAD} & 84.64 & 6.97 & \\textbf{16.60} & \\textbf{0.581} & \\textbf{0.972}\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "\\textbf{Recovery objective} & \\textbf{Final $d_h$ $\\downarrow$}",
+        "numbers": []
+      },
+      {
+        "tex": "& \\textbf{Mean $d_v$ $\\downarrow$} & \\textbf{Teacher error $\\downarrow$}",
+        "numbers": []
+      },
+      {
+        "tex": "& \\textbf{Cosine $\\uparrow$} & \\textbf{Norm ratio $\\to1$}\\\\",
+        "numbers": [
+          "1"
+        ]
+      },
+      {
+        "tex": "Hidden-state MSE & \\textbf{77.08} & \\textbf{5.79} & 19.33 & 0.503 & 0.739\\\\",
+        "numbers": [
+          "77.08",
+          "5.79",
+          "19.33",
+          "0.503",
+          "0.739"
+        ]
+      },
+      {
+        "tex": "Ambient velocity MSE & 90.65 & 6.63 & 21.53 & 0.450 & 0.901\\\\",
+        "numbers": [
+          "90.65",
+          "6.63",
+          "21.53",
+          "0.450",
+          "0.901"
+        ]
+      },
+      {
+        "tex": "\\textbf{FAD} & 84.64 & 6.97 & \\textbf{16.60} & \\textbf{0.581} & \\textbf{0.972}\\\\",
+        "numbers": [
+          "84.64",
+          "6.97",
+          "16.60",
+          "0.581",
+          "0.972"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-projection-rank",
+      "tab:app-calibration",
+      "tab:app-rank-calibration"
+    ],
+    "start_line": 1039,
+    "source": "\\begin{table}[H]\n\\centering\n\\begin{subtable}[t]{0.49\\linewidth}\n\\centering\\footnotesize\n\\caption{Projection rank}\n\\label{tab:app-projection-rank}\n\\setlength{\\tabcolsep}{4pt}\n\\begin{tabular}{@{}rrrr@{}}\n\\toprule\n$r$ & \\textbf{Common.} & \\textbf{M0} & \\textbf{M5}\\\\\n\\midrule\n32 & 85.13 & 37.38 & 43.07\\\\\n64 & 85.24 & 43.95 & 50.31\\\\\n128 & \\textbf{85.57} & 46.40 & 49.22\\\\\n256 & 85.30 & \\textbf{51.97} & \\textbf{54.10}\\\\\n\\bottomrule\n\\end{tabular}\n\\end{subtable}\\hfill\n\\begin{subtable}[t]{0.47\\linewidth}\n\\centering\\footnotesize\n\\caption{Geometry calibration}\n\\label{tab:app-calibration}\n\\setlength{\\tabcolsep}{5pt}\n\\begin{tabular}{@{}lc@{}}\n\\toprule\n\\textbf{Setting} & \\textbf{Commonsense}\\\\\n\\midrule\n1k examples & 85.21\\\\\n4k examples & 85.32\\\\\n16k examples & \\textbf{85.47}\\\\\nFull, seed 42 & 85.40\\\\\nFull, seed 43 & 85.22\\\\\nFull, seed 44 & 85.30\\\\\n\\bottomrule\n\\end{tabular}\n\\end{subtable}\n\\caption{Projection-rank and calibration sensitivity.  MMLU is not monotone in\nrank, so the supported statement is that $r=256$ is best among the tested ranks,\nnot that larger rank is guaranteed to improve performance.}\n\\label{tab:app-rank-calibration}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "$r$ & \\textbf{Common.} & \\textbf{M0} & \\textbf{M5}\\\\",
+        "numbers": [
+          "0",
+          "5"
+        ]
+      },
+      {
+        "tex": "32 & 85.13 & 37.38 & 43.07\\\\",
+        "numbers": [
+          "32",
+          "85.13",
+          "37.38",
+          "43.07"
+        ]
+      },
+      {
+        "tex": "64 & 85.24 & 43.95 & 50.31\\\\",
+        "numbers": [
+          "64",
+          "85.24",
+          "43.95",
+          "50.31"
+        ]
+      },
+      {
+        "tex": "128 & \\textbf{85.57} & 46.40 & 49.22\\\\",
+        "numbers": [
+          "128",
+          "85.57",
+          "46.40",
+          "49.22"
+        ]
+      },
+      {
+        "tex": "256 & 85.30 & \\textbf{51.97} & \\textbf{54.10}\\\\",
+        "numbers": [
+          "256",
+          "85.30",
+          "51.97",
+          "54.10"
+        ]
+      },
+      {
+        "tex": "\\textbf{Setting} & \\textbf{Commonsense}\\\\",
+        "numbers": []
+      },
+      {
+        "tex": "1k examples & 85.21\\\\",
+        "numbers": [
+          "1",
+          "85.21"
+        ]
+      },
+      {
+        "tex": "4k examples & 85.32\\\\",
+        "numbers": [
+          "4",
+          "85.32"
+        ]
+      },
+      {
+        "tex": "16k examples & \\textbf{85.47}\\\\",
+        "numbers": [
+          "16",
+          "85.47"
+        ]
+      },
+      {
+        "tex": "Full, seed 42 & 85.40\\\\",
+        "numbers": [
+          "42",
+          "85.40"
+        ]
+      },
+      {
+        "tex": "Full, seed 43 & 85.22\\\\",
+        "numbers": [
+          "43",
+          "85.22"
+        ]
+      },
+      {
+        "tex": "Full, seed 44 & 85.30\\\\",
+        "numbers": [
+          "44",
+          "85.30"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-compression-objectives"
+    ],
+    "start_line": 1101,
+    "source": "\\begin{table}[H]\n\\caption{Controlled recovery objectives across compression regimes.  Best values\nwithin each $K$ block are bold.}\n\\label{tab:app-compression-objectives}\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{5pt}\n\\begin{tabular}{@{}rrlrrr@{}}\n\\toprule\n$K$ & \\textbf{Reduction} & \\textbf{Objective} & \\textbf{Common.}\n& \\textbf{MMLU-0} & \\textbf{MMLU-5}\\\\\n\\midrule\n19 & 20.93\\% & Logit KL & 84.97 & 40.73 & 42.99\\\\\n19 & 20.93\\% & Hidden MSE & 84.98 & 45.72 & 47.64\\\\\n19 & 20.93\\% & Ambient & \\textbf{85.53} & 41.77 & 45.04\\\\\n19 & 20.93\\% & Isotropic & 85.03 & 45.73 & 47.58\\\\\n19 & 20.93\\% & \\textbf{FAD} & 85.30 & \\textbf{51.97} & \\textbf{54.10}\\\\\n\\midrule\n17 & 25.58\\% & Logit KL & 77.37 & 36.36 & \\textbf{39.02}\\\\\n17 & 25.58\\% & Hidden MSE & 77.74 & \\textbf{38.63} & 36.38\\\\\n17 & 25.58\\% & Ambient & 76.31 & 30.12 & 27.15\\\\\n17 & 25.58\\% & Isotropic & 77.36 & 30.27 & 31.23\\\\\n17 & 25.58\\% & \\textbf{FAD} & \\textbf{78.69} & 37.46 & 31.95\\\\\n\\midrule\n15 & 30.23\\% & Logit KL & 71.11 & \\textbf{28.85} & \\textbf{31.49}\\\\\n15 & 30.23\\% & Hidden MSE & 70.01 & 28.27 & 29.25\\\\\n15 & 30.23\\% & Ambient & 67.87 & 23.24 & 23.04\\\\\n15 & 30.23\\% & Isotropic & 71.81 & 28.78 & 29.08\\\\\n15 & 30.23\\% & \\textbf{FAD} & \\textbf{73.32} & 26.88 & 28.44\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "$K$ & \\textbf{Reduction} & \\textbf{Objective} & \\textbf{Common.}",
+        "numbers": []
+      },
+      {
+        "tex": "& \\textbf{MMLU-0} & \\textbf{MMLU-5}\\\\",
+        "numbers": [
+          "0",
+          "5"
+        ]
+      },
+      {
+        "tex": "19 & 20.93\\% & Logit KL & 84.97 & 40.73 & 42.99\\\\",
+        "numbers": [
+          "19",
+          "20.93",
+          "84.97",
+          "40.73",
+          "42.99"
+        ]
+      },
+      {
+        "tex": "19 & 20.93\\% & Hidden MSE & 84.98 & 45.72 & 47.64\\\\",
+        "numbers": [
+          "19",
+          "20.93",
+          "84.98",
+          "45.72",
+          "47.64"
+        ]
+      },
+      {
+        "tex": "19 & 20.93\\% & Ambient & \\textbf{85.53} & 41.77 & 45.04\\\\",
+        "numbers": [
+          "19",
+          "20.93",
+          "85.53",
+          "41.77",
+          "45.04"
+        ]
+      },
+      {
+        "tex": "19 & 20.93\\% & Isotropic & 85.03 & 45.73 & 47.58\\\\",
+        "numbers": [
+          "19",
+          "20.93",
+          "85.03",
+          "45.73",
+          "47.58"
+        ]
+      },
+      {
+        "tex": "19 & 20.93\\% & \\textbf{FAD} & 85.30 & \\textbf{51.97} & \\textbf{54.10}\\\\",
+        "numbers": [
+          "19",
+          "20.93",
+          "85.30",
+          "51.97",
+          "54.10"
+        ]
+      },
+      {
+        "tex": "17 & 25.58\\% & Logit KL & 77.37 & 36.36 & \\textbf{39.02}\\\\",
+        "numbers": [
+          "17",
+          "25.58",
+          "77.37",
+          "36.36",
+          "39.02"
+        ]
+      },
+      {
+        "tex": "17 & 25.58\\% & Hidden MSE & 77.74 & \\textbf{38.63} & 36.38\\\\",
+        "numbers": [
+          "17",
+          "25.58",
+          "77.74",
+          "38.63",
+          "36.38"
+        ]
+      },
+      {
+        "tex": "17 & 25.58\\% & Ambient & 76.31 & 30.12 & 27.15\\\\",
+        "numbers": [
+          "17",
+          "25.58",
+          "76.31",
+          "30.12",
+          "27.15"
+        ]
+      },
+      {
+        "tex": "17 & 25.58\\% & Isotropic & 77.36 & 30.27 & 31.23\\\\",
+        "numbers": [
+          "17",
+          "25.58",
+          "77.36",
+          "30.27",
+          "31.23"
+        ]
+      },
+      {
+        "tex": "17 & 25.58\\% & \\textbf{FAD} & \\textbf{78.69} & 37.46 & 31.95\\\\",
+        "numbers": [
+          "17",
+          "25.58",
+          "78.69",
+          "37.46",
+          "31.95"
+        ]
+      },
+      {
+        "tex": "15 & 30.23\\% & Logit KL & 71.11 & \\textbf{28.85} & \\textbf{31.49}\\\\",
+        "numbers": [
+          "15",
+          "30.23",
+          "71.11",
+          "28.85",
+          "31.49"
+        ]
+      },
+      {
+        "tex": "15 & 30.23\\% & Hidden MSE & 70.01 & 28.27 & 29.25\\\\",
+        "numbers": [
+          "15",
+          "30.23",
+          "70.01",
+          "28.27",
+          "29.25"
+        ]
+      },
+      {
+        "tex": "15 & 30.23\\% & Ambient & 67.87 & 23.24 & 23.04\\\\",
+        "numbers": [
+          "15",
+          "30.23",
+          "67.87",
+          "23.24",
+          "23.04"
+        ]
+      },
+      {
+        "tex": "15 & 30.23\\% & Isotropic & 71.81 & 28.78 & 29.08\\\\",
+        "numbers": [
+          "15",
+          "30.23",
+          "71.81",
+          "28.78",
+          "29.08"
+        ]
+      },
+      {
+        "tex": "15 & 30.23\\% & \\textbf{FAD} & \\textbf{73.32} & 26.88 & 28.44\\\\",
+        "numbers": [
+          "15",
+          "30.23",
+          "73.32",
+          "26.88",
+          "28.44"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-generic-sanity"
+    ],
+    "start_line": 1195,
+    "source": "\\begin{table}[H]\n\\caption{Uncompressed generic-language likelihood verifies that the evaluator is\noperating in a normal range before structural recovery.}\n\\label{tab:app-generic-sanity}\n\\centering\n\\small\n\\setlength{\\tabcolsep}{9pt}\n\\begin{tabular}{@{}lrrrr@{}}\n\\toprule\n\\textbf{Model} & \\textbf{Wiki NLL} & \\textbf{Wiki PPL}\n& \\textbf{C4 NLL} & \\textbf{C4 PPL}\\\\\n\\midrule\nBase model & 2.233 & 9.33 & 2.456 & 11.66\\\\\nTeacher & 2.518 & 12.41 & 2.760 & 15.80\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "\\textbf{Model} & \\textbf{Wiki NLL} & \\textbf{Wiki PPL}",
+        "numbers": []
+      },
+      {
+        "tex": "& \\textbf{C4 NLL} & \\textbf{C4 PPL}\\\\",
+        "numbers": [
+          "4",
+          "4"
+        ]
+      },
+      {
+        "tex": "Base model & 2.233 & 9.33 & 2.456 & 11.66\\\\",
+        "numbers": [
+          "2.233",
+          "9.33",
+          "2.456",
+          "11.66"
+        ]
+      },
+      {
+        "tex": "Teacher & 2.518 & 12.41 & 2.760 & 15.80\\\\",
+        "numbers": [
+          "2.518",
+          "12.41",
+          "2.760",
+          "15.80"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-c4-objectives"
+    ],
+    "start_line": 1215,
+    "source": "\\begin{table}[H]\n\\caption{C4 likelihood under the controlled recovery objectives.  Lower is\nbetter.  All structurally recovered variants degrade, while all-token logit KL is\nthe least affected.}\n\\label{tab:app-c4-objectives}\n\\centering\n\\small\n\\setlength{\\tabcolsep}{10pt}\n\\begin{tabular}{@{}lrr@{}}\n\\toprule\n\\textbf{Objective} & \\textbf{C4 NLL} & \\textbf{C4 PPL}\\\\\n\\midrule\nCE only & 15.963 & 8,566,947\\\\\nLogit KL & \\textbf{9.024} & \\textbf{8,298}\\\\\nHidden MSE & 12.030 & 167,631\\\\\nAmbient & 13.535 & 755,494\\\\\nIsotropic & 14.091 & 1,316,761\\\\\nFAD & 14.011 & 1,215,258\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "\\textbf{Objective} & \\textbf{C4 NLL} & \\textbf{C4 PPL}\\\\",
+        "numbers": [
+          "4",
+          "4"
+        ]
+      },
+      {
+        "tex": "CE only & 15.963 & 8,566,947\\\\",
+        "numbers": [
+          "15.963",
+          "8",
+          "566",
+          "947"
+        ]
+      },
+      {
+        "tex": "Logit KL & \\textbf{9.024} & \\textbf{8,298}\\\\",
+        "numbers": [
+          "9.024",
+          "8",
+          "298"
+        ]
+      },
+      {
+        "tex": "Hidden MSE & 12.030 & 167,631\\\\",
+        "numbers": [
+          "12.030",
+          "167",
+          "631"
+        ]
+      },
+      {
+        "tex": "Ambient & 13.535 & 755,494\\\\",
+        "numbers": [
+          "13.535",
+          "755",
+          "494"
+        ]
+      },
+      {
+        "tex": "Isotropic & 14.091 & 1,316,761\\\\",
+        "numbers": [
+          "14.091",
+          "1",
+          "316",
+          "761"
+        ]
+      },
+      {
+        "tex": "FAD & 14.011 & 1,215,258\\\\",
+        "numbers": [
+          "14.011",
+          "1",
+          "215",
+          "258"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-c4-remedies"
+    ],
+    "start_line": 1244,
+    "source": "\\begin{table}[H]\n\\caption{Mitigating the generic-language trade-off.  Mild C4 replay gives the best\nobserved balance, but remains far from the uncompressed likelihood.}\n\\label{tab:app-c4-remedies}\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{4.5pt}\n\\begin{tabular}{@{}lrrrrrr@{}}\n\\toprule\n\\textbf{Variant} & \\textbf{Common.} & \\textbf{M0} & \\textbf{M5}\n& \\textbf{Wiki NLL} & \\textbf{C4 NLL} & \\textbf{C4 PPL}\\\\\n\\midrule\nFAD anchor & 85.30 & \\textbf{51.97} & \\textbf{54.10} & 13.121 & 14.011 & 1,215,258\\\\\nFAD + KL(.25) & 85.07 & 41.34 & 52.07 & 10.149 & 10.574 & 39,111\\\\\n\\textbf{FAD + mild replay (1/10)} & \\textbf{85.40} & 47.22 & 52.82\n& \\textbf{6.687} & \\textbf{6.398} & \\textbf{600.8}\\\\\nFAD + strong replay (1/4) & 85.27 & 45.64 & 52.67 & 7.534 & 7.189 & 1,324.6\\\\\nFAD + KL + replay & 84.87 & 41.61 & 52.08 & 7.375 & 7.474 & 1,761.9\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "\\textbf{Variant} & \\textbf{Common.} & \\textbf{M0} & \\textbf{M5}",
+        "numbers": [
+          "0",
+          "5"
+        ]
+      },
+      {
+        "tex": "& \\textbf{Wiki NLL} & \\textbf{C4 NLL} & \\textbf{C4 PPL}\\\\",
+        "numbers": [
+          "4",
+          "4"
+        ]
+      },
+      {
+        "tex": "FAD anchor & 85.30 & \\textbf{51.97} & \\textbf{54.10} & 13.121 & 14.011 & 1,215,258\\\\",
+        "numbers": [
+          "85.30",
+          "51.97",
+          "54.10",
+          "13.121",
+          "14.011",
+          "1",
+          "215",
+          "258"
+        ]
+      },
+      {
+        "tex": "FAD + KL(.25) & 85.07 & 41.34 & 52.07 & 10.149 & 10.574 & 39,111\\\\",
+        "numbers": [
+          "25",
+          "85.07",
+          "41.34",
+          "52.07",
+          "10.149",
+          "10.574",
+          "39",
+          "111"
+        ]
+      },
+      {
+        "tex": "\\textbf{FAD + mild replay (1/10)} & \\textbf{85.40} & 47.22 & 52.82",
+        "numbers": [
+          "1",
+          "10",
+          "85.40",
+          "47.22",
+          "52.82"
+        ]
+      },
+      {
+        "tex": "& \\textbf{6.687} & \\textbf{6.398} & \\textbf{600.8}\\\\",
+        "numbers": [
+          "6.687",
+          "6.398",
+          "600.8"
+        ]
+      },
+      {
+        "tex": "FAD + strong replay (1/4) & 85.27 & 45.64 & 52.67 & 7.534 & 7.189 & 1,324.6\\\\",
+        "numbers": [
+          "1",
+          "4",
+          "85.27",
+          "45.64",
+          "52.67",
+          "7.534",
+          "7.189",
+          "1",
+          "324.6"
+        ]
+      },
+      {
+        "tex": "FAD + KL + replay & 84.87 & 41.61 & 52.08 & 7.375 & 7.474 & 1,761.9\\\\",
+        "numbers": [
+          "84.87",
+          "41.61",
+          "52.08",
+          "7.375",
+          "7.474",
+          "1",
+          "761.9"
+        ]
+      }
+    ]
+  },
+  {
+    "labels": [
+      "tab:app-sharing-policy"
+    ],
+    "start_line": 1288,
+    "source": "\\begin{table}[H]\n\\caption{Sharing-policy comparison at fixed $K=19$ capacity.  The recovery\nobjective, seed, and evaluation protocol are fixed; only the assignment changes.}\n\\label{tab:app-sharing-policy}\n\\centering\n\\small\n\\setlength{\\tabcolsep}{10pt}\n\\begin{tabular}{@{}lcc@{}}\n\\toprule\n\\textbf{Sharing policy} & \\textbf{$K$} & \\textbf{Commonsense macro}\\\\\n\\midrule\n\\textbf{Restricted-late} & 19 & \\textbf{85.30}\\\\\nRandom & 19 & 82.52\\\\\nUnrestricted complete-link & 19 & 80.36\\\\\nSame-regime complete-link & 19 & 80.32\\\\\nAdjacent grouping & 19 & 65.74\\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+    "numeric_rows": [
+      {
+        "tex": "\\textbf{Sharing policy} & \\textbf{$K$} & \\textbf{Commonsense macro}\\\\",
+        "numbers": []
+      },
+      {
+        "tex": "\\textbf{Restricted-late} & 19 & \\textbf{85.30}\\\\",
+        "numbers": [
+          "19",
+          "85.30"
+        ]
+      },
+      {
+        "tex": "Random & 19 & 82.52\\\\",
+        "numbers": [
+          "19",
+          "82.52"
+        ]
+      },
+      {
+        "tex": "Unrestricted complete-link & 19 & 80.36\\\\",
+        "numbers": [
+          "19",
+          "80.36"
+        ]
+      },
+      {
+        "tex": "Same-regime complete-link & 19 & 80.32\\\\",
+        "numbers": [
+          "19",
+          "80.32"
+        ]
+      },
+      {
+        "tex": "Adjacent grouping & 19 & 65.74\\\\",
+        "numbers": [
+          "19",
+          "65.74"
+        ]
+      }
+    ]
+  }
+]

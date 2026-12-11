@@ -1,0 +1,175 @@
+\section{Full Capability Results}
+\label{app:results}
+\begin{table}[H]
+\caption{Primary fixed-$K=19$ objective comparison. Accuracy (\%), mean $\pm$ sample standard deviation over training seeds 42, 43, 44; evaluation seed 44.}
+\label{tab:objectives}\centering\small\input{data/objectives_table}
+\end{table}
+
+\subsection{Seven-task external comparison}
+These are single-run complete-framework comparisons at nominal operating points. Their means are unweighted task macros. They do not isolate the effect of the FAD loss or establish cross-family transfer.
+\begin{table}[H]
+\caption{Full seven-task accuracies (\%) at nominal budgets in the separate external study. Entries use the evaluation precision. Dense teacher references belong to this family, not an additional controlled objective.}
+\label{tab:app-commonsense-full}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.05}
+\resizebox{.90\linewidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Level} & \textbf{PIQA} & \textbf{SIQA}
+& \textbf{Wino} & \textbf{ARC-C} & \textbf{ARC-E}
+& \textbf{HellaS.} & \textbf{OBQA} & \textbf{Avg.}\\
+\midrule
+\multicolumn{10}{c}{\textbf{Llama-3.1-8B}}\\
+\midrule
+Dense teacher & -- & 88.57 & 79.79 & 83.66 & 80.38 & 90.91 & 95.45 & 84.40 & 86.17\\
+FLAP & 15\% & 83.08 & 76.66 & 80.43 & 68.60 & 81.86 & 92.40 & 75.80 & 79.83\\
+Tyr-the-Pruner & 15\% & 87.81 & 76.15 & 81.45 & 75.00 & 87.42 & 94.25 & 83.20 & 83.61\\
+LLM-Streamline & 15\% & 89.28 & 79.53 & 86.03 & 80.12 & 91.79 & 95.87 & 85.40 & 86.86\\
+\textbf{FAD} & 15\% & \textbf{89.72} & \textbf{80.66} & \textbf{86.35}
+& \textbf{81.40} & \textbf{92.68} & \textbf{96.08} & \textbf{86.80} & \textbf{87.67}\\
+\midrule
+FLAP & 20\% & 81.39 & 75.74 & 75.37 & 64.76 & 77.36 & 90.88 & 73.40 & 76.99\\
+Tyr-the-Pruner & 20\% & 86.89 & 75.95 & 79.79 & 71.67 & 84.89 & 93.22 & 79.60 & 81.72\\
+LLM-Streamline & 20\% & 89.39 & 79.63 & 85.87 & 79.95 & 91.29 & 95.75 & \textbf{86.20} & 86.87\\
+\textbf{FAD} & 20\% & \textbf{89.77} & \textbf{80.71} & \textbf{86.74}
+& \textbf{81.66} & \textbf{92.72} & \textbf{96.00} & 86.00 & \textbf{87.66}\\
+\midrule
+\multicolumn{10}{c}{\textbf{Llama-3.2-3B}}\\
+\midrule
+Dense teacher & -- & 85.15 & 79.12 & 81.37 & 72.44 & 84.60 & 92.84 & 80.60 & 82.30\\
+FLAP & 15\% & 78.51 & 72.06 & 66.46 & 55.29 & 69.70 & 85.34 & 66.80 & 70.59\\
+Tyr-the-Pruner & 15\% & 83.41 & 76.31 & 77.58 & 67.41 & 80.72 & 90.49 & 79.20 & 79.30\\
+LLM-Streamline & 15\% & 84.22 & 77.02 & 80.27 & 72.18 & 84.01 & 91.32 & 80.00 & 81.29\\
+\textbf{FAD} & 15\% & \textbf{87.05} & \textbf{81.06} & \textbf{86.42}
+& \textbf{76.28} & \textbf{87.50} & \textbf{94.55} & \textbf{84.80} & \textbf{85.38}\\
+\midrule
+FLAP & 25\% & 72.96 & 69.04 & 62.75 & 47.70 & 57.70 & 77.90 & 59.20 & 63.89\\
+Tyr-the-Pruner & 25\% & 78.62 & 72.42 & 71.27 & 57.25 & 71.84 & 84.98 & 72.60 & 72.71\\
+LLM-Streamline & 25\% & 83.90 & 76.61 & 80.35 & 71.93 & 84.64 & 91.91 & 79.40 & 81.25\\
+\textbf{FAD} & 25\% & \textbf{85.96} & \textbf{79.02} & \textbf{86.74}
+& \textbf{77.30} & \textbf{88.68} & \textbf{94.12} & \textbf{83.40} & \textbf{85.03}\\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[H]
+\caption{Separate single-run MMLU comparison at approximately matched nominal budgets. The FAD anchor is distinct from the primary three-seed mean.}
+\centering\small\input{data/external_mmlu_table}
+\end{table}
+
+\subsection{Domain evidence: averages versus single-run anchors}
+Table~\ref{tab:mmlu-domain-consistency} compares the three-seed means for projected isotropic matching and FAD. FAD's mean gains are positive in all four broad MMLU domains: Humanities $0.91/3.25$, Other $4.00/4.04$, Social Sciences $4.11/4.09$, and STEM $1.95/2.72$ points (zero/five shot). Overall gains are $2.53/3.49$ points. These are differences of displayed means, not significance tests or comparisons with each domain's strongest alternative.
+\begin{table}[H]
+\caption{Three-seed domain means for projected isotropic and FAD, distinct from the single-run matrix below. Gains are differences of the displayed means.}
+\label{tab:mmlu-domain-consistency}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Domain}
+& \textbf{Projected isotropic}
+& \textbf{FAD}
+& \textbf{FAD gain}\\
+\midrule
+Humanities    & 40.86 / 43.50 & \textbf{41.77 / 46.75} & $+0.91 / +3.25$\\
+Other         & 49.97 / 54.16 & \textbf{53.97 / 58.20} & $+4.00 / +4.04$\\
+Social Sci.   & 52.01 / 57.55 & \textbf{56.12 / 61.64} & $+4.11 / +4.09$\\
+STEM          & 39.53 / 42.01 & \textbf{41.48 / 44.73} & $+1.95 / +2.72$\\
+\midrule
+Overall       & 45.02 / 48.60 & \textbf{47.55 / 52.09} & $+2.53 / +3.49$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The following matrix gives the single-run anchor family. Its FAD overall 51.97/54.10 equals the seed-44 FAD result; These entries are distinct from the three-seed means and do not establish per-seed dominance. Its strongest alternative can vary by domain and protocol.
+\begin{table}[H]
+\caption{Single-run objective-by-domain anchor matrix (zero-shot/five-shot, \%). These are not the three-seed means in Table~\ref{tab:objectives}.}
+\label{tab:app-objective-domains}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Objective} & \textbf{Humanities} & \textbf{Other}
+& \textbf{Social Sci.} & \textbf{STEM} & \textbf{Overall}\\
+\midrule
+CE only & 27.84/30.52 & 26.39/30.00 & 27.07/33.18 & 28.96/32.89 & 27.60/31.52\\
+Logit KL & 34.81/36.81 & 46.99/50.31 & 47.64/49.66 & 36.63/38.50 & 40.73/42.99\\
+Hidden MSE & 39.64/41.68 & 52.85/53.88 & 53.01/55.74 & 40.66/42.50 & 45.72/47.64\\
+Ambient & 36.90/40.45 & 47.34/51.14 & 47.29/51.84 & 38.19/39.26 & 41.77/45.04\\
+Isotropic & 41.87/43.04 & 50.53/52.66 & 53.56/56.19 & 39.14/40.95 & 45.73/47.58\\
+\textbf{FAD} & \textbf{46.31/49.76} & \textbf{58.64/59.64}
+& \textbf{61.88/63.44} & \textbf{44.15/46.02} & \textbf{51.97/54.10}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\caption{Single-run domain accuracies against structural baselines, with approximately matched nominal budgets.}
+\label{tab:app-mmlu-domains-structural}
+\centering
+\begin{subtable}[t]{0.48\linewidth}
+\centering\footnotesize
+\caption{0-shot}
+\label{tab:app-mmlu-zero-domain}
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{STEM} & \textbf{Hum.} & \textbf{Social} & \textbf{Other}\\
+\midrule
+FAD & \textbf{44.15} & \textbf{46.31} & \textbf{61.88} & \textbf{58.64}\\
+Streamline & 38.66 & 43.95 & 53.92 & 54.59\\
+Tyr & 34.92 & 37.41 & 44.07 & 46.44\\
+FLAP & 32.13 & 32.65 & 38.64 & 39.20\\
+\bottomrule
+\end{tabular}
+\end{subtable}\hfill
+\begin{subtable}[t]{0.48\linewidth}
+\centering\footnotesize
+\caption{5-shot}
+\label{tab:app-mmlu-five-domain}
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{STEM} & \textbf{Hum.} & \textbf{Social} & \textbf{Other}\\
+\midrule
+FAD & \textbf{46.02} & \textbf{49.76} & \textbf{63.44} & \textbf{59.64}\\
+Streamline & 41.33 & 44.44 & 56.68 & 57.06\\
+Tyr & 35.65 & 36.81 & 46.15 & 45.00\\
+FLAP & 32.98 & 33.50 & 40.10 & 40.39\\
+\bottomrule
+\end{tabular}
+\end{subtable}
+
+\end{table}
+
+\subsection{Available independent training-seed evidence}
+Table~\ref{tab:app-seeds} gives the three FAD training runs, summarized by their mean and sample standard deviation.
+\begin{table}[H]
+\caption{FAD primary training-seed values and mean $\pm$ sample standard deviation. Evaluation seed 44 is common to the protocols and is distinct from the row-wise training seed.}
+\label{tab:app-seeds}
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Seed} & \textbf{Commonsense macro}
+& \textbf{MMLU 0-shot} & \textbf{MMLU 5-shot}\\
+\midrule
+42 & 84.47 & 44.99 & 50.19\\
+43 & 84.76 & 45.70 & 51.99\\
+44 & 85.30 & 51.97 & 54.10\\
+\midrule
+Mean $\pm$ sample std.
+& $84.84\pm0.42$
+& $47.55\pm3.84$
+& $52.09\pm1.96$\\
+\bottomrule
+\end{tabular}
+\end{table}
+

@@ -20,6 +20,16 @@ FAD reduces the number of independent feed-forward weight sets in Llama-3.2-3B, 
 
 This repository is organized as an **auditable research artifact**, not only a paper-code dump: selected raw outputs are retained, processed tables can be recomputed, protocol differences are disclosed, and a weight-free mock deployment can be exercised in CI.
 
+## ICML 2027 manuscript-aligned supplementary archive
+
+The current manuscript is *Flow-Aligned Distillation: Geometry-Aware Computational Recovery under Structural Compression*. The [supplementary archive](supplementary_code.zip) ([SHA-256](supplementary_code.zip.sha256)) synchronizes the manuscript excerpts, residual-update terminology and Appendix A.6 archive description with the original implementation.
+
+- [Source correspondence and 53 implementation checks](supplementary_code/docs/MANUSCRIPT_ALIGNMENT.md)
+- [Reproduction guide and required inputs](supplementary_code/docs/REPRODUCE.md)
+- [Terminology and unchanged code identifiers](supplementary_code/docs/TERMINOLOGY.md)
+
+Original research code, launchers, configurations and numerical artifacts are unchanged. From `supplementary_code/`, run `python scripts/verify_manuscript_alignment.py`, `python scripts/verify_package.py`, `python scripts/verify_data.py` and `python scripts/summarize_manuscript.py` for read-only checks. The primary three-seed objective study, released static-budget results below, and optional deployment studies retain their separate identities. This update runs no training, inference, calibration or benchmarks.
+
 ## What this project demonstrates
 
 - **Structural compression:** 28 decoder layers are mapped to fewer independent FFN weight sets.

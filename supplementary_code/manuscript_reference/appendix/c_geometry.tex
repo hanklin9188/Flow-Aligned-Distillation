@@ -1,0 +1,144 @@
+\section{Geometry, Rank, Calibration, and Computational Fidelity}
+\label{app:geometry}
+
+\subsection{Coordinate and metric interventions}
+Component comparisons use training seed 44. With a changed basis, the teacher-derived scales are estimated in that basis; ``fixed scaling'' means the same layer-conditioned estimation rule, not the same numeric diagonal matrix under an arbitrary change of coordinates. Shrinkage uses 90\% of each layer's directional variance estimate and 10\% of its within-layer mean variance. The global estimator is shared across layers. These are existing interventions, not newly proposed training methods.
+\begin{table}[H]
+\caption{Single-run primary component controls, seed-44 models. Random projection is competitive; residual-update PCA and layer-conditioned scaling give the highest MMLU among the tested settings.}
+\label{tab:app-coordinate-metric-controls}
+\centering
+\begin{subtable}[t]{0.49\linewidth}
+\centering\footnotesize
+\caption{Coordinate basis}
+\label{tab:app-coordinate-controls}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Basis} & \textbf{Common.} & \textbf{M0} & \textbf{M5}\\
+\midrule
+Random subspace & 85.28 & 47.62 & 52.37\\
+Hidden-state PCA & 85.01 & 40.85 & 48.49\\
+\textbf{Residual-update PCA} & \textbf{85.30} & \textbf{51.97} & \textbf{54.10}\\
+\bottomrule
+\end{tabular}
+\end{subtable}\hfill
+\begin{subtable}[t]{0.49\linewidth}
+\centering\footnotesize
+\caption{Metric inside residual-update PCA}
+\label{tab:app-metric-controls}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Common.} & \textbf{M0} & \textbf{M5}\\
+\midrule
+Isotropic & 85.03 & 45.73 & 47.58\\
+Global teacher & 85.38 & 48.22 & 51.83\\
+Shrinkage teacher & 85.31 & 49.60 & 52.66\\
+\textbf{Layer-conditioned} & 85.30 & \textbf{51.97} & \textbf{54.10}\\
+\bottomrule
+\end{tabular}
+\end{subtable}
+
+\end{table}
+\begin{table}[H]
+\caption{Fraction of variation in held-out teacher FFN updates captured by rank-256 subspaces. Captured variation does not establish semantic importance or a causal effect on accuracy.}
+\label{tab:app-subspace-energy}
+\centering
+\small
+\setlength{\tabcolsep}{9pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Held-out data} & \textbf{Teacher PCA} & \textbf{Random} & \textbf{Ratio}\\
+\midrule
+PIQA & \textbf{45.20\%} & 8.25\% & $5.48\times$\\
+WikiText-2 & \textbf{20.83\%} & 8.30\% & $2.51\times$\\
+C4 & \textbf{20.42\%} & 8.30\% & $2.46\times$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Teacher-scale heterogeneity}
+The geometry analysis gives approximate diagonal teacher scales from approximately $8.0\times10^{-5}$ to $74.8$ (about 5.97 orders of magnitude), and layer-wise condition numbers roughly 82--3,845. The heatmaps display these summaries; diagonal standardization need not remove within-layer cross-coordinate correlations.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/original/teacher_scale_D_log_heatmap.png}
+\caption{Original layer-by-coordinate teacher-scale heatmap, in logarithmic units. Coordinate ordering is preserved; the anisotropy is descriptive rather than evidence about an unknown conditional posterior covariance.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/original/teacher_scale_inv_std_heatmap.png}
+\caption{Corresponding inverse-standard-deviation weights in the same coordinate ordering. Diagonal standardization need not remove cross-coordinate correlations.}
+\end{figure}
+
+\subsection{Full computational diagnostics}
+For paired held-out examples, we compare final-state discrepancy, ambient FFN-update discrepancy, teacher-standardized discrepancy, cosine alignment, and update norm ratio. Aggregate values appear in Table~\ref{tab:transport}. Lower raw state and local update errors favor hidden-state matching; lower standardized error and higher cosine favor FAD. Norm-ratio closeness to one concerns relative magnitude. The plots visualize the aggregate diagnostics; remaining archive requirements are consolidated in Appendix~\ref{sec:archive}.
+\begin{figure}[H]\centering
+\begin{subfigure}[t]{.48\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/transport_teacher_metric_preserved.png}
+\caption{Teacher-standardized PIQA error.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.48\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/transport_cosine_preserved.png}
+\caption{FFN update cosine.}
+\end{subfigure}
+\par\medskip
+\begin{subfigure}[t]{.48\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/transport_norm_ratio_preserved.png}
+\caption{Update norm ratio; dashed line denotes one.}
+\end{subfigure}
+\caption{Held-out PIQA diagnostics across the seed-44 objectives, grouped for comparison. The numerical subset is in Table~\ref{tab:transport}; raw state and ambient update errors favor hidden-state MSE, so no universal fidelity ordering is inferred.}
+\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figures/transport.pdf}
+\caption{Replotted aggregate teacher-standardized error, cosine, and norm ratio from the same diagnostic table. The final-state and ambient update values favoring hidden-state MSE remain in Table~\ref{tab:transport}; no universal fidelity ranking is inferred.}\end{figure}
+
+\subsection{Projection rank and geometry calibration}
+Projection rank $r$ is distinct from adapter rank $\rho$. The rank sensitivity changes $r$, so it is not an empirical test of Theorem~\ref{thm:adapter}. Among ranks 32, 64, 128, and 256, $r=256$ has the best MMLU, but five-shot accuracy is not monotone across all tested ranks. The full-calibration seed rows describe this calibration analysis and must not replace the independent training-seed values in Appendix~\ref{app:results}.
+\begin{table}[H]
+\caption{Single-run projection-rank and geometry-calibration sensitivity. The full-calibration seed labels are distinct from independent training seeds. MMLU is not monotone in projection rank.}
+\label{tab:app-rank-calibration}
+\centering
+\begin{subtable}[t]{0.49\linewidth}
+\centering\footnotesize
+\caption{Projection rank}
+\label{tab:app-projection-rank}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$r$ & \textbf{Common.} & \textbf{M0} & \textbf{M5}\\
+\midrule
+32 & 85.13 & 37.38 & 43.07\\
+64 & 85.24 & 43.95 & 50.31\\
+128 & \textbf{85.57} & 46.40 & 49.22\\
+256 & 85.30 & \textbf{51.97} & \textbf{54.10}\\
+\bottomrule
+\end{tabular}
+\end{subtable}\hfill
+\begin{subtable}[t]{0.47\linewidth}
+\centering\footnotesize
+\caption{Geometry calibration}
+\label{tab:app-calibration}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Setting} & \textbf{Commonsense}\\
+\midrule
+1k examples & 85.21\\
+4k examples & 85.32\\
+16k examples & \textbf{85.47}\\
+Full, seed 42 & 85.40\\
+Full, seed 43 & 85.22\\
+Full, seed 44 & 85.30\\
+\bottomrule
+\end{tabular}
+\end{subtable}
+
+\end{table}
+
+
+\subsection{Recovery-objective fidelity diagnostics}
+\begin{table}[H]
+\caption{Held-out PIQA diagnostics for seed-44 models. State error is measured at the final block; other quantities average over evaluated FFN layers. The five measures distinguish the error priorities of recovery objectives.}
+\label{tab:transport}
+\centering\small\input{data/transport_table}
+\end{table}
+These diagnostics ask whether objectives prioritize different errors, as suggested by the distortion definition. Table~\ref{tab:transport} separates raw discrepancy from geometry-aware fidelity. Hidden-state MSE has lower final-state error ($77.08$ versus FAD's $84.64$) and ambient update error ($5.79$ versus $6.97$). FAD has lower teacher-standardized error ($16.60$ versus $19.33$), higher cosine ($0.581$ versus $0.503$), and a norm ratio closer to one ($0.972$ versus $0.739$). Geometry determines which discrepancies are prioritized. Cosine and norm ratio provide observations beyond the weighted training loss, but these diagnostics do not identify a causal mediator of MMLU improvement.
+

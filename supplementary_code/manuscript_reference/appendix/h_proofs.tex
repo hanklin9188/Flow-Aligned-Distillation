@@ -1,0 +1,86 @@
+\section{Conditional Adapter-Capacity Analysis}
+\label{app:proofs}\label{app:adapter}
+\subsection{Attainable rank-constrained adapter distortion}
+\begin{proof}[Full proof of Theorem~\ref{thm:adapter}]
+The Moore--Penrose identities imply $P_X=X^\dagger X\in\R^{N\times N}$ is symmetric, idempotent, and the orthogonal projector onto the row space of $X$. Also $XP_X=X$. For every $A\in\R^{D\times D}$, set $Z=W_{\mathrm{geo}}AX\in\R^{r\times N}$. Then $ZP_X=Z$ and $\rank Z\le\rank A\le\rho$. Therefore
+\begin{equation}
+Y-Z=Y(I-P_X)+(YP_X-Z),\qquad
+\|Y-Z\|_F^2=\|Y(I-P_X)\|_F^2+\|YP_X-Z\|_F^2.
+\end{equation}
+The cross term is zero because the two right row spaces are orthogonal. Eckart--Young gives $\|YP_X-Z\|_F^2\ge\sum_{i>\rho}s_i^2(YP_X)$.
+
+To prove attainability, take an SVD of $YP_X$ and let $Z_\rho$ be a best rank-at-most-$\rho$ truncation, choosing only nonzero singular directions and padding nothing if fewer are available. It can be written $Z_\rho=U_\rho U_\rho^\top YP_X$, so $Z_\rho P_X=Z_\rho$ even with repeated or zero singular values. Since $B$ has orthonormal columns and $\Sigma\succ0$, $W_{\mathrm{geo}}=\Sigma^{-1/2}B^\top$ has full row rank and $W_{\mathrm{geo}}W_{\mathrm{geo}}^\dagger=I_r$. Define
+\begin{equation}
+A_\star=W_{\mathrm{geo}}^\dagger Z_\rho X^\dagger\in\R^{D\times D}.
+\end{equation}
+Its rank is at most $\rank Z_\rho\le\rho$ and
+\begin{equation}
+W_{\mathrm{geo}}A_\star X
+=W_{\mathrm{geo}}W_{\mathrm{geo}}^\dagger Z_\rho X^\dagger X
+=Z_\rho P_X=Z_\rho.
+\end{equation}
+Thus the lower bound is attained. Any rank-$q$ matrix $A_\star$ with $q\le\rho$ has a factorization $UV$ with $U\in\R^{D\times\rho}$ and $V\in\R^{\rho\times D}$ by splitting its SVD and zero-padding the factors. For $\rho=0$, the zero adapter gives the stated formula; for $X=0$, $P_X=0$ and the minimum is $\|Y\|_F^2$. For $\rho$ exceeding the available rank, the tail is empty. These cover rank-deficient inputs, $N<D$, and repeated singular values. No invertibility of $X$ is required.
+\end{proof}
+The proof constructs an unconstrained rank-limited correction for fixed matrices, with the base-FFN scalar absorbed into $F_g$. Weight decay, factor norm constraints, optimization dynamics, or changing input features can alter the practical problem. The theorem supplies neither an optimizer guarantee nor an experimentally verified adapter-rank law. Its connection to classical reduced-rank regression is explicit in Section~\ref{sec:related}.
+
+\subsection{Recoverability, rank value, and saturation}
+Write $D_\rho^\star$ for Eq.~\eqref{eq:adapter-floor}, and zero-pad the singular values of $YP_X$. Nonnegativity of both terms proves
+\begin{equation}
+D_\rho^\star=0\quad\Longleftrightarrow\quad Y(I-P_X)=0\ \text{and}\ \rank(YP_X)\le\rho.
+\end{equation}
+Subtracting consecutive tail sums gives
+\begin{equation}
+D_\rho^\star-D_{\rho+1}^\star=s_{\rho+1}^2(YP_X).
+\end{equation}
+For $\rho\ge\rank(YP_X)$, $D_\rho^\star=\|Y(I-P_X)\|_F^2$. These consequences describe the fixed-input conditional problem, not an empirically validated rank-allocation rule.
+
+\subsection{Separable multi-layer conditional recovery}
+Fix $X_\ell,F_{g(\ell)},T_\ell,W_\ell$ for every $\ell\in\cS$, with full-row-rank $W_\ell$, independent unconstrained private adapters $A_\ell$, nonnegative fixed weights $\omega_\ell$, and independent rank limits $\rho_\ell$. For $Y_\ell=W_\ell(T_\ell-F_{g(\ell)})$, Theorem~\ref{thm:adapter} gives
+\begin{equation}
+\min_{\rank A_\ell\le\rho_\ell}\sum_{\ell\in\cS}\omega_\ell\|Y_\ell-W_\ell A_\ell X_\ell\|_F^2
+=\sum_{\ell\in\cS}\omega_\ell\left[\|Y_\ell(I-P_{X_\ell})\|_F^2+\sum_{i>\rho_\ell}s_i^2(Y_\ell P_{X_\ell})\right].
+\end{equation}
+Each feasible summand is bounded below by its conditional minimum. Choosing the constructive minimizer independently at every layer attains all bounds simultaneously; zero-weight layers may use any feasible adapter. This proves the identity. For the empirical FAD term choose $\omega_\ell=\pi_\ell/(rN_\ell)$, with $N_\ell$ fixed samples per layer. A shared total rank budget, tied adapters, jointly varying scalars, or trainable upstream inputs breaks this separability. The actual end-to-end CE--FAD problem is coupled and is not this conditional optimization.
+
+\subsection{Singular-value calculation for bank ordering reversal}
+\label{app:coupling-example}
+The following matrix example illustrates the theorem, not a new model experiment. Set $D=r=N=2$, $X=I_2$, $B=I_2$, and $\rho=1$. Two candidate scaled-bank mismatches to a common teacher target are $R_a=T-F_a=\Diag(2,1)$ and $R_b=T-F_b=\Diag(1,2)$. Both have ambient squared mismatch five and zero input-inaccessible component. With isotropic geometry their optimal unnormalized distortions are both one.
+
+Now choose positive-definite scales with inverse square roots $W_1=\Diag(2,1/2)$ and $W_2=\Diag(1/2,2)$. The remaining squared singular value gives
+\begin{equation}
+\begin{array}{c|cc}
+ & R_a & R_b\\\hline
+D_1^\star\text{ under }W_1 & 1/4 & 1\\
+D_1^\star\text{ under }W_2 & 1 & 1/4
+\end{array}
+\end{equation}
+Indeed, $W_1R_a=\Diag(4,1/2)$, $W_1R_b=\Diag(2,1)$, with the reversed pairs under $W_2$. Dividing every entry by $Nr=4$ gives coordinate-mean losses and preserves each ordering. Thus identical rank, input accessibility, and ambient mismatch need not yield a geometry-independent ranking of bank choices. Each ordering is evaluated within its own fixed geometry; no cross-geometry MI-bound comparison is made. The example establishes a conditional interaction, not the superiority of the implemented allocation surrogate or any downstream accuracy ordering.
+
+
+\subsection{Precision changes approximation, not fixed-subspace feasibility}
+Fix $X$, mismatch $R=T-F_g$, retained orthonormal basis $B$, and positive-definite coordinate precision $M$. The optimum is
+\[
+D_{M,\rho}^\star=\min_{\rank A\le\rho}\|M^{1/2}B^\top(R-AX)\|_F^2.
+\]
+Because $M^{1/2}$ is invertible in retained coordinates,
+\[
+M^{1/2}B^\top R(I-P_X)=0\iff B^\top R(I-P_X)=0,
+\qquad \rank(M^{1/2}B^\top RP_X)=\rank(B^\top RP_X).
+\]
+Theorem~\ref{thm:adapter} therefore shows that both exact recoverability and the saturation rank are independent of the choice of SPD precision with $B$ fixed. Positive scalar reliability weights likewise do not change feasibility. Precision changes approximation costs, optimal truncated directions, and spectral marginal gains. Changing $B$ can change feasibility itself, so this statement does not conflate coordinate-subspace ablations with precision ablations. If a layer has zero weight, its exact recovery is not required for zero aggregate loss; the implemented positive reliabilities exclude that degeneracy.
+
+For $0<mI\preceq M\preceq\beta I$, every feasible residual obeys the corresponding norm bounds. Taking minima, with an attained isotropic minimizer for the upper bound, gives
+\begin{equation}
+mD_{I,\rho}^\star\le D_{M,\rho}^\star\le\beta D_{I,\rho}^\star.
+\label{eq:metric-sandwich}
+\end{equation}
+Consequently $\beta D_{I,a}^\star<mD_{I,b}^\star$ ensures $D_{M,a}^\star<D_{M,b}^\star$. This is a sufficient preservation condition, not a necessary reversal condition. If one candidate is exactly recoverable, it remains so under every such $M$ and cannot become strictly worse than a positive-error candidate. More generally $e^{-\eta}M\preceq M'\preceq e^\eta M$ bounds every conditional optimum multiplicatively; a gap $D_{M,b}^\star>e^{2\eta}D_{M,a}^\star$ preserves its strict ordering under $M'$. These are classical norm-equivalence consequences; their purpose is to delimit the ordering claim.
+
+\paragraph{A family of positive-rank reversals.}
+When $X=I_r$, $B=I_r$, and candidate $c$ has diagonal residual covariance $R_cR_c^\top=\Diag(d_{c,1},\ldots,d_{c,r})$, diagonal precision $M=\Diag(m_1,\ldots,m_r)$ yields
+\begin{equation}
+D_{M,\rho,c}^\star=\min_{\substack{J\subseteq[r]\\|J|=r-\rho}}\sum_{j\in J}m_jd_{c,j},\qquad 0\le\rho\le r.
+\end{equation}
+This follows because the squared singular values are exactly the $m_jd_{c,j}$; the residual keeps the smallest $r-\rho$. Thus the optimum is a lower envelope of linear forms in precision, and adapter optimization can switch the discarded directions. Ranking reversal requires overlap of the metric-dependent approximation ranges; coordinatewise domination $d_{a,j}\le d_{b,j}$ for all $j$ prevents a reversal for all diagonal positive precisions. For a strict example at $r=2,\rho=1$, take $R_a=\Diag(3,1)$ and $R_b=\Diag(3/2,2)$. Isotropic errors are $1<9/4$. With $M=\Diag(1/4,4)$, they become $9/4>9/16$, reversing a strict preference, not only breaking an isotropic tie. These are exactly calculated matrix illustrations. At $\rho\ge r$ and full accessibility all errors vanish, so no strict ordering remains. With inaccessible components, a ranking may remain after rank saturation.
+
+The inequalities concern common retained coordinates and the same adapter feasible class. The ambient metric $BMB^\top$ is singular when $r<D$: there is no positive $m$ with $mI_D\preceq BMB^\top$. Extending Eq.~\eqref{eq:metric-sandwich} to the full ambient isotropic error would therefore be invalid. General entrywise weighted low-rank approximation is also a different problem: the present SPD weight acts on output coordinates and is invertible there, which preserves the correction rank class.

@@ -1,0 +1,182 @@
+\section{Joint Structural Recoverability and Pairwise Limits}
+\label{app:structural}
+All quantities below are fixed local evaluation matrices. The results impose no assumption that teacher and student states agree. They concern the implemented additive form $s_iF(X_i)+A_iX_i$ with independent rank-constrained private corrections. Common inputs are a controlled analytical condition; different inputs are treated with an explicit remainder.
+
+\subsection{Weighted elimination of the shared bank}
+Let $m,N\ge1$, $1\le r\le D$, and let $\rho_i\ge0$ be integers. For common $X\in\R^{D\times N}$, let $T_i,F,E_i\in\R^{D\times N}$, $A_i\in\R^{D\times D}$ with $\rank A_i\le\rho_i$, $s_i\in\R$, $B_i\in\R^{D\times r}$ with $B_i^\top B_i=I_r$, and $C_i\in\R^{r\times r}$ positive definite. Scalars may be negative or zero. Set
+\[
+Y=\operatorname{col}_i(B_i^\top T_i),\quad
+\mathsf S=\operatorname{col}_i(s_iB_i^\top)\in\R^{mr\times D},\quad
+C=\operatorname{blkdiag}_i(C_i),\quad Z=\operatorname{col}_i(B_i^\top A_iX).
+\]
+Code centroids cancel in teacher--student differences and need not appear here. FAD's contribution from this group uses $C_i=\pi_i\Sigma_i^{-1}/(rN)$, where $\pi_i$ retains its original normalization over supervised layers, not a new normalization within this group.
+
+Let $k=\rank\mathsf S$, $d=mr-k$, and choose $O\in\R^{mr\times d}$ with orthonormal columns spanning $\ker((C^{1/2}\mathsf S)^\top)$. Define $\mathsf{L}=O^\top C^{1/2}$ and $Q=\mathsf{L}Y$. Then
+\begin{equation}
+\min_F\|C^{1/2}(Y-Z-\mathsf SF)\|_F^2
+=\|\mathsf{L}(Y-Z)\|_F^2.
+\label{eq:joint-elimination}
+\end{equation}
+Indeed $OO^\top$ projects orthogonally onto the complement of $\operatorname{col}(C^{1/2}\mathsf S)$. Ordinary least squares in each column attains the complementary component; its residual is $OO^\top C^{1/2}(Y-Z)$. This proves the identity, including singular $\mathsf S$. Moreover $\mathsf{L}\mathsf S=0$, $\rank \mathsf{L}=d$, and $\ker \mathsf{L}=\operatorname{col}\mathsf S$. An alternative orthonormal basis $O$ only rotates $Q$ orthogonally, so the certificate does not depend on the basis choice.
+
+\subsection{Proof of the joint certificate and exact feasibility}
+\begin{proof}[Proof of Theorem~\ref{thm:structural}]
+Put $P=P_X=X^\dagger X$. Every block $Z_i=B_i^\top A_iX$ satisfies $Z_iP=Z_i$ and $\rank Z_i\le\rho_i$. Hence $ZP=Z$ and
+\[
+\rank(\mathsf{L}Z)\le\rank Z\le\sum_i\rank Z_i\le q=\sum_i\rho_i.
+\]
+The actual weighted error is at least its minimum over a free common bank output, which is $\|Q-\mathsf{L}Z\|_F^2$ by Eq.~\eqref{eq:joint-elimination}. Orthogonal row projection gives
+\[
+\|Q-\mathsf{L}Z\|_F^2=\|Q(I-P)\|_F^2+\|QP-\mathsf{L}Z\|_F^2.
+\]
+Eckart--Young bounds the second term by $\sum_{j>q}s_j^2(QP)$, proving the theorem. This step relaxes the separate block rank constraints; it establishes a lower bound, not a general formula for the optimum. One may tighten $q$ to $\sum_i\min\{\rho_i,r,\rank X\}$ without changing the proof.
+\end{proof}
+
+There is an exact bank-free feasibility condition in the free-output relaxation:
+\begin{equation}
+\text{zero group error is attainable}\quad\Longleftrightarrow\quad
+\exists Z_i:\quad Z_iP=Z_i,\quad\rank Z_i\le\rho_i,\quad
+\mathsf{L}\operatorname{col}_i(Z_i)=Q.
+\label{eq:joint-exact}
+\end{equation}
+Necessity follows from any zero-error fit. Conversely lift any such blocks to $A_i=B_iZ_iX^\dagger$, so $\rank A_i\le\rho_i$ and $B_i^\top A_iX=Z_i$. The remaining code target has zero image under $\mathsf{L}$, so it belongs to $\operatorname{col}\mathsf S$ and a common output $F$ solves $\mathsf SF=Y-Z$. Thus the equivalence concerns attained zero error, not an infimum. A specified FFN bank additionally requires these outputs to be realizable at $X$; arbitrary matrices are a relaxation, especially at repeated inputs.
+
+In particular, exact recovery requires $Q(I-P)=0$ and $\rank(QP)\le q$. These aggregate conditions are not sufficient for the separate block constraints in Eq.~\eqref{eq:joint-exact}. This is where replacing the structured problem by one SVD loses information. No assertion that the feasible corrected-output set is closed, or that every joint infimum is attained, is needed for the lower bound.
+
+\subsection{A sharp family invisible to every pairwise bound}
+\label{app:joint-sharp}
+For a common basis and $s\ne0$, $d=(m-1)r$. At $r=2\rho$ and $m\ge3$, the dimension gap $d-q=(m-2)\rho$ is positive for equal ranks $q=m\rho$. A nonzero accessible tail additionally requires $N>q$ and $\rank X>q$. The matrices may pool examples across batches with model weights fixed; a single small minibatch with $N\le q$ necessarily has an empty accessible tail. The following family proves that this gap can produce an attained positive optimum, even with freely chosen scalars.
+
+Take $N=D=mr$, $X=I_{mr}$, any common orthonormal $B\in\R^{mr\times r}$, and code targets
+\[
+Y=I_{mr},\qquad Y_i=[0,\ldots,I_r,\ldots,0]\in\R^{r\times mr},\qquad T_i=BY_i.
+\]
+Use unit code precision. For every $s\ne0$, the common-code bank map is $\mathsf S_c=s\otimes I_r$, with rank $r$. Its contrast $Q=O^\top Y=O^\top$ has $d$ singular values equal to one. Theorem~\ref{thm:structural} therefore implies the scalar-uniform bound
+\begin{equation}
+\sum_i\|B^\top E_i\|_F^2\ge d-q=(m-2)\rho>0.
+\label{eq:joint-sharp-value}
+\end{equation}
+If $s=0$, each layer has only a rank-$\rho$ correction to a target with $r$ unit singular values, so its exact separate optimum is $r-\rho$. The total is $m(r-\rho)=m\rho$, which also exceeds Eq.~\eqref{eq:joint-sharp-value}. Thus allowing trainable scalars does not remove this family of joint obstructions.
+
+For attainment, fix all $s_i=1$. Choose $U_i\in\R^{r\times\rho}$ with orthonormal columns and $\operatorname{col}U_1\cap\operatorname{col}U_2=\{0\}$; the two coordinate halves suffice. Other $U_i$ can repeat either half. Set
+\[
+A_0=\operatorname{blkdiag}_i(U_i),\qquad K=O^\top A_0,\qquad Z=A_0K^\dagger Q.
+\]
+The $q$ columns of $K$ are independent: $O^\top A_0v=0$ implies $A_0v=\mathbf1_m\otimes u$, forcing $u\in\operatorname{col}U_1\cap\operatorname{col}U_2=\{0\}$ and then $v=0$. Hence $KK^\dagger$ is a rank-$q$ orthogonal projector. Each block $Z_i$ has rank at most $\rho$, and
+\[
+\|Q-O^\top Z\|_F^2=\|(I-KK^\dagger)Q\|_F^2=d-q,
+\]
+since $QQ^\top=I_d$. Choosing the common code output by least squares attains this error. Lift $Z_i$ to $A_i=BZ_i$ and the code output $f$ to $F=Bf$; all dimensions agree because $X=I_{mr}$. This proves that the joint minimum, including optimization over the scalars, equals $(m-2)\rho$ in this free-output family. Larger ambient $D$ permits the same construction by embedding $X$; uniform input rescaling is absorbed into the adapters.
+
+Yet every pair is exactly recoverable in its own free-output fit with scalars one: $P_X=I_N$, and its contrast has only $r=2\rho$ rows, so the sharp pairwise optimum is zero (Proposition~\ref{prop:pairwise}). The pair-specific bank outputs and corrections need not be mutually consistent. Summing or maximizing the old pairwise certificates cannot reveal this strictly positive group limitation. The joint bound is not claimed to dominate pairwise bounds pointwise on arbitrary instances.
+
+For three and eight layers at $r=256,\rho=128$, $(d,q)=(512,384)$ and $(1792,1024)$, with gaps 128 and 768. The primary partition's zero-based groups are 16--18 and 19--26. Bank assignment $g$ and coordinate assignment $c$ are distinct: if the actual bases differ, $d$ must be recomputed from $\mathsf S$. These are algebraic dimensions, not measured losses for the actual sharing groups. Rescaling this unit-precision example to equal normalized weights multiplies its loss by $1/(mrN)$. For arbitrary SPD layer precisions, $C_i\succeq cI_r$ yields the valid scalar-uniform floor $c(m-2)\rho$ on the same targets; this comparison need not be tight. No covariance or input spectrum from a checkpoint is substituted by this construction.
+
+\subsection{Degeneracy, distinct bases, and a nonattainment counterexample}
+Changing SPD precision does not change $\ker \mathsf{L}=\operatorname{col}\mathsf S$. Consequently two choices of positive precision give contrast maps related by an invertible left factor; inaccessible-zero and contrast-rank conditions are unchanged, although singular values and the numerical certificate change. Basis differences matter through $\rank\mathsf S$, which equals the dimension of the span of the active retained subspaces. This need not equal $r$. For mutually independent bases it can reach $mr$, giving $d=0$ and a zero certificate: an unrestricted ambient output can set the different codes independently. This is why the common-basis dimension counts cannot be presumed for arbitrary fitted layer bases.
+
+A joint dependency need not appear in any pairwise subspace intersection. For $D=2,r=1$, bases $e_1,e_2,(e_1+e_2)/\sqrt2$, scalars one, and $\rho_i=0$, every pair's bank map is onto its two codes. The full three-layer map has rank two and one nonzero contrast. Unit precision and code targets $(0,0,1)$ give exact group error $1/2$ by weighted projection, although each pair fits exactly. This is a matrix illustration of the general bank-map formulation.
+
+Zero scalar entries cause no inversion of $s_i$: they simply remove their blocks from $\mathsf S$. If all vanish, $\mathsf S=0$, $O$ can be the identity, and the certificate remains valid, though the separate conditional adapter optima give the exact simpler answer. For $m=1$, a nonzero scalar makes $d=0$. For $X=0$, the joint bound is $\|Q\|_F^2$, attained over free bank outputs by weighted least squares. If $q\ge\min\{d,\rank X\}$, the accessible tail is empty. Repeated singular values, $N<D$, and rank-deficient $X$ are covered by the projector proof.
+
+\paragraph{Zero certificate is not exact joint feasibility.}
+Take three code targets $0,I_2,2I_2$, $X=B=I_2$, scalars one, unit precision, and $\rho=1$. A common center $f$ giving all rank-one residuals would obey $\det f=0$ and $\det(I-f)=0$, hence $\tr f=1$. But $\det(2I-f)=4-2\tr f+\det f=2\ne0$, so no exact fit exists. Nevertheless, with $f_t=\left[\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\right]$, the residual $I-f_t$ already has rank one, and the smallest singular values of $-f_t$ and $2I-f_t$ tend to zero as $t\to\infty$. Independent best rank-one corrections therefore drive total error to zero. The infimum is zero and unattained. This disproves both a general attainment claim and the inference that exact infeasibility alone supplies a positive lower bound. It does not affect the attained positive sharp family above.
+
+\subsection{Different layer inputs and nonlinear bank mismatch}
+\label{app:joint-inputs}
+For paired examples with different fixed $X_i\in\R^{D\times N}$, set $\bar X=\operatorname{col}_i(X_i)$ and $P=\bar X^\dagger\bar X$. Let $F_i=F(X_i)$ and define $\Delta=\mathsf{L}\operatorname{col}_i(s_iB_i^\top F_i)$. The same proof gives
+\begin{equation}
+\sum_i\|C_i^{1/2}B_i^\top E_i\|_F^2
+\ge\Phi_q(Q-\Delta;P)
+\ge\left[\sqrt{\Phi_q(Q;P)}-\|\Delta\|_F\right]_+^2,
+\label{eq:joint-different-inputs}
+\end{equation}
+where $\Phi_q(V;P)=\|V(I-P)\|_F^2+\sum_{j>q}s_j^2(VP)$. Indeed the stacked correction has rank at most $q$ and rows in $\operatorname{row}(\bar X)$; projection and SVD apply to $Q-\Delta$. The second inequality follows because $\sqrt{\Phi_q(\cdot;P)}$ is distance to the closed set of rank-at-most-$q$ matrices with rows in $\operatorname{row}(\bar X)$, and distance is 1-Lipschitz. This is a relaxation of the separate input constraints, not an attainment statement.
+
+Subtracting any reference output $F_0$ leaves $\Delta$ unchanged since $\mathsf{L}\mathsf S=0$. If a bank Lipschitz constant $L_F$ holds between $X_i$ and a reference $X_0$, take $F_0=F(X_0)$ to obtain
+\[
+\|\Delta\|_F^2\le L_F^2\sum_i s_i^2\|C_i^{1/2}B_i^\top\|_{\mathrm{op}}^2\|X_i-X_0\|_F^2.
+\]
+No such constant or mismatch norm is measured here. With disjoint layer input sets, a bank class capable of finite interpolation can fit arbitrary targets without adapters, so no unconditional positive sharing floor follows for any group size. For arbitrary targets, a bound uniform over changing scalars requires minimizing the certificate over their values; the positive scalar-uniform family above is a separate proved case. Applied to a checkpoint, the analysis requires its actual inputs, bases, scalars, precision and contrast spectrum; the existing experiments do not supply these measurements or causally validate this theorem.
+
+
+\subsection{Eliminating errors with layer-conditioned precision}
+Let $s_1,s_2\in\R$ with $s_1^2+s_2^2>0$, $C_i\in\R^{r\times r}$ positive definite, and $e_i\in\R^{r\times N}$. Define $K=s_2^2C_1^{-1}+s_1^2C_2^{-1}\succ0$ and $H=K^{-1}$. For any prescribed contrast $d=s_2e_1-s_1e_2$,
+\begin{equation}
+\min_{s_2e_1-s_1e_2=d}\sum_i\tr(e_i^\top C_i e_i)=\tr(d^\top H d).
+\label{eq:contrast-elimination}
+\end{equation}
+Indeed the unique minimizers are $e_1=s_2C_1^{-1}Hd$ and $e_2=-s_1C_2^{-1}Hd$. They satisfy the constraint because $KH=I_r$. Any other feasible pair differs by $\delta_i$ with $s_2\delta_1-s_1\delta_2=0$; its cross term with this pair is $\tr(d^\top H(s_2\delta_1-s_1\delta_2))=0$. The remaining quadratic is nonnegative, proving the attained minimum without a distributional assumption.
+
+\subsection{The retained sharp pairwise result}
+\label{app:pairwise}
+\begin{proposition}[Controlled pairwise recoverability]
+\label{prop:pairwise}
+For $T_i=s_iF+A_iX+E_i$, $i=1,2$, with $\rank A_i\le\rho$ and integer $\rho\ge0$, common $X,B$, fixed nonzero $s_i$, and $C_i\succ0$, set
+\[
+H=(s_2^2C_1^{-1}+s_1^2C_2^{-1})^{-1},\qquad Q_{12}=H^{1/2}B^\top(s_2T_1-s_1T_2).
+\]
+Then $\sum_i\|C_i^{1/2}B^\top E_i\|_F^2\ge\Phi_{2\rho}(Q_{12};P_X)$, where
+$\Phi_k(V;P)=\|V(I-P)\|_F^2+\sum_{j>k}s_j^2(VP)$. The minimum is attained when the shared output is unrestricted. For a specified FFN class, equality requires the constructed projected bank outputs to be realizable.
+\end{proposition}
+This is also the $m=2$, common-basis specialization of Theorem~\ref{thm:structural}: both eliminate exactly the common weighted bank subspace, so their contrast matrices agree up to an orthogonal row transformation. Unlike the group certificate for $m>2$, every accessible rank-$2\rho$ two-layer correction admits the required two-piece split.
+
+\begin{proof}[Proof of Proposition~\ref{prop:pairwise}]
+Write $Q=Q_{12}$. Set $e_i=B^\top E_i$, $R=B^\top(s_2T_1-s_1T_2)$, and $Z=H^{1/2}B^\top(s_2A_1-s_1A_2)X$. The shared output cancels exactly. Equation~\eqref{eq:contrast-elimination} gives
+\[
+\sum_i\|C_i^{1/2}B^\top E_i\|_F^2\ge\|Q-Z\|_F^2.
+\]
+Here $ZP_X=Z$ and $\rank Z\le2\rho$. Orthogonal projection onto $\operatorname{row}(X)$ followed by Eckart--Young bounds the last quantity below by $\Phi_{2\rho}(Q_{12};P_X)$.
+
+For sharpness in the relaxed bank-output class, let $Z_\star=(QP_X)_{2\rho}$ be an SVD truncation using its nonzero singular directions. Split it as $Z_\star=Z_1+Z_2$, with $\rank Z_i\le\rho$, retaining the row-space property $Z_iP_X=Z_i$. Since $W=H^{1/2}B^\top$ has full row rank, set
+\[
+A_1=s_2^{-1}W^\dagger Z_1X^\dagger,\qquad
+A_2=-s_1^{-1}W^\dagger Z_2X^\dagger.
+\]
+Both ranks are at most $\rho$, and their contrast correction is $Z_\star$. Put $u_i=B^\top(T_i-A_iX)$ and $d=s_2u_1-s_1u_2$. Choose $e_i$ as the minimizers in Eq.~\eqref{eq:contrast-elimination}. Then $s_2(u_1-e_1)=s_1(u_2-e_2)$, so there exists a common projected output $f=(u_1-e_1)/s_1=(u_2-e_2)/s_2$. Taking $F=Bf$ gives exactly these projected errors, hence equality. Unretained components do not affect the objective. Every rank-limited $A_i$ factors as the implemented $U_iV_i$, with zero padding if necessary. Thus a minimum, not merely an infimum, is attained in this relaxation.
+
+For a constrained FFN output class, equality holds if and only if a feasible choice of adapters and bank simultaneously (i) gives a best accessible rank-$2\rho$ contrast approximation and (ii) realizes the unique minimum-energy error split above. The constructed $F$ is a sufficient realizability witness if it belongs to the bank's evaluation class. An arbitrary matrix $F$ need not be realizable by a nonlinear FFN at repeated inputs; permitting all matrices is explicitly a relaxation.
+\end{proof}
+
+\subsection{Scalars, rank limits, and degenerate cases}
+The result permits unequal rank limits $\rho_1,\rho_2$. When both scalars are nonzero, replace $2\rho$ by $q=\rho_1+\rho_2$ and split the truncation accordingly. If $s_1=0$, $s_2\ne0$, use $q=\rho_1$: layer 2's unrestricted bank can fit its projected target, whereas layer 1 has only its own adapter. The formula reduces exactly to its conditional regression optimum with $F_1=0$. The case $s_2=0$, $s_1\ne0$ is symmetric. In general, $q=\rho_1\mathbf1_{s_2\ne0}+\rho_2\mathbf1_{s_1\ne0}$. If both scalars vanish, $H$ is undefined and sharing is irrelevant: the optimum is the sum of the two separate adapter-only minima. If $X=0$, $P_X=0$ and only the contrast-inaccessible term remains. Zero rank, repeated singular values, and $N<D$ require no additional assumptions.
+
+The general joint certificate and pairwise result condition on scalars; the uniform family above separately optimizes them. For nonzero scalars approaching zero the constructive factors can diverge because no factor-norm constraint is imposed. At a zero scalar the available contrast rank can drop; the associated minimum need not be continuous. Weight decay and numerical conditioning are outside this relaxed optimum. The fixed-scalar pairwise result alone does not justify a uniform positive bound when scalars vary: for example, targets $T_1=G$, $T_2=2G$ can be fit with $F=G$, $s_1=1,s_2=2$, and zero adapters, whereas constraining both scalars to one can leave a nonzero inaccessible contrast. This forbids a general unconditional training-floor claim; the scalar-uniform family in Appendix~\ref{app:joint-sharp} is a separately proved case.
+
+\subsection{Different inputs: an explicit mismatch remainder}
+For paired columns but different fixed $X_1,X_2\in\R^{D\times N}$, write $F_i=F(X_i)$ and let $\bar X=[X_1^\top,X_2^\top]^\top\in\R^{2D\times N}$, $P=\bar X^\dagger\bar X$. Retain a common basis $B$ and the $H$ from the pairwise definition above. Define
+\[
+Q=H^{1/2}B^\top(s_2T_1-s_1T_2),\quad
+\Delta=H^{1/2}B^\top s_1s_2(F_1-F_2),\quad
+\Phi_q(V;P)=\|V(I-P)\|_F^2+\sum_{j>q}s_j^2(VP).
+\]
+The same error elimination and rank relaxation give
+\begin{equation}
+\sum_i\|C_i^{1/2}B^\top E_i\|_F^2
+\ge\Phi_q(Q-\Delta;P)
+\ge\big[\sqrt{\Phi_q(Q;P)}-\|\Delta\|_F\big]_+^2.
+\label{eq:different-input-bound}
+\end{equation}
+To prove the first inequality, the adapter contrast $H^{1/2}B^\top(s_2A_1X_1-s_1A_2X_2)$ has rank at most $q$ and rows in $\operatorname{row}(\bar X)$. This is a relaxation of the actual pair's feasible corrections, so no attainability is claimed. For the second, $\sqrt{\Phi_q(V;P)}$ is the distance to the closed set $\{Z:ZP=Z,\rank Z\le q\}$; distance to any nonempty set is 1-Lipschitz. The positive part is necessary before squaring.
+
+If the evaluated bank obeys $\|F(X_1)-F(X_2)\|_F\le L_F\|X_1-X_2\|_F$, then $\|\Delta\|_F\le |s_1s_2|\|H^{1/2}B^\top\|_{\mathrm{op}}L_F\|X_1-X_2\|_F$. No such uniform $L_F$ is estimated here; this is a sufficient condition, not a verified property of the checkpoints. Shared weights alone bound neither this mismatch nor the structural floor.
+
+\paragraph{Counterexample to unconditional cancellation.}
+Take $D=r=N=1$, $X_1=[1]$, $X_2=[2]$, $s_i=1$, and $\rho=0$. Let $T_1=[0]$, $T_2=[1]$. A single bank function with $F(1)=0$, $F(2)=1$ fits both exactly, despite nonzero teacher contrast. More generally a bank class capable of finite interpolation on disjoint layer input sets can fit arbitrary targets with no private correction. This conditional expressivity assumption is enough to disprove a universal positive sharing floor; it does not assert that the implemented finite FFN can interpolate arbitrary data. Identical inputs within a set must receive identical function outputs.
+
+\subsection{Different layer bases and groupwise bounds}
+If layer geometries differ, subtracting their code vectors is not an ambient bank cancellation. For ambient loss matrices $G_i=\lambda_i B_i\Sigma_i^{-1}B_i^\top$, a valid weaker comparison is possible whenever a common full-row-rank map $W_0$ satisfies $W_0^\top W_0\preceq G_i$ for each layer. Then the actual pair loss dominates $\sum_i\|W_0E_i\|_F^2$, to which the common-geometry contrast result applies. The range of $W_0^\top$ must lie in the intersection of the retained subspaces; if this intersection is zero, this construction gives only the zero bound. One cannot invert the low-rank ambient $G_i$ as an SPD matrix. This is a weaker pairwise comparison: the joint theorem instead eliminates the full stacked bank map and does not require an intersection common to every retained subspace.
+
+For a group of $m$ layers with common $X$, common map $W$, fixed scalar vector $s\ne0$, and equal unnormalized loss weights, let $Q_{ij}=W(s_jT_i-s_iT_j)$ and $q_{ij}=\rho_i\mathbf1_{s_j\ne0}+\rho_j\mathbf1_{s_i\ne0}$. The exact identity
+\[
+\sum_{i<j}\|s_jWE_i-s_iWE_j\|_F^2
+=\|s\|_2^2\sum_i\|WE_i\|_F^2-\Big\|\sum_i s_iWE_i\Big\|_F^2
+\]
+and the pairwise contrast approximation imply
+\begin{equation}
+\sum_i\|WE_i\|_F^2\ge\frac{1}{\|s\|_2^2}\sum_{i<j}\Phi_{q_{ij}}(Q_{ij};P_X).
+\end{equation}
+Pairs with both scalars zero contribute zero. This valid group lower bound need not be jointly tight because the different pairwise optimal adapters can be incompatible. Common-map loss weights $a_i>0$ can be included by replacing $(T_i,s_i,A_i,E_i)$ with $\sqrt{a_i}(T_i,s_i,A_i,E_i)$. Arbitrary distinct precisions or input sets need the common-map or mismatch qualifications above.
+
+\paragraph{Relationship to existing decompositions.}
+Projection, centering and low-rank approximation are classical \citep{markovsky2019lowrank,eckart1936approximation}. Shared/individual components and shared task representations are established in JIVE/AJIVE and multi-task learning \citep{lock2013jive,feng2018ajive,argyriou2006multitask}; recent AJIVE theory studies estimation of an unknown shared subspace \citep{yang2025ajive}. Here a known bank evaluation map is eliminated, and private corrections factor through specified student inputs. We impose neither JIVE identifiability nor shared/individual orthogonality. LoRA expressivity and joint LoRA compression also use rank structure \citep{zeng2024expressive,gabrielsson2025compress}. We claim no new general principle of stacking, SVD, rank subadditivity or component decomposition. The recovery conclusion is the simultaneous input-row limitation, its sharp separation from every pairwise fit at half rank, and the conditions under which basis freedom, input mismatch or scalar optimization weaken the certificate. No estimator of the shared subspace or adaptive allocation algorithm is proposed.

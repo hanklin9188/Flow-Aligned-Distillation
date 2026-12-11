@@ -61,31 +61,19 @@ C4 & \textbf{20.42\%} & 8.30\% & $2.46\times$\\
 \subsection{Teacher-scale heterogeneity}
 The geometry analysis gives approximate diagonal teacher scales from approximately $8.0\times10^{-5}$ to $74.8$ (about 5.97 orders of magnitude), and layer-wise condition numbers roughly 82--3,845. The heatmaps display these summaries; diagonal standardization need not remove within-layer cross-coordinate correlations.
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth]{figures/original/teacher_scale_D_log_heatmap.png}
+\includegraphics[width=\linewidth]{figures/scale_log.pdf}
 \caption{Original layer-by-coordinate teacher-scale heatmap, in logarithmic units. Coordinate ordering is preserved; the anisotropy is descriptive rather than evidence about an unknown conditional posterior covariance.}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth]{figures/original/teacher_scale_inv_std_heatmap.png}
+\includegraphics[width=\linewidth]{figures/scale_precision.pdf}
 \caption{Corresponding inverse-standard-deviation weights in the same coordinate ordering. Diagonal standardization need not remove cross-coordinate correlations.}
 \end{figure}
 
 \subsection{Full computational diagnostics}
 For paired held-out examples, we compare final-state discrepancy, ambient FFN-update discrepancy, teacher-standardized discrepancy, cosine alignment, and update norm ratio. Aggregate values appear in Table~\ref{tab:transport}. Lower raw state and local update errors favor hidden-state matching; lower standardized error and higher cosine favor FAD. Norm-ratio closeness to one concerns relative magnitude. The plots visualize the aggregate diagnostics; remaining archive requirements are consolidated in Appendix~\ref{sec:archive}.
 \begin{figure}[H]\centering
-\begin{subfigure}[t]{.48\linewidth}
-\centering\includegraphics[width=\linewidth]{figures/transport_teacher_metric_preserved.png}
-\caption{Teacher-standardized PIQA error.}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{.48\linewidth}
-\centering\includegraphics[width=\linewidth]{figures/transport_cosine_preserved.png}
-\caption{FFN update cosine.}
-\end{subfigure}
-\par\medskip
-\begin{subfigure}[t]{.48\linewidth}
-\centering\includegraphics[width=\linewidth]{figures/transport_norm_ratio_preserved.png}
-\caption{Update norm ratio; dashed line denotes one.}
-\end{subfigure}
-\caption{Held-out PIQA diagnostics across the seed-44 objectives, grouped for comparison. The numerical subset is in Table~\ref{tab:transport}; raw state and ambient update errors favor hidden-state MSE, so no universal fidelity ordering is inferred.}
+\includegraphics[width=\linewidth]{figures/diagnostics_full.pdf}
+\caption{Held-out PIQA diagnostics across all six seed-44 objectives: (a) teacher-standardized error; (b) FFN-update cosine; (c) update norm ratio, with a reference at one. Original plotted heights and scales are retained. The numerical subset is in Table~\ref{tab:transport}; raw state and ambient update errors favor hidden-state MSE, so no universal fidelity ordering is inferred.}
 \end{figure}
 \begin{figure}[H]\centering\includegraphics[width=\linewidth]{figures/transport.pdf}
 \caption{Replotted aggregate teacher-standardized error, cosine, and norm ratio from the same diagnostic table. The final-state and ambient update values favoring hidden-state MSE remain in Table~\ref{tab:transport}; no universal fidelity ranking is inferred.}\end{figure}

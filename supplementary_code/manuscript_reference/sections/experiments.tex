@@ -14,15 +14,8 @@ All teacher-guided objectives retain CE and vary the auxiliary recovery term. We
 
 \begin{figure*}[t]
 \centering
-\begin{subfigure}[t]{.49\textwidth}
-\centering\includegraphics[width=\linewidth,height=2.0in,keepaspectratio]{figures/replacement_preserved_axes.pdf}
-\caption{Bidirectional replacement-cost geometry.}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{.49\textwidth}
-\centering\includegraphics[width=\linewidth,height=1.9in,keepaspectratio]{figures/assignment.pdf}
-\caption{Sharing-policy control with $K=19$.}
-\end{subfigure}
-\caption{Structural allocation at $K=19$. Left: bidirectional functional replacement costs and selected group outlines (zero-based layers 16--18 and 19--26). Right: single-run sharing-policy comparison with the recovery objective and evaluation protocol fixed.}
+\includegraphics[width=.97\textwidth]{figures/structural.pdf}
+\caption{Allocation at $K=19$. (a) Replacement costs on the original color scale; outlines and the layer strip identify shared groups 16--18 ($m=3$) and 19--26 ($m=8$), alongside 17 private layers (zero-based). (b) Single-run policies with recovery and evaluation fixed. No theoretical bound is measured.}
 \label{fig:assignment}
 \end{figure*}
 
@@ -40,7 +33,7 @@ This evaluates the downstream relevance of recovery supervision, beyond the loca
 \subsection{RQ3: Which Geometry Choices Matter?}
 \begin{figure*}[t]
 \centering\includegraphics[width=.97\textwidth]{figures/geometry.pdf}
-\caption{Seed-44 categorical interventions. Left: basis choice with corresponding layer-conditioned teacher scales. Right: metric within residual-update PCA coordinates. Each marker is one run, with no multi-seed error estimate; numerical scales change with the basis.}
+\caption{Seed-44 single runs: (a) basis with re-estimated layer-conditioned scales; (b) precision in residual-update PCA coordinates. Open circles/solid diamonds show zero-/five-shot accuracy; segments connect shots within settings. No multi-seed intervals.}
 \label{fig:geometry}
 \end{figure*}
 

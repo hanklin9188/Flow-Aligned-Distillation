@@ -1,0 +1,15 @@
+{
+  "verified_results_sha256": "9ebae0be7f90d170d75b821fde3e677804bb1c86741bc1f20472e2a9a7b309b9",
+  "prepared_graphical_inputs_sha256": {
+    "data/replacement_graphic_manifest.json": "053b684205de753ddd7d84e870326c9e09537e6365019f5a6fa0bb668805ed2c",
+    "data/diagnostic_graphic_manifest.json": "0bd82091048b20e60f6e457f9e26deb4e9058259384a24c7664979b1048eadac",
+    "data/scale_graphic_manifest.json": "e7a55bb5494c66b49fa1114f440420e31a1c82f77ccd57ba46d38efcd1c32611",
+    "figures/replacement_source_matrix.png": "b28f9f460527ae1345cad172ef6429c0dbb61a234e69280f786747591197a537",
+    "figures/replacement_source_colorbar.png": "9074da859f7b5889a01e30c7cbac339ff8c2ab0e310072134b792ca6dfc67df2",
+    "figures/scale_log_field.png": "f652005330d428ebaaa371ea2d832d67070cc412ec686b19aea5ec16a41ab4c5",
+    "figures/scale_log_colorbar.png": "a1cef8620352f59c7552418da8d349137bc7ac4389fe1c95abe5ab42d516f498",
+    "figures/scale_precision_field.png": "f20ced9e863b9d5d834d794f247a7c894bb2556108a091fea128a7a518adcfa9",
+    "figures/scale_precision_colorbar.png": "f9c5e5c065031e6f12fa4caa91025736a27ab99c6d028f3aa1cc1d029e4278ab"
+  },
+  "scope": "Immutable numerical tables plus explicitly preserved graphical evidence; no values inferred from color or bar height."
+}

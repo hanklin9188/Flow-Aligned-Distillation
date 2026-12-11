@@ -1,0 +1,64 @@
+{
+  "source_asset": "original/replacement_cost_heatmap.pdf",
+  "source_sha256": "a14faf1c113cd7aedbeaca19fab93eca8de096472ebb9afa0aaeb4c8101c942b",
+  "image_dimensions": [
+    471,
+    471
+  ],
+  "image_rgb_sha256": "ee8e31f6e9936420ebd2c1b74c0e72d5c268e245f99007512741d3186854b5a3",
+  "matrix_asset": "replacement_source_matrix.png",
+  "colorbar_asset": "replacement_source_colorbar.png",
+  "colorbar_source_rect": [
+    392.0,
+    46.2091,
+    409.3,
+    385.3291
+  ],
+  "colorbar_ticks": [
+    {
+      "value": 2,
+      "source_pdf_y": 260.934
+    },
+    {
+      "value": 4,
+      "source_pdf_y": 202.4369
+    },
+    {
+      "value": 6,
+      "source_pdf_y": 157.3791
+    },
+    {
+      "value": 8,
+      "source_pdf_y": 119.0765
+    },
+    {
+      "value": 10,
+      "source_pdf_y": 85.0614
+    }
+  ],
+  "data_scope": "Original rendered color field and color scale; no cell-level cost values inferred, renormalized or recolored.",
+  "index_convention": "zero-based logical layers 0..27; new group outlines are indexed cell boundaries",
+  "group_layers": [
+    [
+      16,
+      17,
+      18
+    ],
+    [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ]
+  ],
+  "group_sizes": [
+    3,
+    8
+  ],
+  "K": 19,
+  "theory_bound_empirically_measured": false
+}

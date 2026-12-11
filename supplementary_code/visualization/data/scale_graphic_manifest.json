@@ -1,0 +1,76 @@
+[
+  {
+    "asset": "scale_log",
+    "source_asset": "original/teacher_scale_D_log_heatmap.png",
+    "source_sha256": "ca7d02135e1c8918509ece47d1525a9d50ffdc22eff7aa4238380e71483cffef",
+    "field_crop_pixels": [
+      84,
+      48,
+      1511,
+      657
+    ],
+    "colorbar_crop_pixels": [
+      1540,
+      48,
+      1571,
+      657
+    ],
+    "field_rgb_sha256": "3f9ab7b0ac5d7a46bbe20c261696f468541a4d42182018b2d2edd89cef4f4425",
+    "colorbar_rgb_sha256": "4436d0539ec89accc012a838695aa76a71d12a7bce8c9798e92c99063533a127",
+    "tick_labels": [
+      1,
+      0,
+      -1,
+      -2,
+      -3,
+      -4
+    ],
+    "tick_positions": [
+      0.1455592105263158,
+      0.3149671052631579,
+      0.484375,
+      0.6537828947368421,
+      0.8231907894736842,
+      0.9942434210526315
+    ],
+    "layer_count": 28,
+    "coordinate_count": 256,
+    "preservation": "Original color field and bar pixels preserved exactly; no raw scale tensors reconstructed."
+  },
+  {
+    "asset": "scale_precision",
+    "source_asset": "original/teacher_scale_inv_std_heatmap.png",
+    "source_sha256": "91da4ead24d4049fdbfe769b69fdac4d65fbc2d7dd29d7db49fe53b713e228b6",
+    "field_crop_pixels": [
+      84,
+      47,
+      1502,
+      657
+    ],
+    "colorbar_crop_pixels": [
+      1532,
+      47,
+      1562,
+      657
+    ],
+    "field_rgb_sha256": "6494a61ebc30e3e39b7f75ddafab38b8b068600281f6387a108299f0ed3d0cfb",
+    "colorbar_rgb_sha256": "1ff98cea7e99ce91052bbddd1a2f617fa8362138edcd372fcd42d67c13bf7b89",
+    "tick_labels": [
+      100,
+      80,
+      60,
+      40,
+      20
+    ],
+    "tick_positions": [
+      0.046798029556650245,
+      0.2372742200328407,
+      0.4293924466338259,
+      0.6198686371100164,
+      0.8103448275862069
+    ],
+    "layer_count": 28,
+    "coordinate_count": 256,
+    "preservation": "Original color field and bar pixels preserved exactly; no raw scale tensors reconstructed."
+  }
+]

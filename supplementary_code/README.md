@@ -76,3 +76,7 @@ All command examples reconstructed during packaging are labelled as such. The or
 The author citation file, public portfolio site, project badges, repository identity, Git metadata/history and older manuscript text are excluded. The original copyright reservation is retained with an anonymous rights-holder label. Third-party attribution is preserved in [THIRD_PARTY.md](THIRD_PARTY.md); [NOTICE.md](NOTICE.md) describes rights. No new permissive license is asserted.
 
 See [ANONYMITY_AND_INTEGRITY.md](docs/ANONYMITY_AND_INTEGRITY.md) for the audit scope, and `provenance/FILE_MANIFEST.json` for every file's origin, size and SHA-256. No conference-policy compliance or bit-for-bit experimental reproduction is inferred from packaging checks.
+
+## Editable publication figures
+
+See [the figure design guide](docs/FIGURE_DESIGN.md) and [standalone plotting subtree](visualization/README.md). The renderer changes presentation only and does not run models. Original research code, configurations, numerical results and assets remain unchanged.

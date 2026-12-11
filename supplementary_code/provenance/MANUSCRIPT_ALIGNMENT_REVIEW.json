@@ -44,7 +44,7 @@
     },
     {
       "path": "manuscript_reference/sections/experiments.tex",
-      "sha256": "1523a8d53d22ebf47a62708ed56ee2898869b1e681f83b30416d0c770fd48741"
+      "sha256": "a3cb717d1d3f404d95a75642845460542a25a9715cfd819ce25534d12658b83b"
     },
     {
       "path": "manuscript_reference/sections/theory.tex",
@@ -56,11 +56,11 @@
     },
     {
       "path": "manuscript_reference/appendix/b_results.tex",
-      "sha256": "079d4ae0745673aa73c42d1d8c748620317118b82078ef865f3540ee017d40c6"
+      "sha256": "14c5276b9937206d188835ace1b94c55d69ae88c0b92785b7daa856c185ebcc1"
     },
     {
       "path": "manuscript_reference/appendix/c_geometry.tex",
-      "sha256": "e3fd1eb820faadd50337d01c7d02d83f8745f0e7bea5adcce7e93d1fa3fccdb1"
+      "sha256": "ffabba1f62a59fffa32713be6c0e9f1403ef7daefc6922f6f8e4ce14f467f62b"
     },
     {
       "path": "manuscript_reference/appendix/d_capacity.tex",
@@ -68,7 +68,7 @@
     },
     {
       "path": "manuscript_reference/appendix/e_scope.tex",
-      "sha256": "2dd3310cfab5ce48208cd8a0aecb3bedb6fd4efba28198a34da0a2bf55e4ea96"
+      "sha256": "139976ad181ed6c3f9f268e9c482977e261132b5b9c32e0ba95b843e55ea8c94"
     },
     {
       "path": "manuscript_reference/appendix/f_structure.tex",
@@ -88,7 +88,7 @@
     },
     {
       "path": "manuscript_reference/appendix/k_tradeoff.tex",
-      "sha256": "d094f9c64da5efa13645a07cce534a8c5a8bd984d68f9633ad730d3eddd26ebd"
+      "sha256": "4abde4259b947a5eb6cbde1e35b492177a59ae5ee4d4a6cb1c017390d9875dcb"
     },
     {
       "path": "manuscript_reference/data/verified_results.json",
@@ -96,11 +96,11 @@
     },
     {
       "path": "manuscript_reference/data/objectives_table.tex",
-      "sha256": "967b916e1552eaa781dc1ccd363db2b556f868e3d11079599645d3ba1ad6927c"
+      "sha256": "dd97081293bc00c66a60e52b21d2880c5f776625d65306fd0be593716f14af30"
     },
     {
       "path": "manuscript_reference/data/transport_table.tex",
-      "sha256": "72f27223de843b9cb45df3eb7df596ef74cd804f5919cd7dca90468c91c13d89"
+      "sha256": "e4de2f9a88381e2b5522985f4134ff9b462bf204821eb3a78f7acffc536a50a4"
     },
     {
       "path": "manuscript_reference/data/terminology_correspondence.json",
@@ -122,5 +122,6 @@
   "protected_files": 149,
   "original_execution_files_changed": false,
   "new_training_inference_calibration_or_benchmarks": false,
-  "scientific_scope": "Local projected FFN recoverability, empirical downstream task recovery, and full-sequence autoregressive likelihood are separate outcomes. Appendix E retains every existing likelihood/replay/KL table; main-text disclosure appears once in Limitations."
+  "scientific_scope": "Local projected FFN recoverability, empirical downstream task recovery, and full-sequence autoregressive likelihood are separate outcomes. Appendix E retains every existing likelihood/replay/KL table; main-text disclosure appears once in Limitations.",
+  "figure_revision": "Publication-only A/B/C plot design, selected B/C/B, with all original numerical results and research execution unchanged."
 }

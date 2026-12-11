@@ -15,8 +15,8 @@ The uncompressed references establish the WikiText-2 and C4 likelihood scale bef
 \setlength{\tabcolsep}{9pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-\textbf{Model} & \textbf{Wiki NLL} & \textbf{Wiki PPL}
-& \textbf{C4 NLL} & \textbf{C4 PPL}\\
+\textbf{Model} & \textbf{Wiki NLL} $\downarrow$ & \textbf{Wiki PPL} $\downarrow$
+& \textbf{C4 NLL} $\downarrow$ & \textbf{C4 PPL} $\downarrow$\\
 \midrule
 Base model & 2.233 & 9.33 & 2.456 & 11.66\\
 Teacher & 2.518 & 12.41 & 2.760 & 15.80\\
@@ -31,14 +31,14 @@ Teacher & 2.518 & 12.41 & 2.760 & 15.80\\
 \setlength{\tabcolsep}{10pt}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-\textbf{Objective} & \textbf{C4 NLL} & \textbf{C4 PPL}\\
+\textbf{Objective} & \textbf{C4 NLL} $\downarrow$ & \textbf{C4 PPL} $\downarrow$\\
 \midrule
 CE only & 15.963 & 8,566,947\\
 Logit KL & \textbf{9.024} & \textbf{8,298}\\
 Hidden MSE & 12.030 & 167,631\\
 Ambient & 13.535 & 755,494\\
 Isotropic & 14.091 & 1,316,761\\
-FAD & 14.011 & --\\
+\fadlabel & 14.011 & --\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -55,8 +55,8 @@ The tested interventions show a likelihood--task trade-off, not a uniformly bett
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-\textbf{Variant} & \textbf{Common.} & \textbf{M0} & \textbf{M5}
-& \textbf{Wiki NLL} & \textbf{C4 NLL} & \textbf{C4 PPL}\\
+\textbf{Variant} & \textbf{CS (\%)} & \textbf{M0 (\%)} & \textbf{M5 (\%)}
+& \textbf{Wiki NLL} $\downarrow$ & \textbf{C4 NLL} $\downarrow$ & \textbf{C4 PPL} $\downarrow$\\
 \midrule
 FAD anchor & 85.30 & \textbf{51.97} & \textbf{54.10} & 13.121 & 14.011 & --\\
 FAD + KL(.25) & 85.07 & 41.34 & 52.07 & 10.149 & 10.574 & 39,111\\

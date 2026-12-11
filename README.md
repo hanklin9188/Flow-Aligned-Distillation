@@ -1,156 +1,92 @@
 <div align="center">
 
-# FAD · Flow-Aligned Distillation
+# Flow-Aligned Distillation
 
-### Reproducible cross-layer LLM compression with teacher-guided functional recovery and calibrated adaptive exit.
+### Geometry-Aware Computational Recovery under Structural Compression
 
-[![Verify repository](https://github.com/hanklin9188/Flow-Aligned-Distillation/actions/workflows/verify.yml/badge.svg)](https://github.com/hanklin9188/Flow-Aligned-Distillation/actions/workflows/verify.yml)
-[![Research artifact](https://img.shields.io/badge/artifact-reproducible-2f6f62)](REPRODUCIBILITY.md)
-[![Protocol audit](https://img.shields.io/badge/protocol-audited-6b5ca5)](docs/AUDIT.md)
+[Read the paper](paper/icml_final.pdf) · [Download PDF](https://github.com/hanklin9188/Flow-Aligned-Distillation/raw/refs/heads/main/paper/icml_final.pdf) · [繁體中文](README_zh-TW.md) · [Method](docs/METHOD.md) · [Results](docs/RESULTS.md) · [Reproduce](REPRODUCIBILITY.md)
 
-[繁體中文](README_zh-TW.md) · [Method](docs/METHOD.md) · [Results](docs/RESULTS.md) · [Reproduce](reproduction/README.md) · [Deploy](deployment/README.md)
-
-<img src="assets/figures/main.png" alt="FAD teacher-to-student transport alignment" width="100%">
+[![Verify research artifact](https://github.com/hanklin9188/Flow-Aligned-Distillation/actions/workflows/verify.yml/badge.svg)](https://github.com/hanklin9188/Flow-Aligned-Distillation/actions/workflows/verify.yml)
 
 </div>
 
----
+**Which teacher computations can a structurally compressed model recover within its remaining capacity?** FAD studies this budget-constrained question by connecting shared FFN allocation, teacher-induced residual geometry, and layer-private low-rank correction. The contribution concerns local FFN computational recoverability and measured downstream task recovery.
 
-FAD reduces the number of independent feed-forward weight sets in Llama-3.2-3B, then trains layer-private low-rank adapters to recover the teacher's projected FFN residual updates. A separate four-feature controller can exit at layer 16, 20, 24, or 28 at inference time.
+The [current ICML-format manuscript](paper/icml_final.pdf) contains eight main-text pages and 34 pages in total. [LaTeX sources](paper/ICML2027_FAD_sources.zip), [supplementary code](supplementary_code.zip), and a [standalone synthetic-theory reproduction package](paper/ICML2027_synthetic_recoverability.zip) accompany the PDF. File hashes are recorded in [paper/manifest.json](paper/manifest.json).
 
-This repository is organized as an **auditable research artifact**, not only a paper-code dump: selected raw outputs are retained, processed tables can be recomputed, protocol differences are disclosed, and a weight-free mock deployment can be exercised in CI.
+## One recovery problem, three connected stages
 
-## ICML 2027 manuscript-aligned supplementary archive
+[![Figure 1: author-drawn teacher/student architecture with the three-stage FAD pipeline](assets/icml2027/figure1.png)](assets/icml2027/figure1.pdf)
 
-The current manuscript is *Flow-Aligned Distillation: Geometry-Aware Computational Recovery under Structural Compression*. The [supplementary archive](supplementary_code.zip) ([SHA-256](supplementary_code.zip.sha256)) synchronizes the manuscript excerpts, residual-update terminology and Appendix A.6 archive description with the original implementation.
+*Figure 1 combines the author's Teacher–Student illustration with the manuscript pipeline. Red/blue paths are schematic update codes, not measured trajectories.*
 
-- [Source correspondence and 53 implementation checks](supplementary_code/docs/MANUSCRIPT_ALIGNMENT.md)
-- [Reproduction guide and required inputs](supplementary_code/docs/REPRODUCE.md)
-- [Terminology and unchanged code identifiers](supplementary_code/docs/TERMINOLOGY.md)
+1. **Structural allocation.** Functional replacement costs and restricted complete-link grouping allocate 28 logical layers to 19 stored FFN banks. The main configuration shares layers 16–18 and 19–26 (zero-based); 17 other layers retain private banks.
+2. **Teacher geometry.** Residual-update PCA defines frozen teacher coordinates. Layer-conditioned teacher scales and fixed normalized reliability weights define which projected discrepancies receive more emphasis.
+3. **Computational recovery.** Optimize shared banks, rank-128 private adapters and trainable FFN output scalars with decision-token CE plus final-valid-token FAD supervision. The projection rank is 256; the two ranks have different roles.
 
-Original research code, launchers, configurations and numerical artifacts are unchanged. From `supplementary_code/`, run `python scripts/verify_manuscript_alignment.py`, `python scripts/verify_package.py`, `python scripts/verify_data.py` and `python scripts/summarize_manuscript.py` for read-only checks. The primary three-seed objective study, released static-budget results below, and optional deployment studies retain their separate identities. This update runs no training, inference, calibration or benchmarks.
+Allocation creates a mismatch; geometry defines its distortion; student inputs and private rank constrain its correction. [Method details](docs/METHOD.md) connect these choices to the existing implementation. FAD retains its name, but does not learn a continuous-time velocity field, solve an ODE, or perform generative Flow Matching.
 
-## What this project demonstrates
+## Central evidence: similar in-domain scores, different cross-task recovery
 
-- **Structural compression:** 28 decoder layers are mapped to fewer independent FFN weight sets.
-- **Functional recovery:** the student is supervised in a teacher-derived projected transport space with a teacher-defined per-direction scale.
-- **Deployment control:** adaptive exit trades computation for accuracy using an explicitly saved controller.
-- **Evidence discipline:** public claims are re-derived from archived artifacts by `scripts/verify_data.py`.
-- **Honest scope:** historical baseline results are separated from strictly current protocol claims.
+[![Figure 2: all six recovery objectives, exact means and sample SDs, and the commonsense/MMLU contrast](assets/icml2027/objectives.png)](assets/icml2027/objectives.pdf)
 
-## Evidence snapshot
+At the same Llama-3.2-3B allocation with **K=19**, all six objectives' commonsense means lie within **0.33 percentage points**, while MMLU five-shot means span **18.01 points**. FAD's mean MMLU accuracy is **47.55 ± 3.84% / 52.09 ± 1.96%** (zero/five shot), versus projected isotropic matching's **45.02 ± 0.72% / 48.60 ± 1.12%**: gains of **2.53 / 3.49 points** over the strongest tested alternative by overall mean.
 
-The table below reports the selected FAD artifacts under the repository's seven-task zero-shot macro-accuracy protocol: PIQA, Social-IQA, WinoGrande, ARC-Challenge, ARC-Easy, HellaSwag, and OpenBookQA.
+Intervals are sample SDs over three training seeds, not confidence intervals. FAD's commonsense mean, 84.84%, is not the highest. These comparisons concern the tested hyperparameters; three seeds do not establish statistical significance or universal capability preservation. [Full numerical table and evidence scope](docs/RESULTS.md).
 
-| Compression | Independent FFNs | Static FAD | FAD + adaptive exit | Accuracy change | Average exit | Layer saving |
-|---:|---:|---:|---:|---:|---:|---:|
-| 15% | 22 / 28 | **85.38%** | **85.41%** | +0.04 pp | 17.32 | 38.16% |
-| 20% | 19 / 28 | **85.66%** | **85.53%** | −0.14 pp | 18.16 | 35.16% |
-| 25% | 17 / 28 | **85.03%** | **84.94%** | −0.10 pp | 16.39 | 41.47% |
-| 30% | 15 / 28 | **83.20%** | **82.89%** | −0.31 pp | 17.16 | 38.70% |
+## Allocation and geometry each change recovery
 
-For the archived 25% H100 batch-1 runtime decomposition, the repository distinguishes two different summaries:
+[![Figure 3: functional replacement-cost heatmap, actual 3/8-layer sharing groups, and fixed-budget policy results](assets/icml2027/structural.png)](assets/icml2027/structural.pdf)
 
-- **1.465× aggregate throughput ratio** versus the merged teacher.
-- **1.388× task-wise geometric-mean speedup** versus the merged teacher.
+**Allocation at fixed budget.** With K=19 and recovery fixed, restricted-late sharing reaches **85.30%** commonsense accuracy in the single-run control, versus **82.52%** for random allocation and **65.74%** for adjacent grouping. This supports the relevance of assignment; it does not establish global optimality of the replacement algorithm or measure a theoretical lower bound.
 
-Both values are recomputed from [`data/processed/runtime_25pct.csv`](data/processed/runtime_25pct.csv) and its source artifacts; they must not be interchanged.
+[![Figure 4: single-run categorical projection-basis and precision interventions](assets/icml2027/geometry.png)](assets/icml2027/geometry.pdf)
 
-## Protocol status
+**Teacher-induced geometry.** The seed-44 basis/precision interventions support residual-update PCA and layer-conditioned scaling among the tested configurations. Their **51.97% / 54.10%** MMLU values are single-run results, distinct from the three-seed means above. Segments compare shots within each setting; they do not interpolate unordered categories.
 
-### Current FAD artifact protocol
+## Theory: what can and cannot be repaired?
 
-Current FAD evaluator artifacts explicitly record `length_norm=none`, and `scripts/verify_data.py` rejects a current FAD artifact that does not preserve this field.
+For fixed student inputs, scaled bank outputs and teacher geometry, write
 
-### Historical baseline context
+$$Y=\Sigma^{-1/2}B^\top(T-F_g),\qquad P_X=X^\dagger X.$$
 
-The archived FLAP, Týr-the-Pruner, and LLM-Streamline runs were produced during the paper-era workflow. Their wrappers historically defaulted to answer-length normalization while the current public wrappers use `none`. The comparison remains useful as historical context, but it is **not presented as a fully matched current rerun** until every method is regenerated under one frozen protocol.
+The existing conditional-capacity theorem gives the attainable, unnormalized distortion
 
-See [`docs/AUDIT.md`](docs/AUDIT.md) and [`LIMITATIONS.md`](LIMITATIONS.md) before citing a cross-method conclusion.
+$$D_\rho^\star=\underbrace{\|Y(I-P_X)\|_F^2}_{\text{input-inaccessible error}}+\underbrace{\sum_{j>\rho}s_j^2(YP_X)}_{\text{rank-limited error}}.$$
 
-## Verify without a GPU
+Increasing private rank reduces the accessible spectral tail, while a fixed-input accessibility error can remain. The joint common-input certificate additionally captures simultaneous sharing-group constraints that independent pair fits can miss. These are conditional local statements; actual layer inputs and geometry matter, and group size alone does not guarantee a positive checkpoint bound.
 
-The repository's public integrity checks use only the standard Python library:
+[![Figure J.1: explicitly synthetic pairwise/joint fits, potential dimensional deficits and accessibility/spectral decomposition](assets/icml2027/synthetic_recoverability.png)](assets/icml2027/synthetic_recoverability.pdf)
+
+**Synthetic illustration only.** Appendix J.3's small sharp examples have exact pairwise fits and attained joint optima 1 and 6. At r=256 and private rank 128, the actual group sizes permit dimensional deficits 128 and 768 under the stated common-input/common-basis assumptions; these are dimensions, not measured LLM losses. A separate deterministic example shows spectral saturation with an accessibility floor of 5. Independent exact-rational checks verify the constructions. [CPU code, exact outputs and vector figure](paper/ICML2027_synthetic_recoverability.zip).
+
+## Scientific scope
+
+Local projected FFN recovery, downstream task accuracy and full-sequence autoregressive likelihood are different outcomes. Task-oriented recovery does not guarantee language-modeling preservation; substantial likelihood degradation is observed. The complete C4/WikiText-2, replay and auxiliary-KL results, including unfavorable outcomes, remain in Appendix E. Replay is preliminary trade-off evidence. Stronger compression also removes FAD's primary MMLU advantage in some tested settings. Fewer stored parameters alone do not establish inference acceleration. See [the paper](paper/icml_final.pdf) and [limitations](LIMITATIONS.md).
+
+## Code and reproducibility
+
+The [supplementary archive](supplementary_code.zip) ([SHA-256](supplementary_code.zip.sha256)) includes the current manuscript excerpts, editable experimental/synthetic figure code, 53 implementation correspondences and checks for 149 preserved original execution/configuration/result/asset files. Original research code, launchers, configurations and numerical artifacts retain their logic and values.
 
 ```bash
+cd supplementary_code
+python scripts/verify_manuscript_alignment.py
+python scripts/verify_package.py
 python scripts/verify_data.py
+python scripts/summarize_manuscript.py
 ```
 
-This recomputes the published macro scores and runtime ratios, validates paired-question accounting, checks local website links, and scans public text files for common private-path markers.
+These are integrity/arithmetic checks and run no models. For the synthetic figure, use the [standalone package](paper/ICML2027_synthetic_recoverability.zip) and its independent verifier. Full model reproduction requires separately obtained licensed weights and data; see [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
-The mock deployment can also be exercised without weights:
-
-```bash
-bash deployment/web-demo/start-mock.sh 8765 &
-server_pid=$!
-python deployment/web-demo/smoke_test.py --base_url http://127.0.0.1:8765
-kill "$server_pid"
-```
-
-GitHub Actions runs both paths on every push and pull request.
-
-## Reproduce the research workflow
-
-A complete GPU run requires separately obtained model weights and benchmark data. The repository provides launchers, configuration snapshots, baseline adapters, and a Slurm entry point; GPU experiments should be submitted through the scheduler rather than executed on a login node.
-
-```bash
-sbatch reproduction/fad/slurm/fad_budgets.sbatch
-```
-
-Start with [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for boundaries and [`reproduction/README.md`](reproduction/README.md) for the executable workflow.
-
-## Repository map
-
-```text
-assets/                     figures and public research-artifact material
-data/raw/                   compact source artifacts retained for audit
-data/processed/             analysis-ready CSV tables
-deployment/web-demo/        weight-free mock and optional real deployment
-reproduction/fad/           FAD policy, training, evaluation, and Slurm entry points
-reproduction/baselines/     FLAP, Týr, and LLM-Streamline adapters
-scripts/verify_data.py       executable authority for public numeric claims
-docs/                       method, results, protocol audit, and file guide
-```
-
-For a file-by-file walkthrough, read [`docs/FILE_GUIDE.md`](docs/FILE_GUIDE.md).
-
-## Five-minute reviewer path
-
-1. Inspect the architecture figure above.
-2. Read [`docs/METHOD.md`](docs/METHOD.md) and [`docs/AUDIT.md`](docs/AUDIT.md).
-3. Run `python scripts/verify_data.py`.
-4. Inspect [`data/processed/runtime_25pct.csv`](data/processed/runtime_25pct.csv).
-5. Read [`LIMITATIONS.md`](LIMITATIONS.md) before interpreting cross-method or deployment claims.
-
-## Reproducibility boundary
-
-Included:
-
-- code and launch configuration;
-- compact raw and processed result artifacts;
-- provenance checks and protocol notes;
-- figures and a weight-free mock interface;
-- expected checksums for externally supplied deployment artifacts.
-
-Not redistributed:
-
-- Meta Llama weights or merged checkpoints;
-- the 25% deployable student bundle;
-- full benchmark corpora;
-- the complete per-question benchmark record;
-- private cluster paths, credentials, tokens, or scheduler outputs.
-
-## Project status
-
-| Area | Status |
+| Location | Purpose |
 |---|---|
-| Public data-consistency audit | **Executable and CI-enforced** |
-| Weight-free deployment smoke test | **Executable and CI-enforced** |
-| Selected FAD budget artifacts | **Published** |
-| Historical baseline context | **Published with protocol caveat** |
-| Fully matched baseline rerun | **Pending** |
-| External model/data redistribution | **Intentionally excluded** |
+| [paper/](paper/) | Current PDF, compilable sources, synthetic reproduction and checksums |
+| [supplementary_code/](supplementary_code/) | Manuscript-aligned code package and editable visualizations |
+| [reproduction/fad/](reproduction/fad/) | Original research pipeline and launchers |
+| [docs/RESULTS.md](docs/RESULTS.md) | Current paper's numerical evidence and experiment-family distinctions |
+| [docs/ARCHIVED_RESULTS.md](docs/ARCHIVED_RESULTS.md) | Preserved earlier static-budget/runtime/deployment tables |
+| [deployment/](deployment/) | Separate optional adaptive-exit module and weight-free demo |
 
-## License and attribution
+The archived static-budget 85.66% checkpoint, primary seed-44 85.30% result and primary three-seed 84.84% mean belong to different records. Deployment speedups are retained in their own documentation and are not evidence for the paper's local recoverability theorems.
 
-Original unpublished FAD material remains subject to [`NOTICE.md`](NOTICE.md). Third-party projects, models, and datasets retain their own terms; see [`THIRD_PARTY.md`](THIRD_PARTY.md). Citation metadata is provided in [`CITATION.cff`](CITATION.cff).
+Original material and third-party assets retain the terms in [NOTICE.md](NOTICE.md) and [THIRD_PARTY.md](THIRD_PARTY.md). [Citation metadata](CITATION.cff).

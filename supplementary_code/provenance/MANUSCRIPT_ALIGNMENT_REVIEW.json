@@ -48,7 +48,7 @@
     },
     {
       "path": "manuscript_reference/sections/theory.tex",
-      "sha256": "2175dd2be36286b7e342c186d55f58212416c5e537a4ce0696c0898ff2305e23"
+      "sha256": "b1364dcce95f5823d85510f5f0af4859476dddfa02e50c78c9c92c940e9fdc89"
     },
     {
       "path": "manuscript_reference/appendix/a_implementation.tex",
@@ -84,7 +84,7 @@
     },
     {
       "path": "manuscript_reference/appendix/j_structural.tex",
-      "sha256": "838a7d23e7872c145ad4ebfbff7f29b59e66e52de716c692a53b07a1ada09b4c"
+      "sha256": "9c2c065b52201cf92c2a03728e63b99c3bd2498b17b96a64b146c281522a2b29"
     },
     {
       "path": "manuscript_reference/appendix/k_tradeoff.tex",
@@ -123,5 +123,6 @@
   "original_execution_files_changed": false,
   "new_training_inference_calibration_or_benchmarks": false,
   "scientific_scope": "Local projected FFN recoverability, empirical downstream task recovery, and full-sequence autoregressive likelihood are separate outcomes. Appendix E retains every existing likelihood/replay/KL table; main-text disclosure appears once in Limitations.",
-  "figure_revision": "Publication-only A/B/C plot design, selected B/C/B, with all original numerical results and research execution unchanged."
+  "figure_revision": "Publication-only A/B/C plot design, selected B/C/B, with all original numerical results and research execution unchanged.",
+  "synthetic_illustration": "One Appendix J illustration of existing theory; independent exact-rational verification; no empirical/historical data input."
 }

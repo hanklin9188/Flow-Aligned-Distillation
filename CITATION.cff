@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this research artifact, please cite this repository snapshot."
-title: "FAD: Flow-Aligned Distillation Research Portfolio"
+title: "Flow-Aligned Distillation: Geometry-Aware Computational Recovery under Structural Compression"
 type: software
 authors:
   - family-names: Lin
     given-names: Hank
 repository-code: "https://github.com/hanklin9188/Flow-Aligned-Distillation"
 url: "https://github.com/hanklin9188/Flow-Aligned-Distillation"
-version: 1.0.0
-date-released: 2026-07-31
+version: 1.1.0
+date-released: 2026-12-12

@@ -1043,8 +1043,8 @@
     },
     {
       "path": "manuscript_reference/appendix/j_structural.tex",
-      "size": 23118,
-      "sha256": "838a7d23e7872c145ad4ebfbff7f29b59e66e52de716c692a53b07a1ada09b4c",
+      "size": 24342,
+      "sha256": "9c2c065b52201cf92c2a03728e63b99c3bd2498b17b96a64b146c281522a2b29",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/j_structural.tex",
       "note": "Byte-identical current manuscript reference excerpt."
@@ -1403,8 +1403,8 @@
     },
     {
       "path": "manuscript_reference/sections/theory.tex",
-      "size": 10180,
-      "sha256": "2175dd2be36286b7e342c186d55f58212416c5e537a4ce0696c0898ff2305e23",
+      "size": 10243,
+      "sha256": "b1364dcce95f5823d85510f5f0af4859476dddfa02e50c78c9c92c940e9fdc89",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/theory.tex",
       "note": "Byte-identical current manuscript reference excerpt."
@@ -1451,8 +1451,8 @@
     },
     {
       "path": "provenance/MANUSCRIPT_ALIGNMENT_REVIEW.json",
-      "size": 5615,
-      "sha256": "9a334a71cc81ddde0b5bcf13b7e17aecfd14cb49db6fa0de702230e4f608a3ca",
+      "size": 5772,
+      "sha256": "5b5ce266dace07e553a20c52a3995e9c3451079a6266212792c0cbd6b67ab544",
       "category": "reconstructed_static_alignment_record",
       "source": "editorial manuscript/source alignment",
       "note": "Current manuscript correspondence; no research execution change."
@@ -1475,8 +1475,8 @@
     },
     {
       "path": "README.md",
-      "size": 8582,
-      "sha256": "629bc375088ca7caf40d4bb197228f274b3bcbfab08d7521183543b79a7b74dc",
+      "size": 8793,
+      "sha256": "8339e2f72f11500fe384c71752087c07b7a96e3f2ae6b777bb145fe75a26604d",
       "category": "reconstructed_documentation",
       "source": null,
       "note": ""
@@ -1866,6 +1866,22 @@
       "sha256": "e7a55bb5494c66b49fa1114f440420e31a1c82f77ccd57ba46d38efcd1c32611"
     },
     {
+      "category": "deterministic_synthetic_illustration",
+      "source": "existing Appendix J.3 and Theorem 4.2",
+      "note": "CPU numerical matrices only; no empirical/model data.",
+      "path": "visualization/data/synthetic_recoverability.json",
+      "size": 166323,
+      "sha256": "e9411cc2e436276b6ee726a81b59a0b7843c4c15ed8f9a6646d37499f431f055"
+    },
+    {
+      "category": "deterministic_synthetic_illustration",
+      "source": "existing Appendix J.3 and Theorem 4.2",
+      "note": "CPU numerical matrices only; no empirical/model data.",
+      "path": "visualization/data/synthetic_recoverability_exact_checks.json",
+      "size": 8689,
+      "sha256": "4b47cba04d6766bddedf869535d593c967a25d41044d295302f8214541a90bdc"
+    },
+    {
       "category": "publication_visualization_source",
       "source": "archived manuscript evidence",
       "note": "Plotting/editorial source only; no model execution or new scientific measurements.",
@@ -1934,8 +1950,8 @@
       "source": "archived manuscript evidence",
       "note": "Plotting/editorial source only; no model execution or new scientific measurements.",
       "path": "visualization/README.md",
-      "size": 2133,
-      "sha256": "22c4e0d8af22edef69bd2f51f5b4f67114632279803022ce5286eba34c222e58"
+      "size": 2356,
+      "sha256": "dd8292a34b8d9880671f84b7acf9f88e365534b401760cfc353539b556be05af"
     },
     {
       "category": "publication_visualization_source",
@@ -1954,12 +1970,36 @@
       "sha256": "e850f0330f183824d1bf554da566fb98ef980819dbf02ee8a008b3c2fd496d31"
     },
     {
+      "category": "deterministic_synthetic_illustration",
+      "source": "existing Appendix J.3 and Theorem 4.2",
+      "note": "CPU numerical matrices only; no empirical/model data.",
+      "path": "visualization/scripts/synthetic_recoverability.py",
+      "size": 10956,
+      "sha256": "44d008f4542673937ea695692d55c58e13b01c2c1ec57e029e209d7b631c58fa"
+    },
+    {
       "category": "publication_visualization_source",
       "source": "archived manuscript evidence",
       "note": "Plotting/editorial source only; no model execution or new scientific measurements.",
       "path": "visualization/scripts/verify_publication_figures.py",
       "size": 3737,
       "sha256": "c3afd50e5aab6feb34220c1b826c847fcb9ee8b3ea473d4a3bffb17027e1f1c1"
+    },
+    {
+      "category": "deterministic_synthetic_illustration",
+      "source": "existing Appendix J.3 and Theorem 4.2",
+      "note": "CPU numerical matrices only; no empirical/model data.",
+      "path": "visualization/scripts/verify_synthetic_recoverability.py",
+      "size": 7872,
+      "sha256": "23be72df10aeb1b70d009431d3cd7075300e3098b77d94f01fd30d489c9e769e"
+    },
+    {
+      "category": "deterministic_synthetic_illustration",
+      "source": "existing Appendix J.3 and Theorem 4.2",
+      "note": "CPU numerical matrices only; no empirical/model data.",
+      "path": "visualization/SYNTHETIC_RECOVERABILITY.md",
+      "size": 3364,
+      "sha256": "0dbeeedd94a780e92eff3aab631c458cd8060fafcb1d72c5fae5a6f04d43be8f"
     }
   ]
 }

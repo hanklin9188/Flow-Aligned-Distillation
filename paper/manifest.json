@@ -1,0 +1,12 @@
+{
+  "paper": "icml_final.pdf",
+  "sha256": "dd918e23b20765e8afc1ee5f7d6eede41d8cdb872af3fc42021ae8131ad2caf8",
+  "main_pages": 8,
+  "total_pages": 34,
+  "scope": "Geometry-aware budget-constrained computational recoverability under structural compression",
+  "source_archive": "ICML2027_FAD_sources.zip",
+  "source_sha256": "df4e0fb03ab9557a6c0e47c1215c70170e06eae1ac002a11267d0a4d3f1f51db",
+  "synthetic_archive": "ICML2027_synthetic_recoverability.zip",
+  "synthetic_sha256": "bc4972fa37caefefc93f8741b874739fe32e1c89c2159cf1035cddc4f253bb23",
+  "synthetic_scope": "Deterministic CPU matrices illustrating existing theorems; no empirical LLM claim or historical experiment input."
+}

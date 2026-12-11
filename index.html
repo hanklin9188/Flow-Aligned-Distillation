@@ -1,88 +1,69 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Flow-Aligned Distillation: shared-FFN LLM compression and calibrated adaptive exit.">
-  <meta name="theme-color" content="#10151c">
-  <title>FAD — Flow-Aligned Distillation</title>
+  <meta name="description" content="Flow-Aligned Distillation: geometry-aware, budget-constrained computational recovery under structural compression. Read the complete manuscript and inspect its figures and reproducible code.">
+  <meta name="theme-color" content="#f6f9fc">
+  <title>Flow-Aligned Distillation — Geometry-Aware Computational Recovery</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="paper.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="FAD home"><span class="brand-mark">F</span><span>Flow-Aligned Distillation</span></a>
-    <nav aria-label="Primary navigation"><a href="#results">Results</a><a href="#method">Method</a><a href="#deployment">Deployment</a><a href="#reproduce">Reproduce</a></nav>
+    <nav aria-label="Primary navigation"><a href="#method">Method</a><a href="#results">Results</a><a href="#theory">Theory</a><a href="#reproduce">Code</a></nav>
     <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle color theme">◐</button>
   </header>
-
   <main id="main">
-    <section id="top" class="hero section-shell">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="pulse"></span> Research portfolio · audited 31 Jul 2026</div>
-        <h1>Compress the weights.<br><em>Preserve the flow.</em></h1>
-        <p class="lede">FAD shares redundant feed-forward networks while aligning the student's layer-wise residual transport to a teacher-derived information geometry. A calibrated adaptive-exit controller then spends depth only where a question needs it.</p>
-        <div class="hero-actions"><a class="button primary" href="#results">Explore the evidence <span>↘</span></a><a class="button secondary" href="https://github.com/hanklin9188/FAD-Portfolio">View source ↗</a></div>
-        <div class="hero-note"><span>01</span> Llama‑3.2‑3B · seven-task zero-shot evaluation · H100 runtime</div>
-      </div>
-      <div class="hero-visual reveal">
-        <div class="visual-frame"><div class="visual-label"><span>Teacher</span><span>transport geometry</span></div><img src="assets/figures/main.png" alt="Teacher and shared-FFN student connected through the FAD transport-alignment objective"></div>
-        <div class="floating-chip chip-a">28 → 17 FFNs</div><div class="floating-chip chip-b">exits 16·20·24</div>
-      </div>
+    <section id="top" class="section-shell paper-hero">
+      <p class="eyebrow">ICML-format manuscript · 8-page main text · 34-page complete PDF</p>
+      <h1>Geometry-aware<br><em>computational recovery.</em></h1>
+      <p class="paper-title">Flow-Aligned Distillation: Geometry-Aware Computational Recovery under Structural Compression</p>
+      <p class="lede">Which teacher computations can a compressed model recover within its remaining capacity? FAD connects structural FFN allocation, teacher-induced residual geometry and private low-rank correction in one budget-constrained recovery problem.</p>
+      <div class="hero-actions"><a class="button primary" href="paper/icml_final.pdf">Read the complete PDF ↗</a><a class="button secondary" href="paper/icml_final.pdf" download>Download manuscript ↓</a><a class="button secondary" href="https://github.com/hanklin9188/Flow-Aligned-Distillation">GitHub source ↗</a></div>
+      <figure class="paper-figure hero-diagram"><a href="assets/icml2027/figure1.pdf"><img src="assets/icml2027/figure1.png" alt="Author-drawn Teacher–Student FFN sharing architecture with structural allocation, frozen teacher geometry and computational recovery stages"></a><figcaption><strong>Figure 1 · One recovery problem, three stages.</strong> The author's architecture illustration connects shared banks, private adapters and frozen teacher coordinates. Red/blue paths are schematic update codes, not measured trajectories.</figcaption></figure>
     </section>
-
-    <section class="metric-strip" aria-label="Headline results">
-      <article><span class="metric-kicker">Best static</span><strong>85.66<small>%</small></strong><p>20% compression</p></article>
-      <article><span class="metric-kicker">25% FAD-AE</span><strong>84.94<small>%</small></strong><p>−0.10 pp vs static</p></article>
-      <article><span class="metric-kicker">Aggregate speed</span><strong>1.465<small>×</small></strong><p>vs merged teacher</p></article>
-      <article><span class="metric-kicker">Executed depth</span><strong>16.39<small>/28</small></strong><p>41.47% layer saving</p></article>
+    <section id="method" class="section-shell paper-section">
+      <div class="paper-heading"><span class="section-number">01 / Method</span><h2>Structure sets the mismatch.<br>Geometry defines its cost.</h2><p>Student inputs and private rank determine which part can be corrected.</p></div>
+      <div class="paper-stages"><article><span>01</span><h3>Structural allocation</h3><p>Functional replacement and restricted complete-link grouping allocate 28 logical layers to 19 FFN banks. The shared groups are layers 16–18 and 19–26, with 17 private layers.</p></article><article><span>02</span><h3>Teacher geometry</h3><p>Frozen residual-update PCA coordinates, layer-conditioned scales and normalized fixed reliability weights define local projected distortion. Projection rank is 256.</p></article><article><span>03</span><h3>Computational recovery</h3><p>Optimize shared banks, rank-128 private adapters and trainable FFN scalars with decision-token CE plus final-valid-token FAD supervision.</p></article></div>
+      <p class="paper-note">FAD concerns FFN residual updates. It does not learn a continuous-time velocity field, solve an ODE or perform generative Flow Matching. <a href="docs/METHOD.md">Read the method →</a></p>
     </section>
-
-    <section id="results" class="section-shell section-block">
-      <div class="section-heading reveal"><span class="section-number">02 / Results</span><h2>One model family,<br>four operating points.</h2><p>The selected seed‑44 checkpoints are the latest restricted-late runs. Switch budgets to inspect static and adaptive performance, prototype count and exit behavior.</p></div>
-      <div class="budget-dashboard reveal">
-        <div class="budget-tabs" role="tablist" aria-label="Compression budget"><button role="tab" data-budget="15">15%</button><button role="tab" data-budget="20">20%</button><button role="tab" data-budget="25" aria-selected="true">25%</button><button role="tab" data-budget="30">30%</button></div>
-        <div class="budget-grid">
-          <div class="budget-score"><span id="budget-label">25% compression</span><strong id="static-score">85.03%</strong><p>static macro accuracy</p><div class="score-delta"><span id="ae-score">84.94%</span> with adaptive exit</div></div>
-          <div class="budget-facts"><div><span>Unique FFNs</span><strong id="prototype-count">17 / 28</strong></div><div><span>Average exit</span><strong id="average-layer">16.39</strong></div><div><span>Own-full speedup</span><strong id="own-speedup">1.573×</strong></div><div><span>Accuracy Δ</span><strong id="accuracy-delta">−0.10 pp</strong></div></div>
-          <div class="exit-panel"><span class="mini-label">Exit distribution</span><div id="exit-bars" class="exit-bars" aria-label="Exit layer distribution"></div></div>
-        </div>
-      </div>
-      <div class="chart-card reveal"><div class="chart-copy"><span class="mini-label">Accuracy frontier</span><h3>FAD stays above the merged teacher across all four budgets.</h3><p>Latest selected static and adaptive checkpoints; macro-average over seven tasks.</p></div><div id="budget-chart" class="chart" role="img" aria-label="Static and adaptive FAD accuracy across four compression budgets"></div></div>
-      <div class="comparison-wrap reveal">
-        <div class="table-intro"><span class="mini-label">Reproduced comparison</span><h3>Against three structured-compression papers</h3></div>
-        <div class="table-scroll"><table><thead><tr><th>Method</th><th>15%</th><th>20%</th><th>25%</th><th>30%</th></tr></thead><tbody><tr><th>FLAP</th><td>70.59</td><td>68.00</td><td>63.89</td><td>57.87</td></tr><tr><th>Týr-the-Pruner</th><td>79.30</td><td>76.16</td><td>72.71</td><td>64.54</td></tr><tr><th>LLM-Streamline</th><td>81.29</td><td>81.82</td><td>81.25</td><td>81.12</td></tr><tr class="highlight"><th>FAD · latest</th><td>85.38</td><td>85.66</td><td>85.03</td><td>83.20</td></tr></tbody></table></div>
-        <p class="audit-note"><strong>Protocol audit:</strong> current FAD artifacts record <code>length_norm=none</code>; archived baseline wrappers defaulted to <code>avg</code> and did not persist the field. The repository preserves the reported results, while new public wrappers standardize future reruns to <code>none</code>.</p>
-      </div>
+    <section id="results" class="section-shell paper-section">
+      <div class="paper-heading"><span class="section-number">02 / Primary evidence</span><h2>Similar in-domain scores.<br>Different cross-task recovery.</h2><p>Six recovery objectives, one fixed Llama-3.2-3B allocation, three training seeds.</p></div>
+      <div class="paper-metrics"><article><strong>0.33 <small>pp</small></strong><span>Commonsense mean range</span></article><article><strong>18.01 <small>pp</small></strong><span>MMLU five-shot mean range</span></article><article><strong>+2.53 <small>pp</small></strong><span>FAD vs. strongest alternative, MMLU zero-shot</span></article><article><strong>+3.49 <small>pp</small></strong><span>FAD vs. strongest alternative, MMLU five-shot</span></article></div>
+      <figure class="paper-figure"><a href="assets/icml2027/objectives.pdf"><img src="assets/icml2027/objectives.png" alt="All six objective means with sample SDs and exact values; commonsense means cluster while MMLU means differ"></a><figcaption><strong>Figure 2 · Fixed K=19 objective study.</strong> Error bars are sample SDs over three seeds, not confidence intervals. FAD's commonsense mean is not the highest; no statistical-significance claim is made.</figcaption></figure>
+      <p>FAD's mean zero-/five-shot MMLU accuracy is <strong>47.55 ± 3.84% / 52.09 ± 1.96%</strong>, compared with projected isotropic matching's <strong>45.02 ± 0.72% / 48.60 ± 1.12%</strong>. Recovery-domain accuracy alone leaves cross-task behavior underdetermined.</p>
+      <div class="paper-heading secondary-heading"><h3>Allocation and geometry each matter.</h3><p>These interventions support design relevance; they do not measure a theoretical lower bound.</p></div>
+      <figure class="paper-figure"><a href="assets/icml2027/structural.pdf"><img src="assets/icml2027/structural.png" alt="Original functional replacement-cost field, a strip of logical-layer groups, and single-run policy accuracy at K=19"></a><figcaption><strong>Figure 3 · Allocation at fixed budget.</strong> Restricted-late sharing reaches 85.30% commonsense in the single-run control, versus 82.52% for random and 65.74% for adjacent grouping. This does not establish global optimality of the replacement surrogate.</figcaption></figure>
+      <figure class="paper-figure"><a href="assets/icml2027/geometry.pdf"><img src="assets/icml2027/geometry.png" alt="Categorical basis and precision ablations with paired zero-/five-shot markers and single-run evidence labels"></a><figcaption><strong>Figure 4 · Teacher-induced geometry.</strong> Seed-44 single-run interventions favor residual-update PCA and layer-conditioned scales among the tested settings. Their 51.97/54.10% values are distinct from the primary three-seed mean; connectors compare shots within each setting.</figcaption></figure>
+      <p><a class="text-link" href="docs/RESULTS.md">Full tables, stronger-compression failures and experiment-family distinctions →</a></p>
     </section>
-
-    <section id="method" class="method-section section-block"><div class="section-shell">
-      <div class="section-heading light reveal"><span class="section-number">03 / Method</span><h2>From redundant layers<br>to reusable functions.</h2></div>
-      <div class="method-grid"><article class="method-card reveal"><span>01</span><h3>Observe transport</h3><p>Hook the teacher's post-attention FFN residual update at the last prediction token. This local velocity is the behavior FAD preserves.</p></article><article class="method-card reveal"><span>02</span><h3>Build geometry</h3><p>Project transport into a shared velocity-PCA basis and estimate layer-wise teacher covariance. Low-variance directions receive stronger penalties.</p></article><article class="method-card reveal"><span>03</span><h3>Share by function</h3><p>A hard FFN-input gate plus held-out functional complete-link clustering selects a restricted late-layer sharing policy.</p></article><article class="method-card reveal"><span>04</span><h3>Recover & exit</h3><p>Train with decision CE + whitened point CORE. At inference, a four-feature controller chooses layers 16, 20, 24 or the full layer 28.</p></article></div>
-      <figure class="wide-figure reveal"><img src="assets/figures/information_energy_flow.png" alt="Teacher and student trajectories in the information-energy projection space"><figcaption>Information energy makes deviations comparable across teacher transport directions.</figcaption></figure>
-    </div></section>
-
-    <section id="deployment" class="section-shell section-block">
-      <div class="section-heading reveal"><span class="section-number">04 / Deployment</span><h2>Static portfolio.<br>Real GPU demo.</h2><p>GitHub Pages presents the research without a backend. The included inference service mounts licensed checkpoints on a CUDA host and compares the 25% adaptive student with its merged teacher.</p></div>
-      <div class="deploy-grid reveal"><div class="deploy-flow"><div class="node browser"><span>01</span><strong>Browser</strong><small>offline UI</small></div><i>→</i><div class="node server"><span>02</span><strong>Python service</strong><small>GPU lock + scorer</small></div><i>→</i><div class="node models"><span>03</span><strong>Two models</strong><small>student + teacher</small></div></div><div class="deploy-stats"><div><span>Paired questions</span><strong>19,149</strong></div><div><span>Student-only wins</span><strong>1,189</strong></div><div><span>Teacher-only wins</span><strong>836</strong></div><div><span>Student net advantage</span><strong>+353</strong></div></div></div>
-      <div class="runtime-callout reveal"><img src="assets/figures/runtime_pareto_25p.png" alt="Runtime Pareto plot for teacher, baselines, static FAD and FAD-AE"><div><span class="mini-label">Metric clarity</span><h3>1.465× aggregate, 1.388× task-wise geomean.</h3><p>Both values come from the same H100 batch‑1 job. The first divides total throughput; the second geometrically averages seven per-task speed ratios. The data card stores both.</p><a href="deployment/README.md">Read the deployment guide →</a></div></div>
+    <section id="theory" class="section-shell paper-section">
+      <div class="paper-heading"><span class="section-number">03 / Conditional theory</span><h2>More rank repairs a tail.<br>It can leave a floor.</h2><p>For fixed student inputs, bank outputs and geometry, the attainable error separates input accessibility from rank-limited correction.</p></div>
+      <div class="paper-theory"><article><h3>Joint structural recoverability</h3><p>Layers sharing one bank impose simultaneous constraints. Under explicit common-input assumptions, a joint certificate can reveal obstructions invisible to every pairwise fit. Actual bases, inputs, scalars and spectra matter.</p></article><article><h3>Conditional geometric capacity</h3><p>The optimum is inaccessible error plus an accessible spectral tail. Increasing private rank reduces only the tail. Neither result guarantees trained checkpoint loss or downstream accuracy.</p></article></div>
+      <figure class="paper-figure"><a href="assets/icml2027/synthetic_recoverability.pdf"><img src="assets/icml2027/synthetic_recoverability.png" alt="Explicitly synthetic Figure J.1: pair-specific exact fits versus positive attained joint optima, potential dimensional deficits 128/768 and a fixed accessibility floor 5"></a><figcaption><strong>Figure J.1 · Synthetic numerical illustrations only.</strong> CPU matrices reproduce the existing sharp family and conditional theorem. Joint optima 1 and 6 concern small synthetic examples. Deficits 128 and 768 are possible dimensions at r=256 and private rank 128, not measured LLM losses. Independent exact-rational checks verify every construction.</figcaption></figure>
+      <p class="paper-note"><strong>Conditional scope.</strong> No figure establishes an active structural bound in an actual checkpoint. A zero dimensional deficit or vanishing spectral tail does not itself certify complete recovery. <a href="paper/ICML2027_synthetic_recoverability.zip">Download CPU code, exact outputs and vector figure ↓</a></p>
     </section>
-
-    <section class="gallery-section section-block"><div class="section-shell"><div class="section-heading reveal"><span class="section-number">05 / Visual evidence</span><h2>The research,<br>made inspectable.</h2></div><div class="gallery"><figure class="gallery-main reveal"><img src="assets/figures/adaptive_exit.png" alt="Adaptive exit architecture"><figcaption><strong>Adaptive exit</strong><span>calibrated depth allocation</span></figcaption></figure><figure class="reveal"><img src="assets/figures/budget_curve_3b.png" alt="Compression budget curve for FAD and baselines"><figcaption><strong>Budget curve</strong><span>accuracy vs compression</span></figcaption></figure><figure class="reveal"><img src="assets/figures/teacher_scale_inv_std_heatmap.png" alt="Teacher inverse standard deviation heatmap"><figcaption><strong>Teacher metric</strong><span>directional precision</span></figcaption></figure><figure class="reveal"><img src="assets/figures/adaptive_exit_layer_distribution_overall.png" alt="Overall adaptive exit layer distribution"><figcaption><strong>Exit behavior</strong><span>where compute stops</span></figcaption></figure></div></div></section>
-
-    <section id="reproduce" class="reproduce-section section-block"><div class="section-shell reproduce-grid">
-      <div class="section-heading light reveal"><span class="section-number">06 / Reproduce</span><h2>Every number has<br>a path back to code.</h2><p>Raw evaluator artifacts, compact CSVs, controller JSON, baseline adapters, exact pipeline snapshots and portable Slurm wrappers live together.</p></div>
-      <div class="code-window reveal"><div class="code-title"><span></span><span></span><span></span><small>terminal</small></div><pre><code><span>$</span> export FAD_WORKSPACE_ROOT=/scratch/fad
-<span>$</span> export FAD_TEACHER_CKPT=/models/teacher
-<span>$</span> export FAD_CANONICAL_ROOT=/artifacts/atlas
-<span>$</span> bash reproduction/fad/scripts/run_all_budgets.sh
-
-<span>$</span> export FAD_DEPLOY_BUNDLE=/artifacts/25pct/deploy_bundle.pt
-<span>$</span> bash reproduction/fad/scripts/run_adaptive_exit_budget.sh 25</code></pre></div>
-      <div class="resource-links reveal"><a href="docs/RESULTS.md"><span>Results &amp; provenance</span><b>→</b></a><a href="reproduction/README.md"><span>Reproduction guide</span><b>→</b></a><a href="docs/FILE_GUIDE.md"><span>File-by-file map</span><b>→</b></a><a href="data/processed/static_budget_results.csv"><span>Download result CSV</span><b>↓</b></a></div>
-    </div></section>
+    <section id="scope" class="section-shell paper-section scope-panel">
+      <div class="paper-heading"><span class="section-number">04 / Scope</span><h2>Recovery has a precise target.</h2></div>
+      <p>Local projected FFN recovery, downstream task accuracy and full-sequence autoregressive likelihood are different outcomes. Task-oriented recovery does not guarantee language-modeling preservation; substantial likelihood degradation is observed. Appendix E retains all C4/WikiText-2, replay and auxiliary-KL results, including unfavorable findings. Replay is preliminary trade-off evidence.</p>
+      <p>Stronger compression removes FAD's primary MMLU advantage in some tested settings. Reduced parameter storage alone does not establish inference acceleration. <a href="paper/icml_final.pdf#page=8">Read the paper's limitations</a> or <a href="LIMITATIONS.md">the scope guide</a>.</p>
+    </section>
+    <section id="reproduce" class="section-shell paper-section">
+      <div class="paper-heading"><span class="section-number">05 / Paper and code</span><h2>Inspect the figures.<br>Reproduce the calculations.</h2><p>Current manuscript evidence and explicitly synthetic theory examples have separate, documented sources.</p></div>
+      <div class="paper-downloads"><a href="paper/icml_final.pdf"><strong>Complete manuscript</strong><span>PDF · 8 main pages / 34 total</span></a><a href="paper/ICML2027_FAD_sources.zip"><strong>Compilable sources</strong><span>LaTeX and editable figure code</span></a><a href="supplementary_code.zip"><strong>Supplementary code</strong><span>Original research logic preserved</span></a><a href="paper/ICML2027_synthetic_recoverability.zip"><strong>Synthetic illustration</strong><span>CPU code and exact outputs</span></a></div>
+      <pre class="paper-code"><code>cd supplementary_code
+python scripts/verify_manuscript_alignment.py
+python scripts/verify_package.py
+python scripts/verify_data.py
+python scripts/summarize_manuscript.py</code></pre>
+      <p>These commands check integrity, source correspondence and archived arithmetic without running models. <a href="REPRODUCIBILITY.md">Reproduction guide</a> · <a href="paper/manifest.json">Manuscript hashes</a> · <a href="docs/FILE_GUIDE.md">File map</a></p>
+      <details class="paper-archive"><summary>Earlier static-budget and optional adaptive-exit artifacts</summary><p>Original results and source code remain in their own <a href="docs/ARCHIVED_RESULTS.md">archive results page</a> and <a href="deployment/README.md">deployment guide</a>. The archived 85.66% static-budget score, primary seed-44 result 85.30% and primary three-seed mean 84.84% belong to different records. Runtime figures are not evidence for the local recoverability theorems.</p></details>
+    </section>
   </main>
-  <footer><div><span class="brand-mark">F</span><p>Flow-Aligned Distillation<br><small>Research portfolio by Hank Lin</small></p></div><div><a href="https://github.com/hanklin9188">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
+  <footer><div><span class="brand-mark">F</span><p>Flow-Aligned Distillation<br><small>Geometry-aware computational recovery under structural compression</small></p></div><div><a href="https://github.com/hanklin9188/Flow-Aligned-Distillation">GitHub ↗</a> · <a href="#top">Back to top ↑</a></div></footer>
   <script src="app.js"></script>
 </body>
 </html>

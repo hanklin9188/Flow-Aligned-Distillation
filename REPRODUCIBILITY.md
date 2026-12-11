@@ -1,5 +1,16 @@
 # Reproducibility
 
+## Current manuscript and synthetic illustration
+
+The [current PDF](paper/icml_final.pdf), [compilable sources](paper/ICML2027_FAD_sources.zip), [manuscript-aligned supplementary archive](supplementary_code.zip) and [standalone synthetic package](paper/ICML2027_synthetic_recoverability.zip) are the entry points for the current paper. `paper/manifest.json` records their hashes.
+
+From `supplementary_code/`, run its four scripts: `verify_manuscript_alignment.py`, `verify_package.py`, `verify_data.py` and `summarize_manuscript.py`. These check the original 149 protected files, 53 source markers, current excerpts, archive integrity and arithmetic without running models.
+
+For Figure J.1, extract the standalone package and run `python scripts/synthetic_recoverability.py` followed by `python scripts/verify_synthetic_recoverability.py`. It needs NumPy, Matplotlib and LaTeX. The separate verifier uses exact rational arithmetic and does not import the generator. No historical/model data is used. Generate figures in a working copy after archive-integrity checks, since generated files are new outputs.
+
+The remaining tiers below concern the separately preserved original static-budget/deployment artifact. They do not replace the current primary-study evidence or establish a theorem bound in an actual checkpoint.
+
+
 This document defines what can be verified from a clean checkout, what requires external assets, and what evidence is allowed to support a public claim.
 
 ## 1. Verification tiers

@@ -1,12 +1,26 @@
 # File guide
 
+## Current paper first
+
+| Path | Purpose |
+|---|---|
+| `paper/icml_final.pdf` | Current complete manuscript, eight main pages and 34 total pages |
+| `paper/ICML2027_FAD_sources.zip` | Anonymous compilable manuscript and editable figure source |
+| `paper/ICML2027_synthetic_recoverability.zip` | One synthetic theory figure, CPU code and independent exact outputs |
+| `assets/icml2027/` | Current architecture, empirical figures and explicitly synthetic Figure J.1 |
+| `supplementary_code/` | Current manuscript-aligned archive, 53 correspondences and 149 original-file checks |
+| `docs/RESULTS.md` | Current primary means/SDs, controls and evidence boundaries |
+| `docs/ARCHIVED_RESULTS.md` | Earlier portfolio static-budget/runtime/deployment tables, unchanged |
+
+
+
 ## Portfolio website
 
 | Path | Purpose |
 |---|---|
 | `index.html` | Single-page research narrative and accessible semantic structure. |
 | `styles.css` | Responsive visual system, theme, cards, charts, and gallery. |
-| `app.js` | Budget selector, exit distribution, SVG result chart, theme, and reveal behavior. |
+| `app.js` | Theme and anchor navigation for the current paper narrative. |
 | `assets/figures/` | Web-optimized PNG previews generated from the supplied paper figures. |
 | `assets/paper/` | Original supplied PDF/PNG figures plus the manuscript and bibliography snapshot. |
 

@@ -50,7 +50,7 @@ These interventions change the map from structural mismatch to $Y$, while retain
 
 Holding residual-update PCA coordinates fixed, isotropic, global, shrinkage, and layer-conditioned metrics yield MMLU-5 of $47.58$, $51.83$, $52.66$, and $54.10\%$ (Figure~\ref{fig:geometry}, right). These interventions support the empirical relevance of the geometry that defines $Y$; they do not measure the accessibility term or singular-value tail in Eq.~\eqref{eq:unified-capacity}. They do not test bank-ordering reversal or establish a universally optimal metric.
 
-On held-out PIQA, residual-update PCA captures $45.20\%$ of teacher FFN-update variation versus $8.25\%$ for a random subspace. The corresponding values are $20.83/8.30\%$ on WikiText-2 and $20.42/8.30\%$ on C4. This is statistical structure with distribution dependence, not a measure of semantic importance. Projection-rank and calibration controls are in Appendix~\ref{app:geometry}.
+On held-out PIQA, residual-update PCA captures $45.20\%$ of teacher FFN-update variation versus $8.25\%$ for a random subspace. This measures statistical structure, not semantic importance. Cross-distribution geometry, projection-rank, and calibration controls appear in Appendix~\ref{app:geometry}.
 
 \subsection{RQ4: Which Discrepancies Are Prioritized?}
 Held-out PIQA diagnostics distinguish raw error from teacher-relative fidelity (Appendix~\ref{app:geometry}, Table~\ref{tab:transport}). Hidden-state MSE has lower state and ambient-update errors, whereas FAD has lower standardized error, higher cosine, and a norm ratio nearer one. These observations characterize priorities, without identifying a causal mediator of MMLU improvement.
@@ -60,8 +60,6 @@ Held-out PIQA diagnostics distinguish raw error from teacher-relative fidelity (
 The nested-partition study uses fixed geometry and $K=22,19,17,15$ and reductions $13.95$, $20.93$, $25.58$, $30.23\%$. Observed FAD loss rises from about $0.104$ to $0.176$ (Appendix~\ref{app:capacity}). The trend is consistent with the ordering of nested feasible classes, while the theorem neither predicts the optimizer's checkpoints nor requires trained FAD components to be monotone under a combined CE--FAD objective.
 
 A separate objective stress test demonstrates a capability boundary. At $K=17$, FAD reaches $78.69\%$ commonsense but $31.95\%$ MMLU-5, below logit KL's $39.02\%$. At $K=15$, the corresponding MMLU-5 scores are $28.44\%$ and $31.49\%$. FAD has the highest commonsense score in both blocks but loses its primary MMLU advantage. These checkpoints are distinct from the nominal $25\%$ external comparison and fixed-geometry nested study.
-
-Generic-language likelihood degrades substantially: C4 NLL is $2.760$ for the dense teacher and $14.011$ for FAD. Existing replay mitigates this degradation with a small MMLU reduction; Appendix~\ref{app:scope} retains all likelihood, replay, and auxiliary-KL results.  
 
 \subsection{RQ6: How Does the Framework Compare?}
 \begin{table}[t]

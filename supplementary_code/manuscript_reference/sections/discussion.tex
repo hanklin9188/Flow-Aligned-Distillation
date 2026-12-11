@@ -1,0 +1,8 @@
+\FloatBarrier
+\section{Limitations and Conclusion}
+\label{sec:discussion}
+The controlled evidence concerns one primary shared-FFN configuration with three training seeds; most component results are single-run, with external comparisons at a second scale. The structural certificate assumes common inputs; the conditional theorem fixes inputs and bank outputs; sequence-state bounds retain student-dependent remainders. The MMLU advantage fails in some stronger-compression settings. Reduced parameter storage does not establish inference acceleration.
+
+Task-oriented computational recovery does not guarantee full-sequence language-modeling preservation: substantial likelihood degradation is observed. Decision-token CE and final-valid-token projected residual alignment do not directly constrain likelihood at all sequence positions. Appendix~\ref{app:scope} reports the complete C4/WikiText-2 likelihood, replay, and auxiliary-KL results; replay provides preliminary trade-off evidence, not complete recovery.
+
+Budget-constrained computational recovery links structural allocation, teacher-induced residual geometry, input accessibility, and low-rank correction. The joint certificate and attainable decomposition characterize local recoverability under explicit assumptions; assignment, geometry, and multi-seed task comparisons assess its relevance within the tested budgets.

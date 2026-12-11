@@ -44,11 +44,11 @@
     },
     {
       "path": "manuscript_reference/sections/experiments.tex",
-      "sha256": "9307c15d325263be593f6fd0c4e79209736642ca7a5b9ca26c76d018de701c2c"
+      "sha256": "1523a8d53d22ebf47a62708ed56ee2898869b1e681f83b30416d0c770fd48741"
     },
     {
       "path": "manuscript_reference/sections/theory.tex",
-      "sha256": "ce007a080188885386a615896ace7bb80ba6bf7971e570df87afca19e968ed67"
+      "sha256": "2175dd2be36286b7e342c186d55f58212416c5e537a4ce0696c0898ff2305e23"
     },
     {
       "path": "manuscript_reference/appendix/a_implementation.tex",
@@ -68,7 +68,7 @@
     },
     {
       "path": "manuscript_reference/appendix/e_scope.tex",
-      "sha256": "0748e9db53f7534d966ad35ed7ffbd53f53bd13ba094e105654fd30d5bdf5994"
+      "sha256": "2dd3310cfab5ce48208cd8a0aecb3bedb6fd4efba28198a34da0a2bf55e4ea96"
     },
     {
       "path": "manuscript_reference/appendix/f_structure.tex",
@@ -105,9 +105,22 @@
     {
       "path": "manuscript_reference/data/terminology_correspondence.json",
       "sha256": "357f5e42d35785afa80640f6011d34ab9d0479aee40cb799523d45ef42e65b84"
+    },
+    {
+      "path": "manuscript_reference/sections/abstract.tex",
+      "sha256": "8710b5a83133e75665435b433321edf5110db0e39bc15687d2c1dfa4baae0de6"
+    },
+    {
+      "path": "manuscript_reference/sections/introduction.tex",
+      "sha256": "291f37924f041059107046024a359ef9bddaa2c53577ee8cadbcaac59cde32c3"
+    },
+    {
+      "path": "manuscript_reference/sections/discussion.tex",
+      "sha256": "ffdf5afc39a49e739cdc850380e0d73f100e05c862276c752069a1f9f7410cb9"
     }
   ],
   "protected_files": 149,
   "original_execution_files_changed": false,
-  "new_training_inference_calibration_or_benchmarks": false
+  "new_training_inference_calibration_or_benchmarks": false,
+  "scientific_scope": "Local projected FFN recoverability, empirical downstream task recovery, and full-sequence autoregressive likelihood are separate outcomes. Appendix E retains every existing likelihood/replay/KL table; main-text disclosure appears once in Limitations."
 }

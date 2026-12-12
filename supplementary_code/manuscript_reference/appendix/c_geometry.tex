@@ -70,7 +70,7 @@ The geometry analysis gives approximate diagonal teacher scales from approximate
 \end{figure}
 
 \subsection{Full computational diagnostics}
-For paired held-out examples, we compare final-state discrepancy, ambient FFN-update discrepancy, teacher-standardized discrepancy, cosine alignment, and update norm ratio. Aggregate values appear in Table~\ref{tab:transport}. Lower raw state and local update errors favor hidden-state matching; lower standardized error and higher cosine favor FAD. Norm-ratio closeness to one concerns relative magnitude. The plots visualize the aggregate diagnostics; remaining archive requirements are consolidated in Appendix~\ref{sec:archive}.
+For paired held-out examples, we compare final-state discrepancy, ambient FFN-update discrepancy, teacher-standardized discrepancy, cosine alignment, and update norm ratio. Aggregate values appear in Table~\ref{tab:transport}. Lower raw state and local update errors favor hidden-state matching; lower standardized error and higher cosine favor FAD. Norm-ratio closeness to one concerns relative magnitude. The plots visualize the aggregate diagnostics; the accompanying implementation and verification guide appears in Appendix~\ref{sec:archive}.
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/diagnostics_full.pdf}
 \caption{Held-out PIQA diagnostics across all six seed-44 objectives: (a) teacher-standardized error; (b) FFN-update cosine; (c) update norm ratio, with a reference at one. Original plotted heights and scales are retained. The numerical subset is in Table~\ref{tab:transport}; raw state and ambient update errors favor hidden-state MSE, so no universal fidelity ordering is inferred.}

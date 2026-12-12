@@ -95,3 +95,7 @@ Run `python scripts/verify_manuscript_alignment.py`, `python scripts/verify_data
 `provenance/EXECUTION_PRESERVATION.json` records the pre-revision hashes of every original execution file and retained numerical artifact. `IMPLEMENTATION_ALIGNMENT.json` records source markers and line locations. `MANUSCRIPT_ALIGNMENT_REVIEW.json` records current reference-text hashes. Original code, launchers, configuration values, seed forwarding and numerical results are preserved byte for byte.
 
 See [reproduction inputs](REPRODUCTION_INPUTS.md), [terminology](TERMINOLOGY.md), and [result families](RESULTS_AND_PROVENANCE.md).
+
+## Editorial parameter clarification
+
+The manuscript now gives a numerical configuration summary in A.1 and a notation index in A.7. The `all_shared_layers` mask selects the eleven primary zero-based layers 16-26. See [PARAMETER_GUIDE.md](PARAMETER_GUIDE.md). No executable or configuration has changed.

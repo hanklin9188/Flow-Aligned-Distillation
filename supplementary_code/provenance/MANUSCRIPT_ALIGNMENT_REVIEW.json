@@ -40,19 +40,19 @@
   "reference_files": [
     {
       "path": "manuscript_reference/sections/method.tex",
-      "sha256": "c6aa2d980878aef6b34f023fa931f638271eb7032adc1c8eff8bc22a994c0278"
+      "sha256": "22238fe80a24d052c88311e226090a0e3d465b09a2902ab07242783b4b9b936f"
     },
     {
       "path": "manuscript_reference/sections/experiments.tex",
-      "sha256": "a3cb717d1d3f404d95a75642845460542a25a9715cfd819ce25534d12658b83b"
+      "sha256": "a41bf3caf1d0b15c8f42a5aae958546c02b50f1ec33729c0169d1b35156b2305"
     },
     {
       "path": "manuscript_reference/sections/theory.tex",
-      "sha256": "b1364dcce95f5823d85510f5f0af4859476dddfa02e50c78c9c92c940e9fdc89"
+      "sha256": "adfb5cbc5976d5103bd6daf947a5e9e0859dcc39b76458d4b923518e9ba3477f"
     },
     {
       "path": "manuscript_reference/appendix/a_implementation.tex",
-      "sha256": "e5d986eeedc6316e454bca73846c2bff9a5324714533da5039e5bcc4f08b1a78"
+      "sha256": "3926996e4fdd2c1ba9d2d54cde83bb84d2f2e212a5d9670ab798f7e97eba49d2"
     },
     {
       "path": "manuscript_reference/appendix/b_results.tex",
@@ -60,15 +60,15 @@
     },
     {
       "path": "manuscript_reference/appendix/c_geometry.tex",
-      "sha256": "ffabba1f62a59fffa32713be6c0e9f1403ef7daefc6922f6f8e4ce14f467f62b"
+      "sha256": "91d4288d043cfdc12d893d3882a98aef78ab95906d29092c41d5c1d8f99f985c"
     },
     {
       "path": "manuscript_reference/appendix/d_capacity.tex",
-      "sha256": "db5617e947eb549ab6111702d8ebd9f3520ee90825a9a01639d9208624af9b95"
+      "sha256": "1c7053452a03a18fc37f44de3288506b7e895519afd1d3a7ecca8775f5d627d0"
     },
     {
       "path": "manuscript_reference/appendix/e_scope.tex",
-      "sha256": "139976ad181ed6c3f9f268e9c482977e261132b5b9c32e0ba95b843e55ea8c94"
+      "sha256": "93285016fc581ac49f74cb4d827afb88382cd05ba0fee0ebbfcaccf6f130c813"
     },
     {
       "path": "manuscript_reference/appendix/f_structure.tex",
@@ -76,15 +76,15 @@
     },
     {
       "path": "manuscript_reference/appendix/h_proofs.tex",
-      "sha256": "076a7fefc1d228efb5ce426bad54993d080b75396a46a4ac21ae3473685c9cc1"
+      "sha256": "af893c2f1f83912d416520e1b14509ff1450fbdc070fadc128a8c5dd013baa35"
     },
     {
       "path": "manuscript_reference/appendix/i_stability.tex",
-      "sha256": "61dde296895406ea306ff3435112323851868edc65c5595f3dd0d63a3b17395f"
+      "sha256": "4800398713a6d7e4f8cb697706651df1c42fbcb49047c5b632ddf49bb945293f"
     },
     {
       "path": "manuscript_reference/appendix/j_structural.tex",
-      "sha256": "9c2c065b52201cf92c2a03728e63b99c3bd2498b17b96a64b146c281522a2b29"
+      "sha256": "375877ac0c4521ae0c291922eb8a5d8c9cde8d44789a47548537a626012a3a64"
     },
     {
       "path": "manuscript_reference/appendix/k_tradeoff.tex",
@@ -108,15 +108,15 @@
     },
     {
       "path": "manuscript_reference/sections/abstract.tex",
-      "sha256": "8710b5a83133e75665435b433321edf5110db0e39bc15687d2c1dfa4baae0de6"
+      "sha256": "c6dc00cbe17f8943f8c3e1aa8811389f2b4b76e6bc5168cc5b2a8d4d346bcbf8"
     },
     {
       "path": "manuscript_reference/sections/introduction.tex",
-      "sha256": "291f37924f041059107046024a359ef9bddaa2c53577ee8cadbcaac59cde32c3"
+      "sha256": "c5ebe66d92cad33738c161be8b399d916367d051404100cda0975187809894db"
     },
     {
       "path": "manuscript_reference/sections/discussion.tex",
-      "sha256": "ffdf5afc39a49e739cdc850380e0d73f100e05c862276c752069a1f9f7410cb9"
+      "sha256": "0295ef19212c6921edcd16009bbab38d72307c931b2fd4da5174a879ca856a5d"
     }
   ],
   "protected_files": 149,
@@ -124,5 +124,11 @@
   "new_training_inference_calibration_or_benchmarks": false,
   "scientific_scope": "Local projected FFN recoverability, empirical downstream task recovery, and full-sequence autoregressive likelihood are separate outcomes. Appendix E retains every existing likelihood/replay/KL table; main-text disclosure appears once in Limitations.",
   "figure_revision": "Publication-only A/B/C plot design, selected B/C/B, with all original numerical results and research execution unchanged.",
-  "synthetic_illustration": "One Appendix J illustration of existing theory; independent exact-rational verification; no empirical/historical data input."
+  "synthetic_illustration": "One Appendix J illustration of existing theory; independent exact-rational verification; no empirical/historical data input.",
+  "editorial_parameter_review": {
+    "date": "2026-12-12",
+    "notation_index": "Appendix A.7 / Table A.3",
+    "supervised_layers": "all_shared_layers; primary zero-based 16-26",
+    "logic_or_results_changed": false
+  }
 }

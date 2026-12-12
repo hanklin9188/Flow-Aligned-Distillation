@@ -38,7 +38,7 @@ $K$ & \textbf{Reduction} & \textbf{Objective} & \textbf{Common.}
 \subsection{Nested structural restriction at fixed geometry}
 We study a separate refinement sequence with fixed teacher geometry. Figure~\ref{fig:nested} is re-created from its vector data paths. Axis ticks and path coordinates are recorded in \texttt{nested\_vector\_extraction.json}. Approximate plotted losses are 0.104, 0.125, 0.144, and 0.176; approximate commonsense scores are 85.38, 85.30, 85.03, and 83.20 for $K=22,19,17,15$. These precision-limited figure values are not promoted to raw evaluation outputs. No missing point was interpolated and no theoretical curve was fitted.
 
-The different D.1 and D.2 accuracies remain explicitly separated. These families are analyzed separately. The nested-class theorem concerns class inclusion at fixed geometry and the same adapter family; a monotone series of checkpoint losses does not prove the optimizer attained the global optima. A minimizer of CE plus FAD may also trade its FAD component against task loss.
+The D.1 and D.2 accuracies belong to separate experiment families. The nested-class theorem concerns class inclusion at fixed geometry and the same adapter family; a monotone series of checkpoint losses does not prove the optimizer attained the global optima. A minimizer of CE plus FAD may also trade its FAD component against task loss.
 
 \begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{figures/nested.pdf}
 \caption{Separate nested-partition family. Points are approximately recovered from vector paths and ticks, without interpolation. Reductions are nominal; approximate graphical values are distinguished from raw checkpoint measurements.}\label{fig:nested}\end{figure}

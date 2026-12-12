@@ -38,7 +38,7 @@ def main():
         for p in (ROOT / "supplementary_code").rglob("*"):
             if p.is_file():
                 assert z.read("supplementary_code/" + p.relative_to(ROOT / "supplementary_code").as_posix()) == p.read_bytes()
-    assert manifest["main_pages"] == 8 and manifest["total_pages"] == 34
+    assert manifest["main_pages"] == 8 and manifest["total_pages"] == 35
     print("[ok] Published PDF SHA-256, source and synthetic archive checksums")
     print("[ok] Five vector figures and current manuscript excerpts match the source archive")
     print("[ok] Supplementary ZIP matches the published directory byte for byte")

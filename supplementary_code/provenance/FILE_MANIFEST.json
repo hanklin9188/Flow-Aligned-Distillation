@@ -931,11 +931,19 @@
     },
     {
       "path": "docs/MANUSCRIPT_ALIGNMENT.md",
-      "size": 8199,
-      "sha256": "d9801c6682ecf1178ff1de524cf04a88a498949dee067966f964e3f803ba54c4",
+      "size": 8508,
+      "sha256": "f8ce27043aeab85f2446c8e7b116f6f78ca6ded4273da33cd48a61d6b0fd914e",
       "category": "reconstructed_documentation",
       "source": null,
       "note": ""
+    },
+    {
+      "category": "editorial_parameter_documentation",
+      "source": "current manuscript and unchanged implementation",
+      "note": "Definitions only; no execution logic or numerical result changed.",
+      "path": "docs/PARAMETER_GUIDE.md",
+      "size": 2941,
+      "sha256": "453f01b591fe025b161afd88e6ed6769b5bc43211358ed5bdef45effea34c74c"
     },
     {
       "path": "docs/REPRODUCE.md",
@@ -979,8 +987,8 @@
     },
     {
       "path": "manuscript_reference/appendix/a_implementation.tex",
-      "size": 8487,
-      "sha256": "e5d986eeedc6316e454bca73846c2bff9a5324714533da5039e5bcc4f08b1a78",
+      "size": 14018,
+      "sha256": "3926996e4fdd2c1ba9d2d54cde83bb84d2f2e212a5d9670ab798f7e97eba49d2",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/a_implementation.tex",
       "note": "Byte-identical current manuscript reference excerpt."
@@ -995,24 +1003,24 @@
     },
     {
       "path": "manuscript_reference/appendix/c_geometry.tex",
-      "size": 7740,
-      "sha256": "ffabba1f62a59fffa32713be6c0e9f1403ef7daefc6922f6f8e4ce14f467f62b",
+      "size": 7755,
+      "sha256": "91d4288d043cfdc12d893d3882a98aef78ab95906d29092c41d5c1d8f99f985c",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/c_geometry.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/d_capacity.tex",
-      "size": 3118,
-      "sha256": "db5617e947eb549ab6111702d8ebd9f3520ee90825a9a01639d9208624af9b95",
+      "size": 3079,
+      "sha256": "1c7053452a03a18fc37f44de3288506b7e895519afd1d3a7ecca8775f5d627d0",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/d_capacity.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/e_scope.tex",
-      "size": 7099,
-      "sha256": "139976ad181ed6c3f9f268e9c482977e261132b5b9c32e0ba95b843e55ea8c94",
+      "size": 7232,
+      "sha256": "93285016fc581ac49f74cb4d827afb88382cd05ba0fee0ebbfcaccf6f130c813",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/e_scope.tex",
       "note": "Byte-identical current manuscript reference excerpt."
@@ -1027,24 +1035,24 @@
     },
     {
       "path": "manuscript_reference/appendix/h_proofs.tex",
-      "size": 9391,
-      "sha256": "076a7fefc1d228efb5ce426bad54993d080b75396a46a4ac21ae3473685c9cc1",
+      "size": 9489,
+      "sha256": "af893c2f1f83912d416520e1b14509ff1450fbdc070fadc128a8c5dd013baa35",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/h_proofs.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/i_stability.tex",
-      "size": 9172,
-      "sha256": "61dde296895406ea306ff3435112323851868edc65c5595f3dd0d63a3b17395f",
+      "size": 9365,
+      "sha256": "4800398713a6d7e4f8cb697706651df1c42fbcb49047c5b632ddf49bb945293f",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/i_stability.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/j_structural.tex",
-      "size": 24342,
-      "sha256": "9c2c065b52201cf92c2a03728e63b99c3bd2498b17b96a64b146c281522a2b29",
+      "size": 24485,
+      "sha256": "375877ac0c4521ae0c291922eb8a5d8c9cde8d44789a47548537a626012a3a64",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/j_structural.tex",
       "note": "Byte-identical current manuscript reference excerpt."
@@ -1363,48 +1371,48 @@
     },
     {
       "path": "manuscript_reference/sections/abstract.tex",
-      "size": 1206,
-      "sha256": "8710b5a83133e75665435b433321edf5110db0e39bc15687d2c1dfa4baae0de6",
+      "size": 1215,
+      "sha256": "c6dc00cbe17f8943f8c3e1aa8811389f2b4b76e6bc5168cc5b2a8d4d346bcbf8",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/abstract.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/sections/discussion.tex",
-      "size": 1389,
-      "sha256": "ffdf5afc39a49e739cdc850380e0d73f100e05c862276c752069a1f9f7410cb9",
+      "size": 1425,
+      "sha256": "0295ef19212c6921edcd16009bbab38d72307c931b2fd4da5174a879ca856a5d",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/discussion.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/sections/experiments.tex",
-      "size": 8304,
-      "sha256": "a3cb717d1d3f404d95a75642845460542a25a9715cfd819ce25534d12658b83b",
+      "size": 8073,
+      "sha256": "a41bf3caf1d0b15c8f42a5aae958546c02b50f1ec33729c0169d1b35156b2305",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/experiments.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/sections/introduction.tex",
-      "size": 3944,
-      "sha256": "291f37924f041059107046024a359ef9bddaa2c53577ee8cadbcaac59cde32c3",
+      "size": 3766,
+      "sha256": "c5ebe66d92cad33738c161be8b399d916367d051404100cda0975187809894db",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/introduction.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/sections/method.tex",
-      "size": 8462,
-      "sha256": "c6aa2d980878aef6b34f023fa931f638271eb7032adc1c8eff8bc22a994c0278",
+      "size": 8566,
+      "sha256": "22238fe80a24d052c88311e226090a0e3d465b09a2902ab07242783b4b9b936f",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/method.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/sections/theory.tex",
-      "size": 10243,
-      "sha256": "b1364dcce95f5823d85510f5f0af4859476dddfa02e50c78c9c92c940e9fdc89",
+      "size": 10596,
+      "sha256": "adfb5cbc5976d5103bd6daf947a5e9e0859dcc39b76458d4b923518e9ba3477f",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/theory.tex",
       "note": "Byte-identical current manuscript reference excerpt."
@@ -1451,8 +1459,8 @@
     },
     {
       "path": "provenance/MANUSCRIPT_ALIGNMENT_REVIEW.json",
-      "size": 5772,
-      "sha256": "5b5ce266dace07e553a20c52a3995e9c3451079a6266212792c0cbd6b67ab544",
+      "size": 6003,
+      "sha256": "84cb27fd5875fc92a89283da192a58c10ae0a84a3a9aef1018a4b2fd6352b7d2",
       "category": "reconstructed_static_alignment_record",
       "source": "editorial manuscript/source alignment",
       "note": "Current manuscript correspondence; no research execution change."
@@ -1475,8 +1483,8 @@
     },
     {
       "path": "README.md",
-      "size": 8793,
-      "sha256": "8339e2f72f11500fe384c71752087c07b7a96e3f2ae6b777bb145fe75a26604d",
+      "size": 8956,
+      "sha256": "00fc4ca771c468466ee83a3ba1a33ca7607b798968b9686261ef20303962bfb0",
       "category": "reconstructed_documentation",
       "source": null,
       "note": ""

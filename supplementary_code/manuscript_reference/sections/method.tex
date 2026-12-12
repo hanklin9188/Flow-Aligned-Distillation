@@ -4,7 +4,7 @@ Allocation restricts the student computation class, teacher geometry defines its
 
 
 \subsection{Allocation Defines the Feasible Recovery Class}
-Let $L$ be the number of transformer layers and $D$ the hidden width. The teacher has independent FFNs, while the student stores $K$ FFN banks with assignment $g:[L]\to[K]$. For normalized post-attention input $\xi_S^{(\ell)}$, its FFN residual update is
+Let $L$ be the layer count, $D$ the hidden width, and $[n]=\{1,\ldots,n\}$. The teacher has independent FFNs, while the student stores $K$ FFN banks with assignment $g:[L]\to[K]$. For normalized post-attention input $\xi_S^{(\ell)}$, its FFN residual update is
 \begin{equation}
 v_S^{(\ell)}=s_\ell F(\xi_S^{(\ell)};W^{g(\ell)})+U^{(\ell)}V^{(\ell)}\xi_S^{(\ell)},
 \label{eq:student}
@@ -19,7 +19,7 @@ C(K,\rho)&=1-P(K,\rho)/P_T.
 \end{split}
 \label{eq:budget}
 \end{equation}
-Here $P_{\mathrm{fixed}}$ includes stored frozen parameters, with tied tensors counted once. We identify the primary architecture by $K=19$; $20.93\%$ denotes the nominal parameter budget. Appendix~\ref{app:implementation} gives adapter/scalar-inclusive accounting.
+Here $P_T$ is the teacher parameter count, $P_{\FFN}$ the count per bank, and $P_{\mathrm{fixed}}$ the frozen stored count; tied tensors count once. The primary setting uses $K=19$ and nominal reduction $20.93\%$ (Appendix~\ref{app:implementation}).
 
 The recovery problem is
 \begin{equation}
@@ -27,7 +27,7 @@ The recovery problem is
 \cL_{\CE}(\theta)+\lambda_{\FAD}\cL_{\FAD}(\theta).
 \label{eq:recovery}
 \end{equation}
-Assignment and geometry are fixed offline before recovery. With local inputs and scaled banks fixed, $T-F_g$ is the target of private correction analyzed in Section~\ref{sec:theory}.
+Here $\theta$ contains trainable banks, factors, and scalars; $\Theta_{\mathrm{shared}}$ is their feasible class, $b$ the parameter-count budget, and $\cL_{\CE}$ decision-token cross-entropy. We set $\lambda_{\FAD}=1$ and fix assignment and geometry offline.
 
 \subsection{Functional Allocation of Shared Computation}
 Temporarily substituting FFN $i$ for FFN $j$ while keeping the rest of the model fixed gives the directional surrogate
@@ -36,12 +36,12 @@ C_{i\to j}=\Delta\NLL_{i\to j}
 +\lambda_{\KL}\KL(p_{\mathrm{base}}\Vert p_{i\to j}),
 \label{eq:replacement}
 \end{equation}
-with $\lambda_{\KL}=1$. Symmetrize using the worse direction, $\widehat C_{ij}=\max(C_{i\to j},C_{j\to i})$. The NLL difference can be negative; symmetrization is a conservative compatibility surrogate, with no assumed triangle inequality. Complete-link merges clusters according to
+where $p_{\mathrm{base}}$ and $p_{i\to j}$ are original and substituted-model predictive distributions, $\Delta\NLL$ is their NLL difference, and $\lambda_{\KL}=1$. Use the worse direction, $\widehat C_{ij}=\max(C_{i\to j},C_{j\to i})$. The NLL difference can be negative; symmetrization is a conservative compatibility surrogate, with no assumed triangle inequality. Complete-link merges clusters according to
 \begin{equation}
 d_{\mathrm{CL}}(A,B)=\max_{i\in A,j\in B}\widehat C_{ij}.
 \label{eq:complete-link}
 \end{equation}
-The restricted-late policy adds admissibility constraints, forms exactly $K$ banks, and initializes each bank from its medoid. The primary partition ties zero-based layers 16--18 and 19--26; other layers remain private. They reduce the bank count by $2+7=9$. 
+The restricted-late policy constrains admissible merges, forms $K$ banks, and initializes them from medoids (Appendix~\ref{app:structure}). The primary partition ties zero-based layers 16--18 and 19--26; other layers remain private. They reduce the bank count by $2+7=9$.
 
 If every merge within an admissible group has height at most $\tau$, its measured pairwise diameter is at most $\tau$ (Appendix~\ref{app:structure}). This controls measured single-replacement incompatibility, without guaranteeing simultaneous error or task accuracy. The surrogate does not minimize the conditional spectral distortion below; RQ1 tests its relevance.
 
@@ -57,12 +57,12 @@ h_M^{(\ell+1)}&=u_M^{(\ell)}+v_M^{(\ell)}.
 \end{equation}
 The symbol $v_M^{(\ell)}$ denotes the local FFN residual update throughout; the student update includes both terms in Eq.~\eqref{eq:student}.
 
-Writing teacher--student differences as $\Delta$, Eq.~\eqref{eq:block} gives $\Delta h_{\ell+1}=\Delta u_\ell+\Delta v_\ell$. Cancellation can give zero state error with nonzero update error; zero update error can leave a state discrepancy. These supervision targets differ without implying a downstream ordering. As a supporting interpretation, the prescribed local interpolation $\phi_M^{(\ell)}(t)=u_M^{(\ell)}+tv_M^{(\ell)}$, $t\in[0,1]$, has derivative $v_M^{(\ell)}$. The path is prescribed; FAD uses no learned time-dependent field or ODE solver.
+Teacher--student differences satisfy $\Delta h_{\ell+1}=\Delta u_\ell+\Delta v_\ell$. Cancellation can yield zero state error despite update error; matching updates can leave state error. Neither target implies a downstream ordering. As a supporting interpretation, $\phi_M^{(\ell)}(t)=u_M^{(\ell)}+tv_M^{(\ell)}$, $t\in[0,1]$, has derivative $v_M^{(\ell)}$. This prescribed interpolation involves no learned time-dependent field or ODE solver.
 
 \subsection{Geometry Defines the Recovery Distortion}
-The coordinate assignment $c:[L]\to[Q]$ is distinct from parameter sharing $g$. For group $c$, teacher FFN updates on calibration examples define a centered mixture $Y_c=v_T-\mu_c$, covariance $C_c=\E[Y_cY_c^\top]$, and orthonormal top-$r$ PCA basis $B_c\in\R^{D\times r}$. The mixture is over calibration examples and layers in the group. Standard PCA maximizes $\tr(B_c^\top C_cB_c)$ and minimizes reconstruction error to $\sum_{i>r}\lambda_i(C_c)$. This is variance reconstruction, not a claim of semantic importance.
+The assignment $c:[L]\to[Q]$ indexes $Q$ calibration geometry groups, independently of bank assignment $g$. Pooling teacher updates over calibration examples and layers in group $c$ gives centered mixture $Y_c=v_T-\mu_c$, covariance $C_c=\E[Y_cY_c^\top]$, and orthonormal top-$r$ PCA basis $B_c\in\R^{D\times r}$. PCA maximizes $\tr(B_c^\top C_cB_c)$ and leaves reconstruction error $\sum_{i>r}\lambda_i(C_c)$, a variance criterion rather than semantic importance.
 
-Both models use the same coordinates and teacher centroid:
+Both models use the same coordinates and teacher centroid ($Z_M$ denotes the random code, $z_M$ its realization):
 \begin{equation}
 \begin{aligned}
 z_M^{(\ell)}&=B_{c(\ell)}^\top(v_M^{(\ell)}-\mu_{c(\ell)}),\\
@@ -79,16 +79,16 @@ d_\ell(e_\ell)&=e_\ell^\top M_\ell e_\ell,\\
 \end{aligned}
 \label{eq:fad}
 \end{equation}
-The loss averages coordinates and examples within each layer, then normalizes the reliability-weighted layer sum by total reliability. Scores use teacher calibration code-histogram entropy and code-residual magnitude (Appendix~\ref{app:implementation}). The centroid cancels from paired differences but defines calibration statistics. FAD directly supervises the final valid context token at the supervised layers $\cS$.
+The loss averages coordinates and examples within each layer, then normalizes the reliability-weighted layer sum by total reliability. Scores use teacher calibration code-histogram entropy and code-residual magnitude (Appendix~\ref{app:implementation}). The centroid cancels from paired differences but defines calibration statistics. FAD reads the final valid context token at layers $\cS$ belonging to non-singleton sharing groups (zero-based 16--26 in the primary partition).
 
-PCA retains high-variance teacher directions; inverse-variance scaling gives a fixed absolute error greater weight in smaller-scale retained directions. These operations select directions and compare errors in teacher-relative units, respectively. Layer conditioning allows different directional scales at different depths. Group PCA does not generally diagonalize each layer's covariance, so diagonal standardization is not full whitening. Errors orthogonal to $B_c$ receive no direct FAD penalty.
+PCA selects high-variance teacher directions; inverse-variance scaling compares errors in teacher-relative units, assigning greater weight to the same absolute error in smaller-scale retained directions. Layer conditioning allows different directional scales at different depths. Group PCA does not generally diagonalize each layer's covariance, so diagonal standardization is not full whitening. Errors orthogonal to $B_c$ receive no direct FAD penalty.
 
 The local gradient is $\nabla_e d_\ell=2M_\ell e$ and its Hessian is $2M_\ell$. Thus teacher precision allocates relative gradient strength across retained directions, while $\epsilon$ caps code-space curvature at $2/\epsilon$. For a shared bank $W^q$, when differentiation and expectation can be interchanged, the full gradient is
 \begin{equation}
 \nabla_{W^q}\cL_{\FAD}=\frac2r\sum_{\ell\in\cS}\pi_\ell\E[J_{\ell,q}^\top M_\ell e_\ell],
 \label{eq:gradient}
 \end{equation}
-where $J_{\ell,q}=\partial v_S^{(\ell)}/\partial W^q$ is the total Jacobian through all upstream occurrences. It can be nonzero even if $g(\ell)\ne q$. Restricting the sum to direct occurrences would omit indirect effects. Geometry changes how discrepancies contribute to shared updates; no gradient-conflict or convergence guarantee follows.
+where $J_{\ell,q}=\partial v_S^{(\ell)}/\partial W^q$ is the total Jacobian through all upstream occurrences. It can be nonzero even if $g(\ell)\ne q$. Restricting the sum to direct occurrences would omit indirect effects. Geometry weights discrepancies in shared-parameter updates, without a gradient-conflict or convergence guarantee.
 
 
 \paragraph{Staged procedure.}

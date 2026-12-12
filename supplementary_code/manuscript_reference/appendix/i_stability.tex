@@ -16,7 +16,7 @@ For a centered teacher mixture $Y_c$ with covariance $C_c\succeq0$ and orthonorm
 \end{equation}
 Writing $C_c=Q\Lambda Q^\top$, the captured trace is a weighted sum of eigenvalues with weights in $[0,1]$ summing to $r$. Its maximum is the sum of the top $r$ eigenvalues, attained by their eigenvectors. The residual is the tail sum. Repeated eigenvalues can make the basis nonunique without changing the optimum. The mixture must match the calibration weighting actually used; no weights absent from the geometry artifact are inferred here.
 
-For fixed $B$ and positive-definite $\Sigma$, $M=B\Sigma^{-1}B^\top$ is PSD and has rank $r$ when $B^\top B=I_r$. With $e=\sum_{i=1}^r a_i b_i+e_\perp$ and diagonal entries $\Sigma_{ii}=\max\{\sigma_i^2,\epsilon\}+\epsilon$,
+For fixed $B$ and positive-definite $\Sigma$, $M=B\Sigma^{-1}B^\top$ is PSD and has rank $r$ when $B^\top B=I_r$. Let $b_i$ be column $i$ of $B$, $a_i=b_i^\top e$, and $e_\perp=(I-BB^\top)e$. With $e=\sum_{i=1}^r a_i b_i+e_\perp$ and diagonal entries $\Sigma_{ii}=\max\{\sigma_i^2,\epsilon\}+\epsilon$,
 \begin{equation}
 d(e)=\sum_{i=1}^r\frac{a_i^2}{\max\{\sigma_i^2,\epsilon\}+\epsilon},\qquad
 \nabla_e d=2\sum_{i=1}^r\frac{a_i b_i}{\max\{\sigma_i^2,\epsilon\}+\epsilon},\qquad
@@ -52,7 +52,7 @@ Let $H_M^{(\ell)}\in\R^{N_{\mathrm{tok}}\times D}$ contain all token states and 
 \|\mathcal A_S^{(\ell)}(H_S)-\mathcal A_S^{(\ell)}(H_T)\|_F&\le a_\ell\|H_S-H_T\|_F,\\
 \|\mathcal A_S^{(\ell)}(H_T)-\mathcal A_T^{(\ell)}(H_T)\|_F&\le\alpha_\ell.
 \end{align}
-These give
+Define $E_\ell=\|H_S^{(\ell)}-H_T^{(\ell)}\|_F$. These assumptions give
 \begin{equation}
 E_{\ell+1}\le a_\ell E_\ell+\alpha_\ell+\|V_S^{(\ell)}-V_T^{(\ell)}\|_F.
 \label{eq:stability}
@@ -98,5 +98,5 @@ Consequently,
 The remainder depends on the student parameters in general. If amplification constants depend on the example, they cannot be taken outside expectations in this form without uniform bounds or additional moment control. None of these constants is numerically certified by the diagnostics. The final-token state depends on other tokens through self-attention; $R_{\mathrm{tok},\ell}$ explicitly retains their update errors.
 
 \subsection{Conditional readout consequences}
-If the student readout is $L_R$-Lipschitz on paired states and its mismatch from the teacher readout is at most $\beta_R$, then logit discrepancy satisfies $\|a_S-a_T\|_2\le L_RE_{L+1}+\beta_R$. The softmax Jacobian $\Diag(p)-pp^\top$ has spectral norm at most $1/2$ (for example by its maximum absolute row sum $2p_i(1-p_i)\le1/2$), giving the corresponding probability bound. If the teacher has a unique winning logit with margin $\gamma_T>0$, $\|a_S-a_T\|_\infty<\gamma_T/2$ preserves that argmax: any winner--competitor gap changes by less than $\gamma_T$. These are conditional single-token statements. They do not imply teacher accuracy, student superiority, MMLU multiple-choice likelihood preservation, or generalization without further assumptions.
+If the student readout is $L_R$-Lipschitz on paired states and its mismatch from the teacher readout is at most $\beta_R$, then logit discrepancy satisfies $\|a_S-a_T\|_2\le L_RE_{L+1}+\beta_R$. For probability vector $p=\operatorname{softmax}(a)$, the softmax Jacobian $\Diag(p)-pp^\top$ has spectral norm at most $1/2$ (for example by its maximum absolute row sum $2p_i(1-p_i)\le1/2$), giving the corresponding probability bound. If the teacher has a unique winning logit with margin $\gamma_T>0$, $\|a_S-a_T\|_\infty<\gamma_T/2$ preserves that argmax: any winner--competitor gap changes by less than $\gamma_T$. These are conditional single-token statements. They do not imply teacher accuracy, student superiority, MMLU multiple-choice likelihood preservation, or generalization without further assumptions.
 

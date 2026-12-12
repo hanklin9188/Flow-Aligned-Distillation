@@ -69,7 +69,7 @@ FAD + KL + replay & 84.87 & 41.61 & 52.08 & 7.375 & 7.474 & 1,761.9\\
 \end{table}
 
 \subsection{NLL and perplexity rounding}
-NLL is shown to three decimals, while large perplexities are rounded to integers. Exponentiating the displayed NLL alone need not recover displayed perplexity. Interval checks against $\exp([\mathrm{NLL}-0.0005,\mathrm{NLL}+0.0005])$ explain the other primary objective pairs, but not the FAD pair: the archived perplexity 1,215,258 lies just outside the interval for NLL 14.011, even allowing integer rounding. Its incompatible perplexity is omitted in both tables rather than replaced by an invented value. NLL is used for likelihood comparisons here; the original reported measurements are unchanged.
+NLL denotes mean negative log-likelihood in natural-log units; perplexity (PPL) is its exponential under the same token aggregation. NLL is shown to three decimals, while large perplexities are rounded to integers. Exponentiating the displayed NLL alone need not recover displayed perplexity. Interval checks against $\exp([\mathrm{NLL}-0.0005,\mathrm{NLL}+0.0005])$ explain the other primary objective pairs, but not the FAD pair: the archived perplexity 1,215,258 lies just outside the interval for NLL 14.011, even allowing integer rounding. Its incompatible perplexity is omitted in both tables rather than replaced by an invented value. NLL is used for likelihood comparisons here; the original reported measurements are unchanged.
 
 \subsection{Experiment-family manifest}
 The manifest distinguishes experiment families and training/evaluation seeds. A dash denotes an unspecified field in this family map. The teacher is LoRA-fine-tuned and merged, and training selects the lowest validation decision-CE.
@@ -84,4 +84,4 @@ Nested D.2 & $K=22,19,17,15$; nested partitions; fixed geometry & CE+FAD &--/-- 
 Generic/replay & 3B anchor; exact hashes -- & Six losses; KL/replay variants &Single run/-- & C4, Wiki, MMLU; original Appendix E\\
 External &3B/8B, nominal 15/20/25\%; exact counts -- & Complete frameworks &Single run/-- & CS, MMLU; original main external table\\\bottomrule
 \end{tabular}\end{table}
-The external dense reference is $82.30\%$ CS and $49.42/51.20\%$ MMLU; These are external-family references, not primary-objective reference rows or absolute retention baselines. Equal displayed student scores do not establish identical checkpoints.
+The external dense reference is $82.30\%$ CS and $49.42/51.20\%$ MMLU; these are external-family references, not primary-objective reference rows or absolute retention baselines. Equal displayed student scores do not establish identical checkpoints.

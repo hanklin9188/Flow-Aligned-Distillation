@@ -82,3 +82,5 @@ See [ANONYMITY_AND_INTEGRITY.md](docs/ANONYMITY_AND_INTEGRITY.md) for the audit 
 See [the figure design guide](docs/FIGURE_DESIGN.md) and [standalone plotting subtree](visualization/README.md). The renderer changes presentation only and does not run models. Original research code, configurations, numerical results and assets remain unchanged.
 
 The limited [synthetic theory illustration](visualization/SYNTHETIC_RECOVERABILITY.md) accompanies Figure J.1. It illustrates existing results only; empirical data and original execution logic are unchanged.
+
+The current [parameter and notation guide](docs/PARAMETER_GUIDE.md) maps Appendix A.1/A.7 to the unchanged implementation, including the supervised-layer mask.

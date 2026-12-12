@@ -8,9 +8,9 @@
 
 
 \subsection{Protocol and Evidence Scope}
-Recovery uses \texttt{commonsense\_170k}, with $161{,}899/8{,}521$ train/validation examples and a LoRA-fine-tuned, merged teacher \citep{hu2022lora}. Commonsense accuracy is the unweighted macro over PIQA, Social-IQa, WinoGrande, ARC-Challenge, ARC-Easy, HellaSwag, and OpenBookQA. MMLU uses all $14{,}042$ questions under zero-/five-shot \texttt{lm\_eval} v0.4.12 scoring \citep{hendrycks2021measuring}. Our student is Llama-3.2-3B, $L=28$, $K=19$, $\rho=128$, $r=256$; evaluation seed 44 is distinct from training seeds 42, 43, and 44.
+Recovery uses \texttt{commonsense\_170k}, with $161{,}899/8{,}521$ train/validation examples and a LoRA-fine-tuned, merged teacher \citep{hu2022lora}. Commonsense accuracy is the unweighted macro over PIQA, Social-IQa, WinoGrande, ARC-Challenge, ARC-Easy, HellaSwag, and OpenBookQA. MMLU uses all $14{,}042$ questions under zero-/five-shot \texttt{lm\_eval} v0.4.12 scoring \citep{hendrycks2021measuring}. The student uses Llama-3.2-3B with $L=28$, $K=19$, $\rho=128$, $r=256$; evaluation seed 44 is distinct from training seeds 42, 43, and 44.
 
-All teacher-guided objectives retain CE and vary the auxiliary recovery term. We hold the architecture, initialization procedure, data, and optimization settings fixed. CE and the active auxiliary loss each have coefficient one; checkpoints minimize validation decision-CE. The comparison concerns these tested hyperparameters. Means and sample standard deviations in Table~\ref{tab:objectives} describe three trained models; component studies use single runs. Appendix~\ref{app:implementation} gives the training protocol and consolidated reproducibility records.
+All teacher-guided objectives retain CE and vary the auxiliary recovery term. We hold the architecture, initialization procedure, data, and optimization settings fixed. CE and the active auxiliary loss each have coefficient one; checkpoints minimize validation decision-CE. The comparison concerns these tested hyperparameters. Table~\ref{tab:objectives} reports means and sample standard deviations over three training seeds; component studies use single runs. Appendix~\ref{app:implementation} gives the training protocol and consolidated reproducibility records.
 
 \begin{figure*}[t]
 \centering
@@ -22,13 +22,13 @@ All teacher-guided objectives retain CE and vary the auxiliary recovery term. We
 \subsection{RQ1: Does Allocation Matter at Fixed Budget?}
 \label{sec:assignment}
 
-This control changes allocation, the source of $T-F_g$, at fixed bank budget. With $K=19$ and the recovery objective fixed, restricted-late sharing reaches $85.30\%$ commonsense accuracy, compared with random ($82.52\%$), unrestricted complete-link ($80.36\%$), same-regime complete-link ($80.32\%$), and adjacent grouping ($65.74\%$). Figure~\ref{fig:assignment} supports the relevance of structural assignment at fixed nominal capacity. It does not isolate the causal effect of each restriction or establish a global guarantee for the replacement surrogate. All primary objective comparisons use the same restricted-late structure.
+This ablation varies the allocation that determines $T-F_g$ while fixing the bank budget. With $K=19$ and the recovery objective fixed, restricted-late sharing reaches $85.30\%$ commonsense accuracy, compared with random ($82.52\%$), unrestricted complete-link ($80.36\%$), same-regime complete-link ($80.32\%$), and adjacent grouping ($65.74\%$). Figure~\ref{fig:assignment} supports the relevance of structural assignment at fixed nominal capacity. It does not isolate the causal effect of each restriction or establish a global guarantee for the replacement surrogate. All primary objective comparisons use the same restricted-late structure.
 
 \subsection{RQ2: Does Recovery Transfer across Tasks?}
 
-Figure~\ref{fig:objectives-main} compares CE only, logit KL, hidden-state MSE, ambient update MSE, projected isotropic residual-update matching, and FAD. Commonsense means are close; FAD's $84.84\%$ is not the highest. MMLU differs more substantially: FAD achieves $47.55\pm3.84\%$ zero-shot and $52.09\pm1.96\%$ five-shot, versus $45.02\pm0.72\%$ and $48.60\pm1.12\%$ for projected isotropic matching, the strongest alternative by overall mean. The differences are $2.53/3.49$ percentage points. The $18.01$-point five-shot range is across all six objective means, not an improvement over the strongest baseline.
+Figure~\ref{fig:objectives-main} compares CE only, logit KL, hidden-state MSE, ambient update MSE, projected isotropic residual-update matching, and FAD. Commonsense means are close; FAD's $84.84\%$ is not the highest. MMLU differs more substantially: FAD achieves $47.55\pm3.84\%$ zero-shot and $52.09\pm1.96\%$ five-shot, versus $45.02\pm0.72\%$ and $48.60\pm1.12\%$ for projected isotropic matching, the strongest alternative by mean accuracy on both MMLU settings. The differences are $2.53/3.49$ percentage points. The $18.01$-point five-shot range is across all six objective means, not an improvement over the strongest baseline.
 
-This evaluates the downstream relevance of recovery supervision, beyond the local optimum characterized by Theorem~\ref{thm:adapter}. The observed means support different cross-task recovery despite closely clustered in-domain accuracy. With only three training seeds and no raw paired samples for the other objectives, we make no significance claim or assertion of a win in every paired seed. The three-seed domain summary is kept separate from its seed-44 domain matrix (Appendix~\ref{app:results}).
+Similar in-domain means accompany different cross-task recovery, beyond the local optimum in Theorem~\ref{thm:adapter}. Three training seeds and the absence of raw paired samples for other objectives support no significance claim or win in every paired seed. Appendix~\ref{app:results} separates three-seed domain means from the seed-44 matrix.
 
 \subsection{RQ3: Which Geometry Choices Matter?}
 \begin{figure*}[t]
@@ -39,18 +39,18 @@ This evaluates the downstream relevance of recovery supervision, beyond the loca
 
 
 
-These interventions change the map from structural mismatch to $Y$, while retaining the allocation. Projection alone improves seed-44 MMLU from $41.77/45.04\%$ for ambient matching to $45.73/47.58\%$ for projected isotropic matching. With layer-conditioned scaling, residual-update PCA gives $51.97/54.10\%$, random projection $47.62/52.37\%$, and hidden-state PCA $40.85/48.49\%$ (Figure~\ref{fig:geometry}, left). Random subspaces remain competitive; residual-update PCA is best among these tested configurations.
+These ablations change the geometry mapping structural mismatch to $Y$, with allocation fixed. Projection alone improves seed-44 MMLU from $41.77/45.04\%$ for ambient matching to $45.73/47.58\%$ for projected isotropic matching. With layer-conditioned scaling, residual-update PCA gives $51.97/54.10\%$, random projection $47.62/52.37\%$, and hidden-state PCA $40.85/48.49\%$ (Figure~\ref{fig:geometry}, left). Random subspaces remain competitive; residual-update PCA is best among these tested configurations.
 
-Holding residual-update PCA coordinates fixed, isotropic, global, shrinkage, and layer-conditioned metrics yield MMLU-5 of $47.58$, $51.83$, $52.66$, and $54.10\%$ (Figure~\ref{fig:geometry}, right). These interventions support the empirical relevance of the geometry that defines $Y$; they do not measure the accessibility term or singular-value tail in Eq.~\eqref{eq:unified-capacity}. They do not test bank-ordering reversal or establish a universally optimal metric.
+Holding residual-update PCA coordinates fixed, isotropic, global, shrinkage, and layer-conditioned metrics yield MMLU-5 of $47.58$, $51.83$, $52.66$, and $54.10\%$ (Figure~\ref{fig:geometry}, right). These ablations support the chosen geometry; they neither measure Eq.~\eqref{eq:unified-capacity}'s accessibility and spectral terms nor test bank-ordering reversal or universal metric optimality.
 
-On held-out PIQA, residual-update PCA captures $45.20\%$ of teacher FFN-update variation versus $8.25\%$ for a random subspace. This measures statistical structure, not semantic importance. Cross-distribution geometry, projection-rank, and calibration controls appear in Appendix~\ref{app:geometry}.
+On held-out PIQA, residual-update PCA captures $45.20\%$ of teacher FFN-update variation versus $8.25\%$ for a random subspace. Captured variation describes statistical structure and does not establish semantic importance. Cross-distribution geometry, projection-rank, and calibration controls appear in Appendix~\ref{app:geometry}.
 
 \subsection{RQ4: Which Discrepancies Are Prioritized?}
 Held-out PIQA diagnostics distinguish raw error from teacher-relative fidelity (Appendix~\ref{app:geometry}, Table~\ref{tab:transport}). Hidden-state MSE has lower state and ambient-update errors, whereas FAD has lower standardized error, higher cosine, and a norm ratio nearer one. These observations characterize priorities, without identifying a causal mediator of MMLU improvement.
 
 \subsection{RQ5: Where Does Recovery Break Down?}
 
-The nested-partition study uses fixed geometry and $K=22,19,17,15$ and reductions $13.95$, $20.93$, $25.58$, $30.23\%$. Observed FAD loss rises from about $0.104$ to $0.176$ (Appendix~\ref{app:capacity}). The trend is consistent with the ordering of nested feasible classes, while the theorem neither predicts the optimizer's checkpoints nor requires trained FAD components to be monotone under a combined CE--FAD objective.
+The nested-partition study fixes geometry and uses $K=22,19,17,15$, with nominal reductions $13.95$, $20.93$, $25.58$, $30.23\%$. Observed FAD loss rises from about $0.104$ to $0.176$ (Appendix~\ref{app:capacity}). The trend is consistent with nested-class ordering. The theorem does not predict the trained checkpoints or require their FAD loss to be monotone under the combined CE--FAD objective.
 
 A separate objective stress test demonstrates a capability boundary. At $K=17$, FAD reaches $78.69\%$ commonsense but $31.95\%$ MMLU-5, below logit KL's $39.02\%$. At $K=15$, the corresponding MMLU-5 scores are $28.44\%$ and $31.49\%$. FAD has the highest commonsense score in both blocks but loses its primary MMLU advantage. These checkpoints are distinct from the nominal $25\%$ external comparison and fixed-geometry nested study.
 
@@ -61,6 +61,6 @@ A separate objective stress test demonstrates a capability boundary. At $K=17$, 
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
 \input{data/external_table}
 \end{table}
-Across the 3B/8B operating points, the complete framework exceeds FLAP, T\'{y}r-the-Pruner \citep{Li2025TyrThePruner}, and LLM-Streamline in commonsense macro (Table~\ref{tab:external}). At the primary single-run MMLU comparison, FAD reaches $51.97/54.10\%$ at the nominal $20.93\%$ budget, versus Streamline's $47.30/49.22\%$ at $18.80\%$. These nominal-budget comparisons provide context for complete frameworks: structural allocation, recovery, and evaluation implementations differ. The single-run FAD anchor is not the three-seed mean; neither should be substituted for the other when comparing with the dense teacher.
+Across the 3B/8B operating points, the complete framework exceeds FLAP, T\'{y}r-the-Pruner \citep{Li2025TyrThePruner}, and LLM-Streamline in commonsense macro (Table~\ref{tab:external}). In the corresponding single-run MMLU comparison, FAD reaches $51.97/54.10\%$ at the nominal $20.93\%$ budget, versus Streamline's $47.30/49.22\%$ at $18.80\%$. These nominal-budget comparisons concern complete frameworks with different allocation, recovery, and evaluation implementations. The single-run FAD anchor and three-seed mean remain separate, including in dense-teacher comparisons.
 
 Full results, per-task scores, and separate experiment-family provenance appear in Appendices~\ref{app:results}--\ref{app:scope}.

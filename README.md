@@ -12,7 +12,7 @@
 
 **Which teacher computations can a structurally compressed model recover within its remaining capacity?** FAD studies this budget-constrained question by connecting shared FFN allocation, teacher-induced residual geometry, and layer-private low-rank correction. The contribution concerns local FFN computational recoverability and measured downstream task recovery.
 
-The [current ICML-format manuscript](paper/icml_final.pdf) contains eight main-text pages and 34 pages in total. [LaTeX sources](paper/ICML2027_FAD_sources.zip), [supplementary code](supplementary_code.zip), and a [standalone synthetic-theory reproduction package](paper/ICML2027_synthetic_recoverability.zip) accompany the PDF. File hashes are recorded in [paper/manifest.json](paper/manifest.json).
+The [current ICML-format manuscript](paper/icml_final.pdf) contains eight main-text pages and 35 pages in total. [LaTeX sources](paper/ICML2027_FAD_sources.zip), [supplementary code](supplementary_code.zip), and a [standalone synthetic-theory reproduction package](paper/ICML2027_synthetic_recoverability.zip) accompany the PDF. File hashes are recorded in [paper/manifest.json](paper/manifest.json). Primary numerical settings are consolidated in Appendix A.1; Appendix A.7 explains the notation and parameter roles. See the [parameter guide](supplementary_code/docs/PARAMETER_GUIDE.md).
 
 ## One recovery problem, three connected stages
 

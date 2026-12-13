@@ -22,7 +22,7 @@
       <h1>Geometry-aware<br><em>computational recovery.</em></h1>
       <p class="paper-title">Flow-Aligned Distillation: Geometry-Aware Computational Recovery under Structural Compression</p>
       <p class="lede">Which teacher computations can a compressed model recover within its remaining capacity? FAD connects structural FFN allocation, teacher-induced residual geometry and private low-rank correction in one budget-constrained recovery problem.</p>
-      <div class="hero-actions"><a class="button primary" href="paper/icml_final.pdf">Read the complete PDF ↗</a><a class="button secondary" href="paper/icml_final.pdf" download>Download manuscript ↓</a><a class="button secondary" href="https://github.com/hanklin9188/Flow-Aligned-Distillation">GitHub source ↗</a></div>
+      <div class="hero-actions"><a class="button primary" href="paper/icml_final2.pdf">Read the complete PDF ↗</a><a class="button secondary" href="paper/icml_final2.pdf" download>Download manuscript ↓</a><a class="button secondary" href="https://github.com/hanklin9188/Flow-Aligned-Distillation">GitHub source ↗</a></div>
       <figure class="paper-figure hero-diagram"><a href="assets/icml2027/figure1.pdf"><img src="assets/icml2027/figure1.png" alt="Author-drawn Teacher–Student FFN sharing architecture with structural allocation, frozen teacher geometry and computational recovery stages"></a><figcaption><strong>Figure 1 · One recovery problem, three stages.</strong> The author's architecture illustration connects shared banks, private adapters and frozen teacher coordinates. Red/blue paths are schematic update codes, not measured trajectories.</figcaption></figure>
     </section>
     <section id="method" class="section-shell paper-section">
@@ -49,11 +49,11 @@
     <section id="scope" class="section-shell paper-section scope-panel">
       <div class="paper-heading"><span class="section-number">04 / Scope</span><h2>Recovery has a precise target.</h2></div>
       <p>Local projected FFN recovery, downstream task accuracy and full-sequence autoregressive likelihood are different outcomes. Task-oriented recovery does not guarantee language-modeling preservation; substantial likelihood degradation is observed. Appendix E retains all C4/WikiText-2, replay and auxiliary-KL results, including unfavorable findings. Replay is preliminary trade-off evidence.</p>
-      <p>Stronger compression removes FAD's primary MMLU advantage in some tested settings. Reduced parameter storage alone does not establish inference acceleration. <a href="paper/icml_final.pdf#page=8">Read the paper's limitations</a> or <a href="LIMITATIONS.md">the scope guide</a>.</p>
+      <p>Stronger compression removes FAD's primary MMLU advantage in some tested settings. Reduced parameter storage alone does not establish inference acceleration. <a href="paper/icml_final2.pdf#page=8">Read the paper's limitations</a> or <a href="LIMITATIONS.md">the scope guide</a>.</p>
     </section>
     <section id="reproduce" class="section-shell paper-section">
       <div class="paper-heading"><span class="section-number">05 / Paper and code</span><h2>Inspect the figures.<br>Reproduce the calculations.</h2><p>Current manuscript evidence and explicitly synthetic theory examples have separate, documented sources.</p></div>
-      <div class="paper-downloads"><a href="paper/icml_final.pdf"><strong>Complete manuscript</strong><span>PDF · 8 main pages / 34 total</span></a><a href="paper/ICML2027_FAD_sources.zip"><strong>Compilable sources</strong><span>LaTeX and editable figure code</span></a><a href="supplementary_code.zip"><strong>Supplementary code</strong><span>Original research logic preserved</span></a><a href="paper/ICML2027_synthetic_recoverability.zip"><strong>Synthetic illustration</strong><span>CPU code and exact outputs</span></a></div>
+      <div class="paper-downloads"><a href="paper/icml_final2.pdf"><strong>Complete manuscript</strong><span>PDF · 8 main pages / 34 total</span></a><a href="paper/ICML2027_FAD_sources.zip"><strong>Compilable sources</strong><span>LaTeX and editable figure code</span></a><a href="supplementary_code.zip"><strong>Supplementary code</strong><span>Original research logic preserved</span></a><a href="paper/ICML2027_synthetic_recoverability.zip"><strong>Synthetic illustration</strong><span>CPU code and exact outputs</span></a></div>
       <pre class="paper-code"><code>cd supplementary_code
 python scripts/verify_manuscript_alignment.py
 python scripts/verify_package.py

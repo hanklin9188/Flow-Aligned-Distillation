@@ -6,7 +6,7 @@
 \end{table}
 
 \subsection{Seven-task external comparison}
-These are single-run complete-framework comparisons at nominal operating points. Their means are unweighted task macros. They do not isolate the effect of the FAD loss or establish cross-family transfer.
+These are single-run complete-framework comparisons at nominal operating points. We average the seven task accuracies with equal weight. They do not isolate the effect of the FAD loss or establish cross-family transfer.
 \begin{table}[H]
 \caption{Full seven-task accuracies (\%) at nominal budgets in the separate external study. Entries use the evaluation precision. Dense teacher references belong to this family, not an additional controlled objective.}
 \label{tab:app-commonsense-full}
@@ -86,7 +86,7 @@ Overall       & 45.02 / 48.60 & \textbf{47.55 / 52.09} & $+2.53 / +3.49$\\
 \end{tabular}
 \end{table}
 
-The following matrix gives the single-run anchor family. Its FAD overall 51.97/54.10 equals the seed-44 FAD result; These entries are distinct from the three-seed means and do not establish per-seed dominance. Its strongest alternative can vary by domain and protocol.
+The single-run matrix reports the seed-44 FAD scores of 51.97/54.10. The strongest alternative varies by domain and protocol. These scores do not establish consistent superiority across seeds.
 \begin{table}[H]
 \caption{Single-run objective-by-domain anchor matrix (zero-shot/five-shot, \%). These are not the three-seed means in Table~\ref{tab:objectives}.}
 \label{tab:app-objective-domains}
@@ -148,10 +148,10 @@ FLAP & 32.98 & 33.50 & 40.10 & 40.39\\
 
 \end{table}
 
-\subsection{Available independent training-seed evidence}
+\subsection{Variation across FAD training seeds}
 Table~\ref{tab:app-seeds} gives the three FAD training runs, summarized by their mean and sample standard deviation.
 \begin{table}[H]
-\caption{FAD primary training-seed values and mean $\pm$ sample standard deviation. Evaluation seed 44 is common to the protocols and is distinct from the row-wise training seed.}
+\caption{FAD primary training-seed values and mean $\pm$ sample standard deviation. Rows identify training seeds. All runs use evaluation seed 44.}
 \label{tab:app-seeds}
 \centering
 \small

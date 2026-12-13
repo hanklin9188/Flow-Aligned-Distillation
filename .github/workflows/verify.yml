@@ -25,6 +25,7 @@ jobs:
         run: |
           python scripts/verify_paper_release.py
           python supplementary_code/scripts/verify_manuscript_alignment.py
+          python supplementary_code/scripts/verify_record_reconciliation.py
           python supplementary_code/scripts/verify_package.py
           python supplementary_code/scripts/verify_data.py
           python supplementary_code/scripts/summarize_manuscript.py

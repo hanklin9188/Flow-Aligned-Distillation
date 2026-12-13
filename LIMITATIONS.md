@@ -11,7 +11,7 @@ The current manuscript studies geometry-aware computational recoverability under
 - Task-oriented recovery does not guarantee full-sequence language-modeling preservation; substantial likelihood degradation is observed. Decision-token CE and final-valid-token projected supervision do not directly constrain every position. Appendix E retains all C4/WikiText-2, replay and auxiliary-KL evidence, including unfavorable findings. Replay is preliminary trade-off evidence.
 - Reduced parameter storage alone does not establish inference acceleration or universal preservation of instruction following, generation, safety, factuality or other untested capabilities.
 
-See [Section6 and Appendix E of the paper](paper/icml_final.pdf).
+See [Section6 and Appendix E of the paper](paper/icml_final2.pdf).
 
 ## Archived deployment and comparison scope
 

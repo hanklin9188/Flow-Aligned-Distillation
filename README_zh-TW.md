@@ -2,11 +2,13 @@
 
 ## 結構壓縮下，幾何感知且受預算限制的計算恢復
 
-[閱讀論文 PDF](paper/icml_final.pdf) · [直接下載](https://github.com/hanklin9188/Flow-Aligned-Distillation/raw/refs/heads/main/paper/icml_final.pdf) · [English](README.md) · [方法](docs/METHOD.md) · [結果](docs/RESULTS.md) · [重現指南](REPRODUCIBILITY.md)
+[閱讀論文 PDF](paper/icml_final2.pdf) · [直接下載](https://github.com/hanklin9188/Flow-Aligned-Distillation/raw/refs/heads/main/paper/icml_final2.pdf) · [LaTeX ZIP](paper/ICML2027_FAD_sources.zip) · [English](README.md) · [方法](docs/METHOD.md) · [結果](docs/RESULTS.md) · [重現指南](REPRODUCIBILITY.md)
 
 **共享 FFN、保留有限的私有低秩修正後，學生還能恢復哪些教師計算？** 這是本論文的核心問題。FAD 將結構分配、教師誘導的殘差幾何、輸入可達性與受秩限制的修正，放在同一個受預算限制的計算恢復架構中。
 
-目前 [ICML 格式論文](paper/icml_final.pdf) 正文8頁、完整35頁；附 [LaTeX來源](paper/ICML2027_FAD_sources.zip)、[投稿程式包](supplementary_code.zip) 與 [純合成理論示意重現包](paper/ICML2027_synthetic_recoverability.zip)。 主要數值設定整理於 Appendix A.1，符號與參數角色索引於 A.7；另見 [參數對照指南](supplementary_code/docs/PARAMETER_GUIDE.md)。
+目前 [ICML 格式論文](paper/icml_final2.pdf) 正文8頁、完整35頁；附 [LaTeX來源](paper/ICML2027_FAD_sources.zip)、[投稿程式包](supplementary_code.zip) 與 [純合成理論示意重現包](paper/ICML2027_synthetic_recoverability.zip)。 主要數值設定整理於 Appendix A.1，符號與參數角色索引於 A.7；另見 [參數對照指南](supplementary_code/docs/PARAMETER_GUIDE.md)。
+
+在 K = 19 時，28 層都有私有轉接器，其中 11 層直接接受 FAD 監督。程式索引 16–18 和 19–26 對應公式的第 17–19 和 20–27 層。四種巢狀分組套用相同選層規則後，監督集合會隨預算改變，因此損失曲線不能驗證固定集合的單調性定理。詳見附錄 D.2 和 K.3。
 
 ## 一個問題、三個相連的階段
 

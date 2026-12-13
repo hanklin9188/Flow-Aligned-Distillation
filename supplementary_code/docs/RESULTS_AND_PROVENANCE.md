@@ -24,7 +24,7 @@ Original released static commonsense scores are 85.38/85.66/85.03/83.20% for nom
 
 ## Known discrepancies retained without invention
 
-- The original source table's FAD C4 NLL 14.011 and PPL 1,215,258 are incompatible at their stated rounding precision. The latest manuscript omits that PPL; the original transcription is retained unchanged. It is not “fixed” by generating a replacement measurement.
+- The archived unrounded records resolve two NLL rounding errors. Appendix E reports 14.010 for FAD C4 and 7.533 for strong replay on WikiText-2. FAD C4 perplexity is 1,215,258. See the [numerical records](../manuscript_reference/data/audit_records/README.md).
 - Nominal compression percentages are historical labels. With reference D=3072, FFN width 8192, tied embedding/readout and all rank-128 factors/scalars, K19 has a derived 2,555,292,700 unique parameters (20.4640% reduction), not a checkpoint-certified count. The underlying reference config is not the experiment checkpoint.
 - The primary objective, seed-44 components, stress, nested, external and released-deployment families are not pooled. Historical external comparisons do not isolate the FAD auxiliary objective.
 - `source://local-results/` entries are original logical provenance references; absent source targets have not been manufactured.

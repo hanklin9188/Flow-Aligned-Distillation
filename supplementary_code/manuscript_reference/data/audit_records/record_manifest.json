@@ -1,0 +1,78 @@
+{
+  "scope": "Display corrections from existing unrounded records; original measurement files and earlier manuscript transcriptions remain unchanged.",
+  "records": [
+    {
+      "file": "all_seed_results.csv",
+      "sha256": "e8acc2d94f674b526b7da34e5fe6a38397bbd6ba87bb3d8b09fc86e8da802c36",
+      "git_blob_sha": "1319b46eb495e810f130a70f63352298f5b94d97",
+      "origin": "Existing archived repository numerical summary; no new model execution."
+    },
+    {
+      "file": "training_seed_summary.csv",
+      "sha256": "122f5c2aa7d3d553fd2531d4b0179084e9078fa529a3ea91643e3535096c116c",
+      "git_blob_sha": "cc72a5742b8b09cf112656bc351f0de0071d1bc8",
+      "origin": "Existing archived repository numerical summary; no new model execution."
+    },
+    {
+      "file": "performance.csv",
+      "sha256": "1bbd66e374e5b3f4979f6bad89ab2c4ae0247df2366c59322353982830f509ea",
+      "git_blob_sha": "b17a116a99fed5922e871a03acba5a5d7377c7a2",
+      "origin": "Existing archived repository numerical summary; no new model execution."
+    },
+    {
+      "file": "perplexity.csv",
+      "sha256": "9d33e7218bc4ad9623a891df4f392f2e086d770c7d7439f573cbec4423388a90",
+      "git_blob_sha": "8540a7694149aec433076feaae3be5ffd5917da6",
+      "origin": "Existing archived repository numerical summary; no new model execution."
+    },
+    {
+      "file": "compression_objectives.csv",
+      "sha256": "8f1ab7e8a408ca95734e1f3c8c30d8978b78b69c0be03f46b884401459660347",
+      "git_blob_sha": "bcb6bd0770d1c80d73cdacd227f3b53f84e899dc",
+      "origin": "Existing archived repository numerical summary; no new model execution."
+    },
+    {
+      "file": "trajectory_summary.csv",
+      "sha256": "5715435b71551ea94948cb93da901f6934948b8496a44dd79185ed2e5dd403bf",
+      "git_blob_sha": "9f1f9a81b06376ea51143d9c6375300382fbb9f1",
+      "origin": "Existing archived repository numerical summary; no new model execution."
+    },
+    {
+      "file": "sharing_policy_comparison.csv",
+      "sha256": "29768ac880b55430c223f6867a24734c78906d2113aeb6cb9343ab5e1c7b3340",
+      "git_blob_sha": "bba7c5b110b7c3b3c649e387c1d3baa8dd4b247d",
+      "origin": "Existing archived repository numerical summary; no new model execution."
+    },
+    {
+      "file": "calibration_sensitivity.csv",
+      "sha256": "c97ac7bf17d2476a005f43b57b5b0008395aa84ff827a98d27c60bd94ec373d6",
+      "git_blob_sha": "056a35f881f9c6f97c37a77fb9471c12ed0943f6",
+      "origin": "Existing archived repository numerical summary; no new model execution."
+    },
+    {
+      "file": "nested_budget_curve.json",
+      "sha256": "8030d0a99fffb4d109c08c50877f8c010b3752bfb0317231f76601517c33bbc1",
+      "git_blob_sha": "2e0736b0e8146035e229cb8522f3270721fd39c2",
+      "origin": "Existing archived repository numerical summary; no new model execution."
+    }
+  ],
+  "corrections": [
+    {
+      "record_id": "opt3b_fad",
+      "field": "c4_nll",
+      "original_display": 14.011,
+      "unrounded_record": 14.010466789377146,
+      "correct_display": "14.010"
+    },
+    {
+      "record_id": "fad_c4r_strong",
+      "field": "wikitext_nll",
+      "original_display": 7.534,
+      "unrounded_record": 7.533467229807152,
+      "correct_display": "7.533"
+    }
+  ],
+  "restored_fad_c4_ppl": 1215258,
+  "replay_nll_reduction": 7.612174165659937,
+  "replay_relative_nll_reduction_pct": 54.33205245832032
+}

@@ -1,6 +1,6 @@
 # Method: budget-constrained computational recovery
 
-The [current paper](../paper/icml_final.pdf) asks which teacher FFN computations can be recovered after structural sharing, and which geometry should define their distortion.
+The [current paper](../paper/icml_final2.pdf) asks which teacher FFN computations can be recovered after structural sharing, and which geometry should define their distortion.
 
 [![The author's teacher/student architecture and the current three-stage pipeline](../assets/icml2027/figure1.png)](../assets/icml2027/figure1.pdf)
 

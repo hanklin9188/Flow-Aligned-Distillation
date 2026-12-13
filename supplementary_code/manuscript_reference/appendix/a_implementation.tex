@@ -1,7 +1,7 @@
 \section{Implementation, Accounting, and Provenance}
 \label{app:implementation}
 \subsection{Model and training configuration}
-We use Llama-3.2-3B with 28 logical layers and 19 shared FFN banks. Table~\ref{tab:implementation} summarizes the implementation settings; Appendix~\ref{app:notation} indexes mathematical notation. Projection rank $r$, adapter rank $\rho$, and bank count $K$ control different parts of the recovery problem.
+We use Llama-3.2-3B with 28 logical layers and 19 unique FFN banks. Table~\ref{tab:implementation} summarizes the implementation settings; Appendix~\ref{app:notation} indexes mathematical notation. Projection rank $r$, adapter rank $\rho$, and bank count $K$ control different parts of the recovery problem.
 \begin{table}[H]\caption{Model and recovery configuration.}\label{tab:implementation}\centering\small
 \begin{tabular}{ll}\toprule
 Component & Setting and role\\\midrule
@@ -41,7 +41,7 @@ The $K=19$ partition contains groups 16--18 and 19--26, with all other layers pr
 Under the standard reference configuration $D=3072$, intermediate width 8192, 24 attention heads, eight KV heads, vocabulary 128256, and tied embedding/readout weights, one FFN has $75{,}497{,}472$ parameters. Counting tied embeddings once gives $P_T=3{,}212{,}749{,}824$ and $P_{\mathrm{fixed}}=1{,}098{,}820{,}608$. The reference configuration is a public copy\footnote{\href{https://huggingface.co/nicolaadrah/Llama-3.2-3B/blob/main/config.json}{Public Llama-3.2-3B configuration}, accessed December 12, 2026; not the experiment checkpoint.}; these counts are configuration-derived.
 
 All-layer rank-128 factors contain $2\cdot28\cdot3072\cdot128=22{,}020{,}096$ parameters; the 28 trainable scalars add 28. Thus $P(K,128)=P_{\mathrm{fixed}}+KP_{\FFN}+22{,}020{,}124$.
-\begin{table}[H]\caption{Reference-configuration parameter accounting, including all adapters and scalars. Derived counts include all logical-layer adapters and scalars; experimental budgets remain nominal.}\centering\small
+\begin{table}[H]\caption{Reference-configuration parameter accounting, including all adapters and scalars. Experimental budgets remain nominal.}\centering\small
 \begin{tabular}{rrrr}\toprule
 $K$ & Nominal (\%) & Student unique parameters & Derived reduction (\%)\\\midrule
 22 & 13.95 & 2,781,785,116 & 13.41 \\

@@ -1,11 +1,12 @@
 \section{Structural Capacity and Full-Sequence Stability}
 \subsection{Nested functional classes and the storage-distortion analogue}
-Let $\Pi_{K_2}$ refine $\Pi_{K_1}$, with trainable banks permitted to equal one another and unchanged private adapter classes. Copy each coarse bank into every refined child and retain the private adapters and layer scalars. The finer model reproduces every function in the coarser class, so $\Theta_{K_1}\subseteq\Theta_{K_2}$ as functional classes (despite different parameter coordinates). Infima of any common objective cannot increase on the larger class, giving
+\label{app:nested-class}
+Let $\Pi_{K_2}$ refine $\Pi_{K_1}$, with trainable banks permitted to equal one another and unchanged private adapter classes. Copy each coarse bank into every refined child and retain the private adapters and layer scalars. The finer model reproduces every function in the coarser class, so $\Theta_{K_1}\subseteq\Theta_{K_2}$ as functional classes (despite different parameter coordinates). For a common objective, the infimum cannot increase. In particular, hold the data, geometry, supervised set $\cS$, and reliability weights fixed across partitions. Then
 \begin{equation}
 \inf_{\theta\in\Theta_{K_2}}\cL_{\FAD}(\theta)\le\inf_{\theta\in\Theta_{K_1}}\cL_{\FAD}(\theta),\qquad K_2>K_1.
 \label{eq:nested}
 \end{equation}
-Supremum of the fixed-geometry score in Eq.~\eqref{eq:exact} cannot decrease. Non-nested partitions do not automatically obey these statements.
+The supremum of the fixed-geometry score in Eq.~\eqref{eq:exact} cannot decrease. Non-nested partitions do not automatically obey these statements.
 
 Define $D^\star(b)=\inf_{P(\theta)\le b}\cL_{\FAD}(\theta)$. Nested budget-feasible sets imply its monotonicity. For fixed budget the task-loss problem subject to $\cL_{\FAD}\le D_0$ has Lagrangian $\cL_{\CE}+\lambda(\cL_{\FAD}-D_0)$, $\lambda\ge0$, whose student-dependent part is the implemented objective. This is a structural storage-distortion analogy; no coding theorem, literal information bottleneck, strong duality, or full nonconvex Pareto recovery is asserted. Even a global minimizer of the combined objective need not have a monotone FAD component across budgets.
 

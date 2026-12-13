@@ -84,3 +84,5 @@ See [the figure design guide](docs/FIGURE_DESIGN.md) and [standalone plotting su
 The limited [synthetic theory illustration](visualization/SYNTHETIC_RECOVERABILITY.md) accompanies Figure J.1. It illustrates existing results only; empirical data and original execution logic are unchanged.
 
 The current [parameter and notation guide](docs/PARAMETER_GUIDE.md) maps Appendix A.1/A.7 to the unchanged implementation, including the supervised-layer mask.
+
+Run python scripts/verify_record_reconciliation.py to check [archived numerical records and Appendix E rounding](manuscript_reference/data/audit_records/README.md).

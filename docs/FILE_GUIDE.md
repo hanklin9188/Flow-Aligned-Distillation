@@ -4,7 +4,7 @@
 
 | Path | Purpose |
 |---|---|
-| `paper/icml_final.pdf` | Current complete manuscript, eight main pages and 34 total pages |
+| `paper/icml_final2.pdf` | Current complete manuscript, eight main pages and 34 total pages |
 | `paper/ICML2027_FAD_sources.zip` | Anonymous compilable manuscript and editable figure source |
 | `paper/ICML2027_synthetic_recoverability.zip` | One synthetic theory figure, CPU code and independent exact outputs |
 | `assets/icml2027/` | Current architecture, empirical figures and explicitly synthetic Figure J.1 |

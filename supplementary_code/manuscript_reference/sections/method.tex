@@ -4,7 +4,7 @@ Allocation restricts the student computation class, teacher geometry defines its
 
 
 \subsection{Allocation Defines the Feasible Recovery Class}
-Let $L$ be the layer count, $D$ the hidden width, and $[n]=\{1,\ldots,n\}$. The teacher has independent FFNs, while the student stores $K$ FFN banks with assignment $g:[L]\to[K]$. For normalized post-attention input $\xi_S^{(\ell)}$, its FFN residual update is
+Let $L$ be the layer count, $D$ the hidden width, and $[n]=\{1,\ldots,n\}$. Layer $\ell\in[L]$ has code index $j=\ell-1$. The teacher uses separate FFNs. The student assigns layers to $K$ banks via $g:[L]\to[K]$. For normalized post-attention input $\xi_S^{(\ell)}$, its FFN residual update is
 \begin{equation}
 v_S^{(\ell)}=s_\ell F(\xi_S^{(\ell)};W^{g(\ell)})+U^{(\ell)}V^{(\ell)}\xi_S^{(\ell)},
 \label{eq:student}
@@ -41,9 +41,9 @@ where $p_{\mathrm{base}}$ and $p_{i\to j}$ are original and substituted-model pr
 d_{\mathrm{CL}}(A,B)=\max_{i\in A,j\in B}\widehat C_{ij}.
 \label{eq:complete-link}
 \end{equation}
-The restricted-late policy constrains admissible merges, forms $K$ banks, and initializes them from medoids (Appendix~\ref{app:structure}). The primary partition ties zero-based layers 16--18 and 19--26; other layers remain private. They reduce the bank count by $2+7=9$.
+The restricted-late policy constrains admissible merges, forms $K$ banks, and initializes them from medoids (Appendix~\ref{app:structure}). The primary groups have code indices 16--18 and 19--26 (layers $\ell=17$--$19$ and $20$--$27$). The other 17 layers keep separate banks.
 
-If every merge within an admissible group has height at most $\tau$, its measured pairwise diameter is at most $\tau$ (Appendix~\ref{app:structure}). This controls measured single-replacement incompatibility, without guaranteeing simultaneous error or task accuracy. The surrogate does not minimize the conditional spectral distortion below; RQ1 tests its relevance.
+If every merge within an admissible group has height at most $\tau$, its measured pairwise diameter is at most $\tau$ (Appendix~\ref{app:structure}). This controls measured single-replacement incompatibility, without guaranteeing simultaneous error or task accuracy. RQ1 tests this surrogate empirically. It does not optimize the conditional distortion in Section~\ref{sec:theory}.
 
 \subsection{Local FFN Residual Updates}
 For $M\in\{T,S\}$, a pre-norm residual block satisfies
@@ -88,7 +88,7 @@ The local gradient is $\nabla_e d_\ell=2M_\ell e$ and its Hessian is $2M_\ell$. 
 \nabla_{W^q}\cL_{\FAD}=\frac2r\sum_{\ell\in\cS}\pi_\ell\E[J_{\ell,q}^\top M_\ell e_\ell],
 \label{eq:gradient}
 \end{equation}
-where $J_{\ell,q}=\partial v_S^{(\ell)}/\partial W^q$ is the total Jacobian through all upstream occurrences. It can be nonzero even if $g(\ell)\ne q$. Restricting the sum to direct occurrences would omit indirect effects. Geometry weights discrepancies in shared-parameter updates, without a gradient-conflict or convergence guarantee.
+where $J_{\ell,q}=\partial v_S^{(\ell)}/\partial W^q$ is the total Jacobian through all upstream occurrences. It can be nonzero even if $g(\ell)\ne q$. Restricting the sum to direct occurrences would omit indirect effects. Geometry reweights these gradient contributions but does not guarantee that they agree or that training converges.
 
 
 \paragraph{Staged procedure.}

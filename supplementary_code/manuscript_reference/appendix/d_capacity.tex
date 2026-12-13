@@ -2,7 +2,7 @@
 \label{app:capacity}
 
 \subsection{Stronger-compression objective stress test}
-This single-run study compares recovery objectives at three sharing budgets. It shows that the primary FAD MMLU advantage does not persist at $K=17/15$. Higher commonsense recovery in these blocks cannot be substituted for cross-task retention.
+This single-run study compares recovery objectives at three sharing budgets. It shows that the primary FAD MMLU advantage does not persist at $K=17$ or $K=15$, despite the higher commonsense scores.
 \begin{table}[H]
 \caption{Single-run stronger-compression objective study. Budgets are nominal, with parameter accounting in Appendix~\ref{app:implementation}. $K=19$ entries are anchors rather than three-seed means.}
 \label{tab:app-compression-objectives}
@@ -38,7 +38,9 @@ $K$ & \textbf{Reduction} & \textbf{Objective} & \textbf{Common.}
 \subsection{Nested structural restriction at fixed geometry}
 We study a separate refinement sequence with fixed teacher geometry. Figure~\ref{fig:nested} is re-created from its vector data paths. Axis ticks and path coordinates are recorded in \texttt{nested\_vector\_extraction.json}. Approximate plotted losses are 0.104, 0.125, 0.144, and 0.176; approximate commonsense scores are 85.38, 85.30, 85.03, and 83.20 for $K=22,19,17,15$. These precision-limited figure values are not promoted to raw evaluation outputs. No missing point was interpolated and no theoretical curve was fitted.
 
-The D.1 and D.2 accuracies belong to separate experiment families. The nested-class theorem concerns class inclusion at fixed geometry and the same adapter family; a monotone series of checkpoint losses does not prove the optimizer attained the global optima. A minimizer of CE plus FAD may also trade its FAD component against task loss.
+The archived curve records the last training loss (\texttt{last\_train\_core\_loss}). Applying \texttt{all\_shared\_layers} to the nested partitions in Appendix~\ref{app:structure} selects zero-based layers 19--26, 16--26, 14--26, and 12--26, respectively (8, 11, 13, and 15 layers). These sets follow from the partitions and selection rule. The curve alone does not identify each run's mask. The separate stress test in D.1 need not use these partitions.
+
+Changing $\cS$ changes both the terms averaged and the normalizer $\sum_{\ell\in\cS}\gamma_\ell$. Even with fixed teacher geometry, Appendix~\ref{app:nested-class} orders infima only for a common loss. Joint CE and FAD training need not attain those infima.
 
 \begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{figures/nested.pdf}
 \caption{Separate nested-partition family. Points are approximately recovered from vector paths and ticks, without interpolation. Reductions are nominal; approximate graphical values are distinguished from raw checkpoint measurements.}\label{fig:nested}\end{figure}

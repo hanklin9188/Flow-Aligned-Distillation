@@ -942,8 +942,8 @@
       "source": "current manuscript and unchanged implementation",
       "note": "Definitions only; no execution logic or numerical result changed.",
       "path": "docs/PARAMETER_GUIDE.md",
-      "size": 2941,
-      "sha256": "453f01b591fe025b161afd88e6ed6769b5bc43211358ed5bdef45effea34c74c"
+      "size": 3535,
+      "sha256": "7162d207cb6a3a1b4970f3bd88555605cefde9e3456fb6d0688736d5365a8b98"
     },
     {
       "path": "docs/REPRODUCE.md",
@@ -963,8 +963,8 @@
     },
     {
       "path": "docs/RESULTS_AND_PROVENANCE.md",
-      "size": 4052,
-      "sha256": "43db726ff4f1a0d59d85eab0b990b5000c17c538fb51d48a6dd286aced900df6",
+      "size": 4043,
+      "sha256": "d790564c929e9608064494c9c00529d3731c606dcba77fec44a1198b28f8627d",
       "category": "reconstructed_documentation",
       "source": null,
       "note": ""
@@ -987,80 +987,80 @@
     },
     {
       "path": "manuscript_reference/appendix/a_implementation.tex",
-      "size": 14018,
-      "sha256": "3926996e4fdd2c1ba9d2d54cde83bb84d2f2e212a5d9670ab798f7e97eba49d2",
+      "size": 13955,
+      "sha256": "32287b0b5db897d835bfe753f1be91b0100a24ee34d6ec6e99f51e5827184abc",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/a_implementation.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/b_results.tex",
-      "size": 8249,
-      "sha256": "14c5276b9937206d188835ace1b94c55d69ae88c0b92785b7daa856c185ebcc1",
+      "size": 8148,
+      "sha256": "b871a28055cc87c4fd0d0b3391e030becf4411d2968c74cdde4887f9f8a9d452",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/b_results.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/c_geometry.tex",
-      "size": 7755,
-      "sha256": "91d4288d043cfdc12d893d3882a98aef78ab95906d29092c41d5c1d8f99f985c",
+      "size": 7725,
+      "sha256": "394440d6100835f2f44c657075f522792f15188ff54375bc6e24d02c3bb457c3",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/c_geometry.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/d_capacity.tex",
-      "size": 3079,
-      "sha256": "1c7053452a03a18fc37f44de3288506b7e895519afd1d3a7ecca8775f5d627d0",
+      "size": 3411,
+      "sha256": "a325e3eae95bc065f2a2a6e90375883ded7d2a4653a672cc1ae7db39fb29ec3e",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/d_capacity.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/e_scope.tex",
-      "size": 7232,
-      "sha256": "93285016fc581ac49f74cb4d827afb88382cd05ba0fee0ebbfcaccf6f130c813",
+      "size": 6957,
+      "sha256": "e2c9f95585644ad1f3f974fd63dcf2adfb921a4ef7ce28ed5380f40974687cbf",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/e_scope.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/f_structure.tex",
-      "size": 3086,
-      "sha256": "745adda753100084f164d5398c248812a051a1d31d652a50fa81a8bcda2c15d4",
+      "size": 3109,
+      "sha256": "a544564a895f82e14f8240f48f6a03e3c7946b166e057d5ff798e717212a94bb",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/f_structure.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/h_proofs.tex",
-      "size": 9489,
-      "sha256": "af893c2f1f83912d416520e1b14509ff1450fbdc070fadc128a8c5dd013baa35",
+      "size": 9491,
+      "sha256": "ae50b001337c3dc2943e041fc848f940c9649b2d7672105caaea9cc2d6e1aa00",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/h_proofs.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/i_stability.tex",
-      "size": 9365,
-      "sha256": "4800398713a6d7e4f8cb697706651df1c42fbcb49047c5b632ddf49bb945293f",
+      "size": 9489,
+      "sha256": "921cee3de9136b738984926e64bca4941f0f5c9ca185af1ecf9a22f186f3ecd2",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/i_stability.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/j_structural.tex",
-      "size": 24485,
-      "sha256": "375877ac0c4521ae0c291922eb8a5d8c9cde8d44789a47548537a626012a3a64",
+      "size": 24525,
+      "sha256": "26546205e96b1ee63cd6bcec203ffa9197a3805fc75a1443e16c7dd264f375f0",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/j_structural.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/appendix/k_tradeoff.tex",
-      "size": 5854,
-      "sha256": "4abde4259b947a5eb6cbde1e35b492177a59ae5ee4d4a6cb1c017390d9875dcb",
+      "size": 6421,
+      "sha256": "4e48a2207e20ad30a57b41c69855d1c1c7214bc0df99bfdaa027e0f53338e9a5",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/appendix/k_tradeoff.tex",
       "note": "Byte-identical current manuscript reference excerpt."
@@ -1072,6 +1072,94 @@
       "category": "preexisting_manuscript_transcription_or_arithmetic",
       "source": "icml2027/data/arithmetic_audit.json",
       "note": "Byte-identical copy."
+    },
+    {
+      "category": "numerical_reconciliation",
+      "source": "archived numerical summaries and read-only verification",
+      "note": "No new model execution or change to measurements.",
+      "path": "manuscript_reference/data/audit_records/all_seed_results.csv",
+      "size": 1932,
+      "sha256": "e8acc2d94f674b526b7da34e5fe6a38397bbd6ba87bb3d8b09fc86e8da802c36"
+    },
+    {
+      "category": "numerical_reconciliation",
+      "source": "archived numerical summaries and read-only verification",
+      "note": "No new model execution or change to measurements.",
+      "path": "manuscript_reference/data/audit_records/calibration_sensitivity.csv",
+      "size": 139,
+      "sha256": "c97ac7bf17d2476a005f43b57b5b0008395aa84ff827a98d27c60bd94ec373d6"
+    },
+    {
+      "category": "numerical_reconciliation",
+      "source": "archived numerical summaries and read-only verification",
+      "note": "No new model execution or change to measurements.",
+      "path": "manuscript_reference/data/audit_records/compression_objectives.csv",
+      "size": 5046,
+      "sha256": "8f1ab7e8a408ca95734e1f3c8c30d8978b78b69c0be03f46b884401459660347"
+    },
+    {
+      "category": "numerical_reconciliation",
+      "source": "archived numerical summaries and read-only verification",
+      "note": "No new model execution or change to measurements.",
+      "path": "manuscript_reference/data/audit_records/nested_budget_curve.json",
+      "size": 1619,
+      "sha256": "8030d0a99fffb4d109c08c50877f8c010b3752bfb0317231f76601517c33bbc1"
+    },
+    {
+      "category": "numerical_reconciliation",
+      "source": "archived numerical summaries and read-only verification",
+      "note": "No new model execution or change to measurements.",
+      "path": "manuscript_reference/data/audit_records/performance.csv",
+      "size": 1614,
+      "sha256": "1bbd66e374e5b3f4979f6bad89ab2c4ae0247df2366c59322353982830f509ea"
+    },
+    {
+      "category": "numerical_reconciliation",
+      "source": "archived numerical summaries and read-only verification",
+      "note": "No new model execution or change to measurements.",
+      "path": "manuscript_reference/data/audit_records/perplexity.csv",
+      "size": 1850,
+      "sha256": "9d33e7218bc4ad9623a891df4f392f2e086d770c7d7439f573cbec4423388a90"
+    },
+    {
+      "category": "numerical_reconciliation",
+      "source": "archived numerical summaries and read-only verification",
+      "note": "No new model execution or change to measurements.",
+      "path": "manuscript_reference/data/audit_records/README.md",
+      "size": 2275,
+      "sha256": "9fabdffb7b31315d32a5e514106bf74ff4475c7a1c35c3523cb5a66af51a47da"
+    },
+    {
+      "category": "numerical_reconciliation",
+      "source": "archived numerical summaries and read-only verification",
+      "note": "No new model execution or change to measurements.",
+      "path": "manuscript_reference/data/audit_records/record_manifest.json",
+      "size": 3427,
+      "sha256": "520961d265848961aed96a5f399f33e653fc527339ddf2d419db790c377c0b31"
+    },
+    {
+      "category": "numerical_reconciliation",
+      "source": "archived numerical summaries and read-only verification",
+      "note": "No new model execution or change to measurements.",
+      "path": "manuscript_reference/data/audit_records/sharing_policy_comparison.csv",
+      "size": 161,
+      "sha256": "29768ac880b55430c223f6867a24734c78906d2113aeb6cb9343ab5e1c7b3340"
+    },
+    {
+      "category": "numerical_reconciliation",
+      "source": "archived numerical summaries and read-only verification",
+      "note": "No new model execution or change to measurements.",
+      "path": "manuscript_reference/data/audit_records/training_seed_summary.csv",
+      "size": 1357,
+      "sha256": "122f5c2aa7d3d553fd2531d4b0179084e9078fa529a3ea91643e3535096c116c"
+    },
+    {
+      "category": "numerical_reconciliation",
+      "source": "archived numerical summaries and read-only verification",
+      "note": "No new model execution or change to measurements.",
+      "path": "manuscript_reference/data/audit_records/trajectory_summary.csv",
+      "size": 3663,
+      "sha256": "5715435b71551ea94948cb93da901f6934948b8496a44dd79185ed2e5dd403bf"
     },
     {
       "path": "manuscript_reference/data/experiment_provenance.csv",
@@ -1371,48 +1459,48 @@
     },
     {
       "path": "manuscript_reference/sections/abstract.tex",
-      "size": 1215,
-      "sha256": "c6dc00cbe17f8943f8c3e1aa8811389f2b4b76e6bc5168cc5b2a8d4d346bcbf8",
+      "size": 1001,
+      "sha256": "5e16f7b79ada54a00c929f9c278fe3fb43a93cc51fcabc1a5329ba235e184b35",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/abstract.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/sections/discussion.tex",
-      "size": 1425,
-      "sha256": "0295ef19212c6921edcd16009bbab38d72307c931b2fd4da5174a879ca856a5d",
+      "size": 1337,
+      "sha256": "b3b9dc5ebce55b385ea6d1203cb7eb3d142f20534e3e7f5976b1835289d9b3bb",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/discussion.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/sections/experiments.tex",
-      "size": 8073,
-      "sha256": "a41bf3caf1d0b15c8f42a5aae958546c02b50f1ec33729c0169d1b35156b2305",
+      "size": 8005,
+      "sha256": "e08372f5da86396f9a613bf25f93f65a0aae1fece3adae60ff30974d1d613595",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/experiments.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/sections/introduction.tex",
-      "size": 3766,
-      "sha256": "c5ebe66d92cad33738c161be8b399d916367d051404100cda0975187809894db",
+      "size": 3747,
+      "sha256": "56c45c7206a899d62e0f9371f25f456cd2523aa5913006f3d786db246273c054",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/introduction.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/sections/method.tex",
-      "size": 8566,
-      "sha256": "22238fe80a24d052c88311e226090a0e3d465b09a2902ab07242783b4b9b936f",
+      "size": 8620,
+      "sha256": "a9e5d842ddb4bc9b63b49eb7de431943c7ed533ac6c71f8503a356b22e0db95d",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/method.tex",
       "note": "Byte-identical current manuscript reference excerpt."
     },
     {
       "path": "manuscript_reference/sections/theory.tex",
-      "size": 10596,
-      "sha256": "adfb5cbc5976d5103bd6daf947a5e9e0859dcc39b76458d4b923518e9ba3477f",
+      "size": 10617,
+      "sha256": "ed4469aceb6f84e29b385d9c39eb1c8b1af27a352b34b01b467319afcf7c0aeb",
       "category": "latest_manuscript_reference_excerpt",
       "source": "icml2027/sections/theory.tex",
       "note": "Byte-identical current manuscript reference excerpt."
@@ -1459,8 +1547,8 @@
     },
     {
       "path": "provenance/MANUSCRIPT_ALIGNMENT_REVIEW.json",
-      "size": 6003,
-      "sha256": "84cb27fd5875fc92a89283da192a58c10ae0a84a3a9aef1018a4b2fd6352b7d2",
+      "size": 6158,
+      "sha256": "78f828d8652121366bfd8ea36b2cb5c1b76e4367d13876b3a8b6f8d77fa8f06e",
       "category": "reconstructed_static_alignment_record",
       "source": "editorial manuscript/source alignment",
       "note": "Current manuscript correspondence; no research execution change."
@@ -1483,8 +1571,8 @@
     },
     {
       "path": "README.md",
-      "size": 8956,
-      "sha256": "00fc4ca771c468466ee83a3ba1a33ca7607b798968b9686261ef20303962bfb0",
+      "size": 9124,
+      "sha256": "cab05a941be3b72f499a43ff1972235da63698396f47822d45ef429197add9e1",
       "category": "reconstructed_documentation",
       "source": null,
       "note": ""
@@ -1832,6 +1920,14 @@
       "category": "reconstructed_verification_tool",
       "source": null,
       "note": ""
+    },
+    {
+      "category": "numerical_reconciliation",
+      "source": "archived numerical summaries and read-only verification",
+      "note": "No new model execution or change to measurements.",
+      "path": "scripts/verify_record_reconciliation.py",
+      "size": 3316,
+      "sha256": "d41118dee6cdd9cd670ef672297166ea5d7b4507897144b7ce3bc3a502997ffe"
     },
     {
       "path": "THIRD_PARTY.md",

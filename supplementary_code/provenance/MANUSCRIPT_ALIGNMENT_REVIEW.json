@@ -40,55 +40,55 @@
   "reference_files": [
     {
       "path": "manuscript_reference/sections/method.tex",
-      "sha256": "22238fe80a24d052c88311e226090a0e3d465b09a2902ab07242783b4b9b936f"
+      "sha256": "a9e5d842ddb4bc9b63b49eb7de431943c7ed533ac6c71f8503a356b22e0db95d"
     },
     {
       "path": "manuscript_reference/sections/experiments.tex",
-      "sha256": "a41bf3caf1d0b15c8f42a5aae958546c02b50f1ec33729c0169d1b35156b2305"
+      "sha256": "e08372f5da86396f9a613bf25f93f65a0aae1fece3adae60ff30974d1d613595"
     },
     {
       "path": "manuscript_reference/sections/theory.tex",
-      "sha256": "adfb5cbc5976d5103bd6daf947a5e9e0859dcc39b76458d4b923518e9ba3477f"
+      "sha256": "ed4469aceb6f84e29b385d9c39eb1c8b1af27a352b34b01b467319afcf7c0aeb"
     },
     {
       "path": "manuscript_reference/appendix/a_implementation.tex",
-      "sha256": "3926996e4fdd2c1ba9d2d54cde83bb84d2f2e212a5d9670ab798f7e97eba49d2"
+      "sha256": "32287b0b5db897d835bfe753f1be91b0100a24ee34d6ec6e99f51e5827184abc"
     },
     {
       "path": "manuscript_reference/appendix/b_results.tex",
-      "sha256": "14c5276b9937206d188835ace1b94c55d69ae88c0b92785b7daa856c185ebcc1"
+      "sha256": "b871a28055cc87c4fd0d0b3391e030becf4411d2968c74cdde4887f9f8a9d452"
     },
     {
       "path": "manuscript_reference/appendix/c_geometry.tex",
-      "sha256": "91d4288d043cfdc12d893d3882a98aef78ab95906d29092c41d5c1d8f99f985c"
+      "sha256": "394440d6100835f2f44c657075f522792f15188ff54375bc6e24d02c3bb457c3"
     },
     {
       "path": "manuscript_reference/appendix/d_capacity.tex",
-      "sha256": "1c7053452a03a18fc37f44de3288506b7e895519afd1d3a7ecca8775f5d627d0"
+      "sha256": "a325e3eae95bc065f2a2a6e90375883ded7d2a4653a672cc1ae7db39fb29ec3e"
     },
     {
       "path": "manuscript_reference/appendix/e_scope.tex",
-      "sha256": "93285016fc581ac49f74cb4d827afb88382cd05ba0fee0ebbfcaccf6f130c813"
+      "sha256": "e2c9f95585644ad1f3f974fd63dcf2adfb921a4ef7ce28ed5380f40974687cbf"
     },
     {
       "path": "manuscript_reference/appendix/f_structure.tex",
-      "sha256": "745adda753100084f164d5398c248812a051a1d31d652a50fa81a8bcda2c15d4"
+      "sha256": "a544564a895f82e14f8240f48f6a03e3c7946b166e057d5ff798e717212a94bb"
     },
     {
       "path": "manuscript_reference/appendix/h_proofs.tex",
-      "sha256": "af893c2f1f83912d416520e1b14509ff1450fbdc070fadc128a8c5dd013baa35"
+      "sha256": "ae50b001337c3dc2943e041fc848f940c9649b2d7672105caaea9cc2d6e1aa00"
     },
     {
       "path": "manuscript_reference/appendix/i_stability.tex",
-      "sha256": "4800398713a6d7e4f8cb697706651df1c42fbcb49047c5b632ddf49bb945293f"
+      "sha256": "921cee3de9136b738984926e64bca4941f0f5c9ca185af1ecf9a22f186f3ecd2"
     },
     {
       "path": "manuscript_reference/appendix/j_structural.tex",
-      "sha256": "375877ac0c4521ae0c291922eb8a5d8c9cde8d44789a47548537a626012a3a64"
+      "sha256": "26546205e96b1ee63cd6bcec203ffa9197a3805fc75a1443e16c7dd264f375f0"
     },
     {
       "path": "manuscript_reference/appendix/k_tradeoff.tex",
-      "sha256": "4abde4259b947a5eb6cbde1e35b492177a59ae5ee4d4a6cb1c017390d9875dcb"
+      "sha256": "4e48a2207e20ad30a57b41c69855d1c1c7214bc0df99bfdaa027e0f53338e9a5"
     },
     {
       "path": "manuscript_reference/data/verified_results.json",
@@ -108,15 +108,15 @@
     },
     {
       "path": "manuscript_reference/sections/abstract.tex",
-      "sha256": "c6dc00cbe17f8943f8c3e1aa8811389f2b4b76e6bc5168cc5b2a8d4d346bcbf8"
+      "sha256": "5e16f7b79ada54a00c929f9c278fe3fb43a93cc51fcabc1a5329ba235e184b35"
     },
     {
       "path": "manuscript_reference/sections/introduction.tex",
-      "sha256": "c5ebe66d92cad33738c161be8b399d916367d051404100cda0975187809894db"
+      "sha256": "56c45c7206a899d62e0f9371f25f456cd2523aa5913006f3d786db246273c054"
     },
     {
       "path": "manuscript_reference/sections/discussion.tex",
-      "sha256": "0295ef19212c6921edcd16009bbab38d72307c931b2fd4da5174a879ca856a5d"
+      "sha256": "b3b9dc5ebce55b385ea6d1203cb7eb3d142f20534e3e7f5976b1835289d9b3bb"
     }
   ],
   "protected_files": 149,
@@ -130,5 +130,9 @@
     "notation_index": "Appendix A.7 / Table A.3",
     "supervised_layers": "all_shared_layers; primary zero-based 16-26",
     "logic_or_results_changed": false
+  },
+  "five_point_review": {
+    "display_corrections": "manuscript_reference/data/audit_records/record_manifest.json",
+    "new_measurements": false
   }
 }

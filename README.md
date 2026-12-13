@@ -4,7 +4,7 @@
 
 ### Geometry-Aware Computational Recovery under Structural Compression
 
-[Read the paper](paper/icml_final.pdf) · [Download PDF](https://github.com/hanklin9188/Flow-Aligned-Distillation/raw/refs/heads/main/paper/icml_final.pdf) · [繁體中文](README_zh-TW.md) · [Method](docs/METHOD.md) · [Results](docs/RESULTS.md) · [Reproduce](REPRODUCIBILITY.md)
+[Read the paper](paper/icml_final2.pdf) · [Download PDF](https://github.com/hanklin9188/Flow-Aligned-Distillation/raw/refs/heads/main/paper/icml_final2.pdf) · [LaTeX ZIP](paper/ICML2027_FAD_sources.zip) · [繁體中文](README_zh-TW.md) · [Method](docs/METHOD.md) · [Results](docs/RESULTS.md) · [Reproduce](REPRODUCIBILITY.md)
 
 [![Verify research artifact](https://github.com/hanklin9188/Flow-Aligned-Distillation/actions/workflows/verify.yml/badge.svg)](https://github.com/hanklin9188/Flow-Aligned-Distillation/actions/workflows/verify.yml)
 
@@ -12,7 +12,9 @@
 
 **Which teacher computations can a structurally compressed model recover within its remaining capacity?** FAD studies this budget-constrained question by connecting shared FFN allocation, teacher-induced residual geometry, and layer-private low-rank correction. The contribution concerns local FFN computational recoverability and measured downstream task recovery.
 
-The [current ICML-format manuscript](paper/icml_final.pdf) contains eight main-text pages and 35 pages in total. [LaTeX sources](paper/ICML2027_FAD_sources.zip), [supplementary code](supplementary_code.zip), and a [standalone synthetic-theory reproduction package](paper/ICML2027_synthetic_recoverability.zip) accompany the PDF. File hashes are recorded in [paper/manifest.json](paper/manifest.json). Primary numerical settings are consolidated in Appendix A.1; Appendix A.7 explains the notation and parameter roles. See the [parameter guide](supplementary_code/docs/PARAMETER_GUIDE.md).
+The [current ICML-format manuscript](paper/icml_final2.pdf) contains eight main-text pages and 35 pages in total. [LaTeX sources](paper/ICML2027_FAD_sources.zip), [supplementary code](supplementary_code.zip), and a [standalone synthetic-theory reproduction package](paper/ICML2027_synthetic_recoverability.zip) accompany the PDF. File hashes are recorded in [paper/manifest.json](paper/manifest.json). Primary numerical settings are consolidated in Appendix A.1; Appendix A.7 explains the notation and parameter roles. See the [parameter guide](supplementary_code/docs/PARAMETER_GUIDE.md).
+
+At K = 19, all 28 layers have private adapters. Only the 11 layers in the two shared groups receive direct FAD supervision. Code indices 16–18 and 19–26 correspond to layers 17–19 and 20–27 in the equations. Applying the same selection rule to the four nested partitions changes the supervised set, so the loss curve does not test the fixed-mask theorem. See Appendices D.2 and K.3.
 
 ## One recovery problem, three connected stages
 
@@ -62,7 +64,7 @@ Increasing private rank reduces the accessible spectral tail, while a fixed-inpu
 
 ## Scientific scope
 
-Local projected FFN recovery, downstream task accuracy and full-sequence autoregressive likelihood are different outcomes. Task-oriented recovery does not guarantee language-modeling preservation; substantial likelihood degradation is observed. The complete C4/WikiText-2, replay and auxiliary-KL results, including unfavorable outcomes, remain in Appendix E. Replay is preliminary trade-off evidence. Stronger compression also removes FAD's primary MMLU advantage in some tested settings. Fewer stored parameters alone do not establish inference acceleration. See [the paper](paper/icml_final.pdf) and [limitations](LIMITATIONS.md).
+Local projected FFN recovery, downstream task accuracy and full-sequence autoregressive likelihood are different outcomes. Task-oriented recovery does not guarantee language-modeling preservation; substantial likelihood degradation is observed. The complete C4/WikiText-2, replay and auxiliary-KL results, including unfavorable outcomes, remain in Appendix E. Replay is preliminary trade-off evidence. Stronger compression also removes FAD's primary MMLU advantage in some tested settings. Fewer stored parameters alone do not establish inference acceleration. See [the paper](paper/icml_final2.pdf) and [limitations](LIMITATIONS.md).
 
 ## Code and reproducibility
 

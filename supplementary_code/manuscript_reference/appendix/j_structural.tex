@@ -29,7 +29,7 @@ The actual weighted error is at least its minimum over a free common bank output
 \[
 \|Q-\mathsf{L}Z\|_F^2=\|Q(I-P)\|_F^2+\|QP-\mathsf{L}Z\|_F^2.
 \]
-Eckart--Young bounds the second term by $\sum_{j>q}s_j^2(QP)$, proving the theorem. This step relaxes the separate block rank constraints; it establishes a lower bound, not a general formula for the optimum. One may tighten $q$ to $\sum_i\min\{\rho_i,r,\rank X\}$ without changing the proof.
+Eckart--Young bounds the second term from below by $\sum_{j>q}s_j^2(QP)$, proving the theorem. This step relaxes the separate block rank constraints; it establishes a lower bound, not a general formula for the optimum. One may tighten $q$ to $\sum_i\min\{\rho_i,r,\rank X\}$ without changing the proof.
 \end{proof}
 
 There is an exact bank-free feasibility condition in the free-output relaxation:
@@ -123,7 +123,7 @@ For $T_i=s_iF+A_iX+E_i$, $i=1,2$, with $\rank A_i\le\rho$ and integer $\rho\ge0$
 H=(s_2^2C_1^{-1}+s_1^2C_2^{-1})^{-1},\qquad Q_{12}=H^{1/2}B^\top(s_2T_1-s_1T_2).
 \]
 Then $\sum_i\|C_i^{1/2}B^\top E_i\|_F^2\ge\Phi_{2\rho}(Q_{12};P_X)$, where
-$\Phi_k(V;P)=\|V(I-P)\|_F^2+\sum_{j>k}s_j^2(VP)$. The minimum is attained when the shared output is unrestricted. For a specified FFN class, equality requires the constructed projected bank outputs to be realizable.
+$\Phi_k(V;P)=\|V(I-P)\|_F^2+\sum_{j>k}s_j^2(VP)$. The minimum is attained when the shared output is unrestricted. A restricted FFN class attains equality only if it realizes a projected bank output for some optimal contrast fit and error split.
 \end{proposition}
 This is also the $m=2$, common-basis specialization of Theorem~\ref{thm:structural}: both eliminate exactly the common weighted bank subspace, so their contrast matrices agree up to an orthogonal row transformation. Unlike the group certificate for $m>2$, every accessible rank-$2\rho$ two-layer correction admits the required two-piece split.
 

@@ -1,6 +1,6 @@
 # Results in the current manuscript
 
-[Read the complete PDF](../paper/icml_final.pdf). All numbers below are existing manuscript results; no new model experiment accompanies this release.
+[Read the complete PDF](../paper/icml_final2.pdf). All numbers below are existing manuscript results; no new model experiment accompanies this release.
 
 ## Primary objective study: fixed K=19
 
@@ -51,4 +51,4 @@ Seed 44 basis/precision ablations are single runs. Residual-update PCA plus laye
 | Adaptive-exit/runtime results | Separate optional deployment study |
 | Figure J.1 | Deterministic synthetic matrices, not an LLM experiment |
 
-The full external 3B/8B comparisons, domain breakdowns, diagnostics, nested partitions and likelihood results remain in the [paper](../paper/icml_final.pdf). The unchanged current result transcriptions are in [verified_results.json](../supplementary_code/manuscript_reference/data/verified_results.json); their source-table and graphical precision distinctions are retained. [Archived portfolio tables](ARCHIVED_RESULTS.md) remain available with their original values and protocol notes.
+The full external 3B/8B comparisons, domain breakdowns, diagnostics, nested partitions and likelihood results remain in the [paper](../paper/icml_final2.pdf). The unchanged current result transcriptions are in [verified_results.json](../supplementary_code/manuscript_reference/data/verified_results.json); their source-table and graphical precision distinctions are retained. [Archived portfolio tables](ARCHIVED_RESULTS.md) remain available with their original values and protocol notes.

@@ -1,13 +1,13 @@
 {
-  "paper": "icml_final.pdf",
-  "sha256": "c3528b124c349e0f389d3dd1b40e8cc2b64557c84f2a6926b9fe4e8fb3bfa01e",
+  "paper": "icml_final2.pdf",
+  "sha256": "04bb3ec8080de521635f6a5cba682df32121a7b4ba0da3342f1f641b5f31ba35",
   "main_pages": 8,
   "total_pages": 35,
   "scope": "Geometry-aware budget-constrained computational recoverability under structural compression",
   "source_archive": "ICML2027_FAD_sources.zip",
-  "source_sha256": "60d9b961fb17fc013e83ccb1a537dd7c5a05e6bcc8ac88cbb2dfcfb83127f216",
+  "source_sha256": "89699ce0f0be69f6b617d31435d7240830638baa50ddd92382303b5bd13be569",
   "synthetic_archive": "ICML2027_synthetic_recoverability.zip",
   "synthetic_sha256": "bc4972fa37caefefc93f8741b874739fe32e1c89c2159cf1035cddc4f253bb23",
   "synthetic_scope": "Deterministic CPU matrices illustrating existing theorems; no empirical LLM claim or historical experiment input.",
-  "editorial_revision": "English prose refinement and parameter/notation index; methods and experimental results unchanged."
+  "editorial_revision": "Layer indexing, direct supervision and adapter capacity, nested-mask assumptions, and likelihood rounding. Original measurements and research logic preserved."
 }

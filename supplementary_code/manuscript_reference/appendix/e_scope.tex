@@ -1,4 +1,4 @@
-\section{Generic-Language Likelihood and Existing Mitigation}
+\section{Full-Sequence Likelihood and Mitigation Trade-offs}
 \label{app:scope}
 
 Local FFN computational recovery measures projected update discrepancies on paired teacher/student contexts. Downstream task recovery is evaluated by commonsense and MMLU accuracy. Full-sequence autoregressive language modeling evaluates next-token likelihood across sequence positions; the results below assess that separate capability. Neither local update fit nor task accuracy establishes preservation of the sequence likelihood.
@@ -38,17 +38,17 @@ Logit KL & \textbf{9.024} & \textbf{8,298}\\
 Hidden MSE & 12.030 & 167,631\\
 Ambient & 13.535 & 755,494\\
 Isotropic & 14.091 & 1,316,761\\
-\fadlabel & 14.011 & --\\
+\fadlabel & 14.010 & 1,215,258\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Existing replay and KL interventions}
-The existing single-run replay and auxiliary-KL interventions provide preliminary mitigation evidence in this experiment family. Mild replay uses ratio 1/10, strong replay 1/4, and the additional KL coefficient is 0.25. Mild replay reduces C4 NLL from 14.011 to 6.398 (a 7.613 reduction, 54.34\% relative to the displayed FAD NLL), while MMLU-5 changes from 54.10 to 52.82. Commonsense changes from 85.30 to 85.40. The remaining NLL is still well above dense-teacher NLL 2.760, so the improvement does not constitute full language-modeling recovery.
+\subsection{Replay and auxiliary KL}
+We compare the FAD anchor with single runs using replay, auxiliary KL, or both. Mild replay uses ratio 1/10, strong replay 1/4, and the additional KL coefficient is 0.25. Mild replay reduces C4 NLL from 14.010 to 6.398 (a 7.612 reduction, 54.33\%, computed from unrounded archived values), while MMLU-5 changes from 54.10 to 52.82. Commonsense changes from 85.30 to 85.40. The remaining NLL is still well above dense-teacher NLL 2.760, so the improvement does not constitute full language-modeling recovery.
 
 The tested interventions show a likelihood--task trade-off, not a uniformly better setting: stronger replay and KL plus replay do not improve likelihood over mild replay, and task outcomes also vary. These single runs do not establish a generally effective remedy or distinguish causal explanations involving structural compression, recovery data, and supervision coverage. They motivate further investigation without changing the primary local-recovery claims.
 \begin{table}[H]
-\caption{Existing single-run mitigation evidence. FAD anchor, KL, and replay variants belong to this family; they are not new experiments or primary three-seed means.}
+\caption{Single-run likelihood and task accuracy for the FAD anchor and its variants. M0 and M5 denote zero- and five-shot MMLU.}
 \label{tab:app-c4-remedies}
 \centering
 \footnotesize
@@ -58,30 +58,30 @@ The tested interventions show a likelihood--task trade-off, not a uniformly bett
 \textbf{Variant} & \textbf{CS (\%)} & \textbf{M0 (\%)} & \textbf{M5 (\%)}
 & \textbf{Wiki NLL} $\downarrow$ & \textbf{C4 NLL} $\downarrow$ & \textbf{C4 PPL} $\downarrow$\\
 \midrule
-FAD anchor & 85.30 & \textbf{51.97} & \textbf{54.10} & 13.121 & 14.011 & --\\
+FAD anchor & 85.30 & \textbf{51.97} & \textbf{54.10} & 13.121 & 14.010 & 1,215,258\\
 FAD + KL(.25) & 85.07 & 41.34 & 52.07 & 10.149 & 10.574 & 39,111\\
 \textbf{FAD + mild replay (1/10)} & \textbf{85.40} & 47.22 & 52.82
 & \textbf{6.687} & \textbf{6.398} & \textbf{600.8}\\
-FAD + strong replay (1/4) & 85.27 & 45.64 & 52.67 & 7.534 & 7.189 & 1,324.6\\
+FAD + strong replay (1/4) & 85.27 & 45.64 & 52.67 & 7.533 & 7.189 & 1,324.6\\
 FAD + KL + replay & 84.87 & 41.61 & 52.08 & 7.375 & 7.474 & 1,761.9\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{NLL and perplexity rounding}
-NLL denotes mean negative log-likelihood in natural-log units; perplexity (PPL) is its exponential under the same token aggregation. NLL is shown to three decimals, while large perplexities are rounded to integers. Exponentiating the displayed NLL alone need not recover displayed perplexity. Interval checks against $\exp([\mathrm{NLL}-0.0005,\mathrm{NLL}+0.0005])$ explain the other primary objective pairs, but not the FAD pair: the archived perplexity 1,215,258 lies just outside the interval for NLL 14.011, even allowing integer rounding. Its incompatible perplexity is omitted in both tables rather than replaced by an invented value. NLL is used for likelihood comparisons here; the original reported measurements are unchanged.
+NLL denotes mean negative log-likelihood in natural-log units; perplexity (PPL) is its exponential under the same token aggregation. We round NLL and PPL independently from the unrounded records. The FAD C4 record is $14.010466789377146$, with PPL $1{,}215{,}257.795208993$, so its three-decimal NLL is $14.010$ and its integer PPL is $1{,}215{,}258$. Strong replay's WikiText-2 NLL is $7.533467229807152$, displayed as $7.533$. All 38 archived NLL/PPL pairs agree with exponentiation of their unrounded NLL. The supplement documents the records, hashes, and rounding corrections.
 
 \subsection{Experiment-family manifest}
 The manifest distinguishes experiment families and training/evaluation seeds. A dash denotes an unspecified field in this family map. The teacher is LoRA-fine-tuned and merged, and training selects the lowest validation decision-CE.
 \begin{table}[H]\caption{Compact family manifest. CS: seven-task commonsense macro; $r$: projection rank; $\rho$: adapter rank.}\centering\scriptsize
 \setlength{\tabcolsep}{3pt}\begin{tabular}{p{.17\linewidth}p{.21\linewidth}p{.18\linewidth}p{.13\linewidth}p{.20\linewidth}}\toprule
 Family & Structure/geometry & Objective & Train/eval seed & Evaluation and artifact\\\midrule
-Primary & 3B, $K=19$, restricted-late; $\rho=128,r=256$ & Six objectives & 42,43,44 /44 & CS, MMLU; Table 1 of original TeX\\
-Assignment & 3B, $K=19$; five policies & Fixed recovery & --/-- & CS; original sharing-policy table\\
-Components & Primary structure; basis or scale varies & CE+geometric term &44/44 & CS, MMLU, PIQA; original Appendix C\\
-Stress D.1 & 3B, $K=19,17,15$; manifests -- & Five objectives &Single run/-- & CS, MMLU; original D.1 table\\
-Nested D.2 & $K=22,19,17,15$; nested partitions; fixed geometry & CE+FAD &--/-- & CS, loss; original vector figures\\
-Generic/replay & 3B anchor; exact hashes -- & Six losses; KL/replay variants &Single run/-- & C4, Wiki, MMLU; original Appendix E\\
-External &3B/8B, nominal 15/20/25\%; exact counts -- & Complete frameworks &Single run/-- & CS, MMLU; original main external table\\\bottomrule
+Primary & 3B, $K=19$, restricted-late; $\rho=128,r=256$ & Six objectives & 42,43,44 /44 & CS, MMLU; Table~\ref{tab:objectives}\\
+Assignment & 3B, $K=19$; five policies & Fixed recovery & --/-- & CS; Figure~\ref{fig:assignment}\\
+Components & Primary structure; basis or scale varies & CE+geometric term &44/44 & CS, MMLU, PIQA; Appendix~\ref{app:geometry}\\
+Stress D.1 & 3B, $K=19,17,15$; manifests -- & Five objectives &Single run/-- & CS, MMLU; D.1\\
+Nested D.2 & $K=22,19,17,15$; nested partitions; fixed geometry & CE+FAD &--/-- & CS, loss; D.2\\
+Generic/replay & 3B anchor; exact hashes -- & Six losses; KL/replay variants &Single run/-- & C4, Wiki, MMLU; E.1--E.2\\
+External &3B/8B, nominal 15/20/25\%; exact counts -- & Complete frameworks &Single run/-- & CS, MMLU; Appendix~\ref{app:results}\\\bottomrule
 \end{tabular}\end{table}
 The external dense reference is $82.30\%$ CS and $49.42/51.20\%$ MMLU; these are external-family references, not primary-objective reference rows or absolute retention baselines. Equal displayed student scores do not establish identical checkpoints.
